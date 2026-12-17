@@ -20,7 +20,7 @@ test('chips: tonight / looking / missing / shows; instrument = who plays it AND 
   assert.ok(filterItems(d, F('looking'), NOW).people.every(p => p.lookingFor === 'band'))
   assert.equal(filterItems(d, F('missing'), NOW).people.length, 0); assert.ok(filterItems(d, F('missing'), NOW).bands.length > 0)
   const g = filterItems(d, F('all', 'גיטרה'), NOW)
-  assert.ok(g.people.every(p => p.instrument === 'גיטרה') && g.bands.every(b => b.lookingFor.includes('גיטרה')))
+  assert.ok(g.people.every(p => p.instruments.includes('גיטרה')) && g.bands.every(b => b.lookingFor.includes('גיטרה')))
   assert.ok(g.people.length > 0 && g.bands.length >= 0)
   const s = filterItems(d, F('shows'), NOW); assert.equal(s.people.length + s.bands.length, 0); assert.ok(s.shows.length > 0 && s.shows.length < d.shows.length, 'only this week')
 })
@@ -107,4 +107,9 @@ test('distances are measured from MY AREA: same neighbourhood / adjacent / ~N km
   assert.equal(mus[0].dist, 'באותה שכונה', 'my own neighbourhood comes first')
   const other = list(40, NO_FILTER, myArea('t-omer')).sections.find(s => s.id === 'musicians').rows
   assert.equal(other[0].item.town, 'עומר', 'from Omer, Omer comes first')
+})
+
+test('the instrument filter matches a second instrument too, and old one-instrument records', () => {
+  const people = [{ id: 'a', instruments: ['בס', 'שירה'] }, { id: 'b', instruments: ['שירה'] }, { id: 'c', instrument: 'שירה' }, { id: 'd', instruments: ['תופים'] }]
+  assert.deepEqual(filterItems({ people }, F('all', 'שירה'), NOW).people.map(p => p.id), ['a', 'b', 'c'])
 })

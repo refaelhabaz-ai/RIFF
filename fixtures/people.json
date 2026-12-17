@@ -2,8 +2,9 @@
  {
   "id": "p01",
   "name": "רוני ת׳",
-  "age": 17,
-  "instrument": "תופים",
+  "instruments": [
+   "תופים"
+  ],
   "level": "מתקדם/ת",
   "genres": [
    "היפ הופ",
@@ -18,8 +19,9 @@
  {
   "id": "p02",
   "name": "נוי פ׳",
-  "age": 14,
-  "instrument": "תופים",
+  "instruments": [
+   "תופים"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "מזרחי",
@@ -34,8 +36,9 @@
  {
   "id": "p03",
   "name": "דנה ש׳",
-  "age": 17,
-  "instrument": "קלידים",
+  "instruments": [
+   "קלידים"
+  ],
   "level": "מתחיל/ה",
   "genres": [
    "פולק",
@@ -50,8 +53,9 @@
  {
   "id": "p04",
   "name": "עידו נ׳",
-  "age": 17,
-  "instrument": "חצוצרה",
+  "instruments": [
+   "חצוצרה"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "בלוז"
@@ -65,8 +69,9 @@
  {
   "id": "p05",
   "name": "נועם ד׳",
-  "age": 17,
-  "instrument": "גיטרה",
+  "instruments": [
+   "גיטרה"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "פופ",
@@ -81,8 +86,9 @@
  {
   "id": "p06",
   "name": "יובל ת׳",
-  "age": 15,
-  "instrument": "חצוצרה",
+  "instruments": [
+   "חצוצרה"
+  ],
   "level": "מתחיל/ה",
   "genres": [
    "מזרחי",
@@ -97,8 +103,9 @@
  {
   "id": "p07",
   "name": "נוי צ׳",
-  "age": 17,
-  "instrument": "סקסופון",
+  "instruments": [
+   "סקסופון"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "פולק",
@@ -113,8 +120,9 @@
  {
   "id": "p08",
   "name": "נוי נ׳",
-  "age": 16,
-  "instrument": "גיטרה",
+  "instruments": [
+   "גיטרה"
+  ],
   "level": "מתקדם/ת",
   "genres": [
    "מטאל",
@@ -129,8 +137,9 @@
  {
   "id": "p09",
   "name": "רוני ס׳",
-  "age": 16,
-  "instrument": "שירה",
+  "instruments": [
+   "שירה"
+  ],
   "level": "מתחיל/ה",
   "genres": [
    "רוק",
@@ -145,8 +154,9 @@
  {
   "id": "p10",
   "name": "איתי ס׳",
-  "age": 15,
-  "instrument": "גיטרה",
+  "instruments": [
+   "גיטרה"
+  ],
   "level": "מתקדם/ת",
   "genres": [
    "ג׳אז",
@@ -161,8 +171,9 @@
  {
   "id": "p11",
   "name": "גל ש׳",
-  "age": 17,
-  "instrument": "כינור",
+  "instruments": [
+   "כינור"
+  ],
   "level": "מתחיל/ה",
   "genres": [
    "מטאל",
@@ -177,8 +188,9 @@
  {
   "id": "p12",
   "name": "ליאור נ׳",
-  "age": 18,
-  "instrument": "גיטרה",
+  "instruments": [
+   "גיטרה"
+  ],
   "level": "מתקדם/ת",
   "genres": [
    "פופ",
@@ -193,8 +205,9 @@
  {
   "id": "p13",
   "name": "אופיר ג׳",
-  "age": 18,
-  "instrument": "קלידים",
+  "instruments": [
+   "קלידים"
+  ],
   "level": "מתחיל/ה",
   "genres": [
    "פולק",
@@ -209,8 +222,9 @@
  {
   "id": "p14",
   "name": "אורי כ׳",
-  "age": 14,
-  "instrument": "כינור",
+  "instruments": [
+   "כינור"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "ג׳אז",
@@ -225,8 +239,9 @@
  {
   "id": "p15",
   "name": "תמר פ׳",
-  "age": 17,
-  "instrument": "כינור",
+  "instruments": [
+   "כינור"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "רוק",
@@ -241,8 +256,9 @@
  {
   "id": "p16",
   "name": "תמר ס׳",
-  "age": 15,
-  "instrument": "בס",
+  "instruments": [
+   "בס"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "פופ",
@@ -257,8 +273,9 @@
  {
   "id": "p17",
   "name": "לירון כ׳",
-  "age": 15,
-  "instrument": "סקסופון",
+  "instruments": [
+   "סקסופון"
+  ],
   "level": "מתחיל/ה",
   "genres": [
    "היפ הופ",
@@ -273,8 +290,9 @@
  {
   "id": "p18",
   "name": "שירה ס׳",
-  "age": 17,
-  "instrument": "שירה",
+  "instruments": [
+   "שירה"
+  ],
   "level": "מתחיל/ה",
   "genres": [
    "פופ",
@@ -289,8 +307,9 @@
  {
   "id": "p19",
   "name": "ירין ג׳",
-  "age": 18,
-  "instrument": "חצוצרה",
+  "instruments": [
+   "חצוצרה"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "מטאל",
@@ -305,8 +324,9 @@
  {
   "id": "p20",
   "name": "לירון ב׳",
-  "age": 17,
-  "instrument": "שירה",
+  "instruments": [
+   "שירה"
+  ],
   "level": "מתחיל/ה",
   "genres": [
    "היפ הופ",
@@ -321,8 +341,9 @@
  {
   "id": "p21",
   "name": "רוני ג׳",
-  "age": 17,
-  "instrument": "קלידים",
+  "instruments": [
+   "קלידים"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "מזרחי",
@@ -337,8 +358,9 @@
  {
   "id": "p22",
   "name": "הילה פ׳",
-  "age": 14,
-  "instrument": "קלידים",
+  "instruments": [
+   "קלידים"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "פולק"
@@ -352,8 +374,9 @@
  {
   "id": "p23",
   "name": "הילה צ׳",
-  "age": 16,
-  "instrument": "חצוצרה",
+  "instruments": [
+   "חצוצרה"
+  ],
   "level": "מתקדם/ת",
   "genres": [
    "רוק",
@@ -368,8 +391,9 @@
  {
   "id": "p24",
   "name": "ליאור ד׳",
-  "age": 14,
-  "instrument": "גיטרה",
+  "instruments": [
+   "גיטרה"
+  ],
   "level": "מתחיל/ה",
   "genres": [
    "מטאל",
@@ -384,8 +408,9 @@
  {
   "id": "p25",
   "name": "רוני ג׳",
-  "age": 18,
-  "instrument": "שירה",
+  "instruments": [
+   "שירה"
+  ],
   "level": "מתקדם/ת",
   "genres": [
    "היפ הופ",
@@ -400,8 +425,9 @@
  {
   "id": "p26",
   "name": "ירין ס׳",
-  "age": 16,
-  "instrument": "סקסופון",
+  "instruments": [
+   "סקסופון"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "פופ",
@@ -416,8 +442,9 @@
  {
   "id": "p27",
   "name": "איתי ל׳",
-  "age": 16,
-  "instrument": "כינור",
+  "instruments": [
+   "כינור"
+  ],
   "level": "מתחיל/ה",
   "genres": [
    "מטאל",
@@ -432,8 +459,9 @@
  {
   "id": "p28",
   "name": "עומר ד׳",
-  "age": 14,
-  "instrument": "בס",
+  "instruments": [
+   "בס"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "מזרחי"
@@ -447,8 +475,9 @@
  {
   "id": "p29",
   "name": "שקד ב׳",
-  "age": 17,
-  "instrument": "תופים",
+  "instruments": [
+   "תופים"
+  ],
   "level": "מתחיל/ה",
   "genres": [
    "פולק",
@@ -463,8 +492,9 @@
  {
   "id": "p30",
   "name": "עומר ג׳",
-  "age": 16,
-  "instrument": "סקסופון",
+  "instruments": [
+   "סקסופון"
+  ],
   "level": "מתקדם/ת",
   "genres": [
    "היפ הופ",
@@ -479,8 +509,9 @@
  {
   "id": "p31",
   "name": "דנה כ׳",
-  "age": 15,
-  "instrument": "כינור",
+  "instruments": [
+   "כינור"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "רוק",
@@ -495,8 +526,9 @@
  {
   "id": "p32",
   "name": "עומר פ׳",
-  "age": 15,
-  "instrument": "שירה",
+  "instruments": [
+   "שירה"
+  ],
   "level": "מתקדם/ת",
   "genres": [
    "בלוז",
@@ -511,8 +543,9 @@
  {
   "id": "p33",
   "name": "רוני פ׳",
-  "age": 17,
-  "instrument": "חצוצרה",
+  "instruments": [
+   "חצוצרה"
+  ],
   "level": "מתחיל/ה",
   "genres": [
    "בלוז",
@@ -527,8 +560,9 @@
  {
   "id": "p34",
   "name": "אביב ש׳",
-  "age": 15,
-  "instrument": "בס",
+  "instruments": [
+   "בס"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "פולק",
@@ -543,8 +577,9 @@
  {
   "id": "p35",
   "name": "איתי צ׳",
-  "age": 14,
-  "instrument": "חצוצרה",
+  "instruments": [
+   "חצוצרה"
+  ],
   "level": "מתקדם/ת",
   "genres": [
    "היפ הופ",
@@ -559,8 +594,9 @@
  {
   "id": "p36",
   "name": "גל ת׳",
-  "age": 16,
-  "instrument": "חצוצרה",
+  "instruments": [
+   "חצוצרה"
+  ],
   "level": "מתקדם/ת",
   "genres": [
    "ג׳אז",
@@ -575,8 +611,9 @@
  {
   "id": "p37",
   "name": "דנה ב׳",
-  "age": 17,
-  "instrument": "סקסופון",
+  "instruments": [
+   "סקסופון"
+  ],
   "level": "מתקדם/ת",
   "genres": [
    "היפ הופ",
@@ -591,8 +628,9 @@
  {
   "id": "p38",
   "name": "מאיה צ׳",
-  "age": 18,
-  "instrument": "חצוצרה",
+  "instruments": [
+   "חצוצרה"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "היפ הופ",
@@ -607,8 +645,9 @@
  {
   "id": "p39",
   "name": "אורי א׳",
-  "age": 17,
-  "instrument": "בס",
+  "instruments": [
+   "בס"
+  ],
   "level": "מתקדם/ת",
   "genres": [
    "מטאל",
@@ -623,8 +662,9 @@
  {
   "id": "p40",
   "name": "הילה צ׳",
-  "age": 18,
-  "instrument": "תופים",
+  "instruments": [
+   "תופים"
+  ],
   "level": "ממשיך/ה",
   "genres": [
    "בלוז",

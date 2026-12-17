@@ -1,5 +1,6 @@
 import { TOWN_IDS, TOWN_AREAS, HOOD_AREAS, areaById } from './areas.js'
 import { inArea } from './where.js'
+import { instrumentsOf } from './profile.js'
 
 /** THE one place the minimum group lives. 1 for now: every neighbourhood with at least one person is drawn.
     A pre-launch decision (BACKLOG "pre-launch decisions"); raise it and fewer neighbourhoods are drawn, their people roll up to the town. */
@@ -9,7 +10,7 @@ const plural = (n, one, many) => n === 1 ? one : `${n} ${many}`
 /** Top instruments among the people of a group (by count, ties by name), at most `n` (the pill shows 2 icons). */
 export const topInstruments = (members, n = 2) => {
   const c = new Map()
-  for (const m of members) if (m.kind === 'person' && m.instrument) c.set(m.instrument, (c.get(m.instrument) || 0) + 1)
+  for (const m of members) if (m.kind === 'person') for (const i of instrumentsOf(m)) c.set(i, (c.get(i) || 0) + 1)
   return [...c].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'he')).slice(0, n).map(x => x[0])
 }
 
