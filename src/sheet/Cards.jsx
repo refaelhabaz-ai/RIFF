@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { placeLine, pillText } from '../../shared/groups.js'
 import { isMusicPlace } from '../map/scene.js'
 import { describeWhen } from '../shows.js'
-import { Demo, Tonight, levelLine, instrumentNames } from './Rows.jsx'
+import { Demo, Tonight, levelLine, instrumentNames, personTitle } from './Rows.jsx'
 import { useIncremental } from './useIncremental.js'
 
 const CAT = { shop: 'חנות', practice: 'חדר חזרות', learn: 'לימוד', stage: 'במה', community: 'קהילה' }
@@ -19,14 +19,16 @@ export function Card({ sel, item, ctx, onBack }) {
   let title, body, action
   if (sel.type === 'person' || sel.type === 'band') {
     const b = sel.type === 'band'
-    title = b ? `להקה: ${item.name}` : item.name
+    title = b ? `להקה: ${item.name}` : personTitle(item)
     body = <>
-      <p className="muted"><Demo />{item.availableTonight && <Tonight />}</p>
+      <p className="muted">{!item.self && <Demo />}{item.availableTonight && <Tonight mine={item.self} />}</p>
       <p>{levelLine(item)}</p>
       <p>{placeLine(item, shownHoods, { withTown: true })}</p>
       {b && <p>{item.members} חברים · חסר/ה: {item.lookingFor.join(', ')}</p>}
     </>
-    action = stub(b ? 'שלח/י הודעה ללהקה' : 'שלח/י הודעה')
+    action = item.self // my own Card: no message button; it lives on this device only
+      ? <><p className="muted">הכרטיס שלך נשמר רק במכשיר הזה.</p>{ctx.onMyCard && <button type="button" className="btn btn-primary" onClick={ctx.onMyCard}>לכרטיס שלי</button>}</>
+      : stub(b ? 'שלח/י הודעה ללהקה' : 'שלח/י הודעה')
   } else if (sel.type === 'show') {
     const p = placeOf(item.placeId)
     title = item.title
@@ -51,10 +53,9 @@ export function Card({ sel, item, ctx, onBack }) {
 
 function AreaCard({ area, ctx, onBack, head }) {
   const { limit, sentinel, more } = useIncremental(area.members.length, area.id)
-  const [note, setNote] = useState('')
   const title = area.level === 'hood' ? `${area.name}, ${area.town}` : area.town
   const empty = !area.people && !area.bands
-  const members = [...area.members].sort((a, b) => (b.availableTonight ? 1 : 0) - (a.availableTonight ? 1 : 0) || a.name.localeCompare(b.name, 'he'))
+  const members = [...area.members].sort((a, b) => (b.self ? 1 : 0) - (a.self ? 1 : 0) || (b.availableTonight ? 1 : 0) - (a.availableTonight ? 1 : 0) || a.name.localeCompare(b.name, 'he'))
   return (
     <div className="card" onKeyDown={esc(onBack)}>
       <button type="button" className="btn back" onClick={onBack}>← חזרה לרשימה</button>
@@ -65,14 +66,13 @@ function AreaCard({ area, ctx, onBack, head }) {
       {empty && (
         <>
           <p>{ctx.filtered ? 'אין התאמה באזור הזה' : 'אין עדיין נגנים'}</p>
-          {!ctx.filtered && <button type="button" className="btn btn-primary" onClick={() => setNote('זו הדגמה: לא נשמר דבר')}>להיות הראשון/ה באזור</button>}
-          <p className="note" role="status">{note}</p>
+          {!ctx.filtered && ctx.onStartCard && <button type="button" className="btn btn-primary" onClick={ctx.onStartCard}>להיות הראשון/ה באזור</button>}
         </>
       )}
       <ul className="rows">
         {members.slice(0, limit).map(m => (
           <li key={m.id} className="row static">
-            <span className="row-title">{m.kind === 'band' ? `להקה: ${m.name}` : m.name}<Demo />{m.availableTonight && <Tonight />}</span>
+            <span className="row-title">{m.kind === 'band' ? `להקה: ${m.name}` : personTitle(m)}{!m.self && <Demo />}{m.availableTonight && <Tonight mine={m.self} />}</span>
             <span className="row-line">{levelLine(m)}</span>
             <span className="row-where">{placeLine(m, ctx.shownHoods)}</span>
           </li>

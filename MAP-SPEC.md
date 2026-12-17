@@ -42,7 +42,7 @@ Ported from the old `map-scene.js` and `add3d`, but as its own module (`scene.js
 - **Tapping a town area opens its list** (a card with its members). Below z12 a tap picks the town, from z12 the neighbourhood; a pill beats the pins under it, and a pin beats an area fill. **Tapping any list row (or pin) inverts the pill of ITS area and moves the camera to that area** (people: their area; places and shows: the neighbourhood they stand in, else their town).
 - **Pills**: name + count, **at most 2 instrument icons** (the most common), and a small **red dot** when at least one member is available tonight. Instrument **names** appear in the card/list rows, never only as icons. Pills have **higher collision priority than place pins**: layers are ordered pins, then town pills, then neighbourhood pills (top), so pills are placed first and place labels yield; pins are never hidden (they keep allow-overlap).
 - **Available tonight** (stub data from the fixtures) is shown **only** as the red dot on the pill **plus text**: the line **"N זמינים הערב"** in the area card and list rows, "זמין/ה הערב (נתון לדוגמה)" on each musician, and the summary line. It is never colour-only and never drawn on the area itself.
-- **Area card (1c-2)**: title, "אזור משוער", counts, "N זמינים הערב", the leading instruments by name, and its members (name, "דוגמה", instrument, level, **"בשכונת <name>, <town>"** or **"באזור <town>"**); an empty town says "אין עדיין נגנים" with a stub "להיות הראשון/ה באזור".
+- **Area card (1c-2)**: title, "אזור משוער", counts, "N זמינים הערב", the leading instruments by name, and its members (name, "דוגמה", instrument, level, **"בשכונת <name>, <town>"** or **"באזור <town>"**); an empty town says "אין עדיין נגנים" with "להיות הראשון/ה באזור", which opens the Card flow (PROFILE-SPEC; shown only to someone without a Card).
 
 ## Fixtures
 ## Fixtures
@@ -71,7 +71,7 @@ The map fills the page. A bottom sheet has three snaps (peek 64px = just the gri
 | Camera | Fits the anchors around the town | Town view | Town view, zoom ~11.5 |
 | Summary line (screen readers only) | "עוד אין נגנים ב<town>, אבל יש כאן 3 מקומות והופעה ביום ה׳" | "4 נגנים ולהקה אחת באזור · להקה אחת מחפשת נגן · זמין/ה אחד/ת הערב" | "31 נגנים ו־5 להקות באזור · 5 להקות מחפשות נגן · 4 זמינים הערב" |
 | List (1c-2) | Shows and places first, then **"הכי קרוב אלייך"** (the nearest towns that have people, none here), then the areas | All 5 as full rows, same neighbourhood → adjacent → the rest, tonight first inside each; anchors under them | "מה חסר" first, then musicians (same neighbourhood → adjacent neighbourhoods → the rest by km; tonight first inside each group); every musician is in the list **even when the area is hidden** |
-| Call to action | **"להיות הראשון/ה באזור"** (stub) + "לראות נגנים באזור קרוב" | Primary per card; footer "מכירים עוד נגנים ב<town>? להזמין" (stub) | Primary per card |
+| Call to action | **"להיות הראשון/ה באזור"** (opens the Card flow) + "לראות נגנים באזור קרוב" | Primary per card; footer "מכירים עוד נגנים ב<town>? להזמין" (stub) | Primary per card |
 | Filters (1c-2) | People chips disabled | Enabled | Enabled |
 
 ## Privacy

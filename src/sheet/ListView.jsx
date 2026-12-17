@@ -3,7 +3,7 @@ import { Row } from './Rows.jsx'
 import { useIncremental } from './useIncremental.js'
 import { hasFilter, NO_FILTER } from '../listing.js'
 
-/** The list: the accessible twin of the map. Sections in the spec's order; the sparse states carry their calls to action (stubs: nothing is saved or sent). */
+/** The list: the accessible twin of the map. Sections in the spec's order; the sparse states carry their calls to action ("להיות הראשון/ה באזור" opens the Card; invites are stubs: nothing is sent). */
 export function ListView({ listing, ctx, filters, onFilters, town, onTown, hidden }) {
   const { sections, rowCount, state } = listing, { shownHoods, now, filtered, onOpen, bandName } = ctx
   const { limit, sentinel, more } = useIncremental(rowCount, `${town}|${filters.chip}|${filters.instrument}|${ctx.points}`)
@@ -21,7 +21,7 @@ export function ListView({ listing, ctx, filters, onFilters, town, onTown, hidde
       {state === 'zero' && (
         <div className="cta">
           <p className="cta-msg">עוד אין נגנים ב{town}</p>
-          <button type="button" className="btn btn-primary" onClick={() => setNote('זו הדגמה: לא נשמר דבר')}>להיות הראשון/ה באזור</button>
+          {ctx.onStartCard && <button type="button" className="btn btn-primary" onClick={ctx.onStartCard}>להיות הראשון/ה באזור</button>}
           {nearest && <button type="button" className="btn" onClick={() => onTown(nearest.item.town)}>לראות נגנים באזור קרוב</button>}
         </div>
       )}

@@ -4,7 +4,9 @@ import { describeWhen } from '../shows.js'
 import { instrumentsOf } from '../../shared/profile.js'
 
 const LOOK = { band: 'מחפש/ת להקה', jam: 'מחפש/ת ג׳אם', players: 'מחפש/ת נגנים ללהקה' }
-export const Tonight = () => <span className="tag tonight">זמין/ה הערב (נתון לדוגמה)</span>
+export const Tonight = ({ mine }) => <span className="tag tonight">{mine ? 'זמין/ה הערב' : 'זמין/ה הערב (נתון לדוגמה)'}</span>
+/** A musician's name as a row or card title: my own Card says so and is never a "דוגמה". */
+export const personTitle = m => (m.self ? `${m.name} (את/ה)` : m.name)
 export const Demo = () => <span className="tag demo">דוגמה</span>
 export const levelLine = m => (m.genre ? [m.genre, `חסרים: ${m.lookingFor.join(', ')}`] : [instrumentsOf(m).join(' ו') || null, m.level, LOOK[m.lookingFor]]).filter(Boolean).join(' · ')
 export const instrumentNames = a => (a.instruments.length ? a.instruments.join(', ') : null)
@@ -13,7 +15,7 @@ export const instrumentNames = a => (a.instruments.length ? a.instruments.join('
 export function Row({ r, shownHoods, now, filtered, onOpen, bandName }) {
   const it = r.item, where = whereLabel(r, shownHoods)
   let title, line, extra = null
-  if (r.kind === 'person' || r.kind === 'band') { title = r.kind === 'band' ? `להקה: ${it.name}` : it.name; line = levelLine(it); extra = <><Demo />{it.availableTonight && <Tonight />}</> }
+  if (r.kind === 'person' || r.kind === 'band') { title = r.kind === 'band' ? `להקה: ${it.name}` : personTitle(it); line = levelLine(it); extra = <>{!it.self && <Demo />}{it.availableTonight && <Tonight mine={it.self} />}</> }
   else if (r.kind === 'show') { title = it.title; line = [bandName(it.bandId), describeWhen(it.startsAt, now)].filter(Boolean).join(' · '); extra = <Demo /> }
   else if (r.kind === 'place') { title = it.name; line = it.address ?? 'מקום מוזיקה'; extra = it.demo ? <Demo /> : null }
   else if (r.kind === 'area') {

@@ -76,10 +76,10 @@ export function buildListing(data, f, me, groups, now = new Date()) {
   const P = list.people.filter(nearby), B = list.bands.filter(nearby), nr = near(me)
   const far = [...list.people, ...list.bands].filter(x => !nearby(x)).sort(nr)
   const missing = B.filter(b => b.lookingFor?.length).sort(nr)
-  // same neighbourhood, then adjacent ones, then the rest; inside each of those groups tonight first, then by km
+  // me first (my own Card), then same neighbourhood, then adjacent ones, then the rest; inside each of those groups tonight first, then by km
   const tonight = x => (x.availableTonight ? 0 : 1)
   const musicians = [...P, ...B.filter(b => !b.lookingFor?.length)].map(x => [x, distOf(me, x)])
-    .sort(([a, da], [b, db]) => da.rank - db.rank || tonight(a) - tonight(b) || da.km - db.km || byName(a, b)).map(([x]) => x)
+    .sort(([a, da], [b, db]) => (b.self ? 1 : 0) - (a.self ? 1 : 0) || da.rank - db.rank || tonight(a) - tonight(b) || da.km - db.km || byName(a, b)).map(([x]) => x)
   const shows = sec('shows', 'הופעות השבוע', list.shows.filter(s => isThisWeek(s, now)).sort((a, b) => distOf(me, a, 'show').km - distOf(me, b, 'show').km || a.startsAt - b.startsAt).map(s => row(me, s, 'show')))
   const places = sec('places', 'מקומות', [...data.places].sort(near(me, 'place')).map(p => row(me, p, 'place')))
   const areas = sec('areas', 'אזורים', [...groups.areas].sort(near(me, 'area')).map(a => row(me, a, 'area')))

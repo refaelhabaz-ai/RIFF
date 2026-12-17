@@ -13,6 +13,7 @@ export function Toast({ toast, onClose }) {
     t = setTimeout(tick, SHOW_MS)
     return () => clearTimeout(t)
   }, [toast, onClose])
+  useEffect(() => { if (toast?.focus) box.current?.querySelector('.toast-link')?.focus() }, [toast]) // the payoff hands focus to its link
   return (
     <div className="toast" role="status" ref={box} hidden={!toast}>
       {toast && <>

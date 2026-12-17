@@ -7,6 +7,7 @@ import { ListView } from './sheet/ListView.jsx'
 import { Card } from './sheet/Cards.jsx'
 import { LocationButton } from './sheet/LocationButton.jsx'
 import { Toast } from './sheet/Toast.jsx'
+import { PROBLEM } from './sheet/locationText.js'
 import { useMyArea } from './sheet/useMyArea.js'
 import { focusOn } from './sheet/camera.js'
 import { snapSizes } from './sheet/snap.js'
@@ -19,18 +20,15 @@ import { withTimes } from './shows.js'
 import { buildListing, filterItems, mapFilter, mapFiltered, NO_FILTER } from './listing.js'
 import { groupAreas, MIN_GROUP, TOWN_IDS } from '../shared/groups.js'
 import { myArea, areaIdOf, areaById, youAreIn } from '../shared/where.js'
+import { store } from './profile/appStore.js'
+import { asPerson } from '../shared/profile.js'
+import { payoffLine } from './profile/flow.js'
+import { growPill } from './map/growPill.js'
 import './sheet/sheet.css'
 
 const TAPS = 5 // standalone page on a phone often drops ?dev=1: tap the title 5 times instead
 const SHORT_MAP = 420
 const CONTROLS_H = 112 // the 3D toggle + "המיקום שלי" column, top of the map
-const PROBLEM = { // "המיקום שלי" did not give an area: one short line, plainly, with the picker as a link
-  blocked: 'כדי להשתמש במיקום, פתחו את האתר בדפדפן',
-  denied: 'אין הרשאה למיקום',
-  unsupported: 'המכשיר לא תומך במיקום',
-  outside: 'המיקום מחוץ לאזורי הפיילוט',
-  failed: 'לא הצלחנו לאתר מיקום',
-}
 
 /** For screen readers: the areas on the map, by name and count (the visual map is pills; this is its text twin). */
 const areasSpoken = (areas, filtered) => {
@@ -38,7 +36,7 @@ const areasSpoken = (areas, filtered) => {
   return top.length ? `. אזורים במפה: ${top.map(a => `${a.name} ${a.members.length}`).join(', ')}` : filtered ? '' : '. אין עדיין נגנים באף אזור'
 }
 
-export default function DiscoverPage() {
+export default function DiscoverPage({ onStartCard, onMyCard, payoff = 0, onPayoffDone }) {
   const params = useMemo(() => readParams(location.search, location.hash), [])
   const [fixtures, setFixtures] = useState(null), [failed, setFailed] = useState(false)
   const [points, setPoints] = useState(params.points), [taps, setTaps] = useState(0)
@@ -49,9 +47,12 @@ export default function DiscoverPage() {
   const dev = params.dev || (__STANDALONE__ && taps >= TAPS)
   const from = useRef(null), page = useRef(null)
   useEffect(() => { loadFixtures().then(setFixtures, () => setFailed(true)) }, [])
+  const profile = useMemo(() => store.load(), []) // my Card, from this device only (read again each time the page opens)
 
   const base = useMemo(() => fixtures && buildDataset(fixtures, points), [fixtures, points])
-  const data = useMemo(() => base && { ...base, shows: withTimes(base.shows, now) }, [base, now])
+  // "me" is one more musician in my area, in the same shape as everyone else (never finer than a neighbourhood)
+  const meP = useMemo(() => asPerson(profile, now), [profile, now])
+  const data = useMemo(() => base && { ...base, people: meP ? [meP, ...base.people] : base.people, shows: withTimes(base.shows, now) }, [base, now, meP])
   const mf = mapFilter(filters), filtered = mapFiltered(filters)
   const lookup = useMemo(() => data && { person: new Map(data.people.map(x => [x.id, x])), band: new Map(data.bands.map(x => [x.id, x])), show: new Map(data.shows.map(x => [x.id, x])), place: new Map(data.places.map(x => [x.id, x])) }, [data])
   // the area a selection lights up: an area itself, or the area a person/band/place/show belongs to (people: never finer than that)
@@ -113,6 +114,15 @@ export default function DiscoverPage() {
       if (pts.length > 1) map.fitBounds([[Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1]))], [Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))]], { padding: { top: CONTROLS_H + 20, left: 40, right: 40, bottom: bottom + 40 }, maxZoom: 14.5, duration: 0 })
     }
   }, [map, boxH])
+  useEffect(() => { // the Card was just finished: the sheet drops, the camera goes to my area, my pill grows in, one line says so
+    if (!payoff || !map || framed.current !== map || !profile) return
+    const reduced = reducedMotion()
+    setSel(null); setSnap('peek')
+    focusOn(map, areaById(areaId), { bottom: snapSizes(boxH).peek, reduced })
+    growPill(map, areaId, reduced)
+    setToast({ text: payoffLine(profile), action: { label: 'לכרטיס שלי', run: onMyCard }, focus: true })
+    onPayoffDone?.()
+  }, [payoff, map, boxH]) // eslint-disable-line react-hooks/exhaustive-deps
   const closeToast = useCallback(() => setToast(null), [])
   const onHit = useCallback(h => { if (!h) { setSel(null); return } open(h.type, h.id, null) }, [open])
   const skip = e => { e.preventDefault(); setSnap(s => (s === 'peek' ? 'half' : s)); requestAnimationFrame(() => requestAnimationFrame(() => page.current?.querySelector('#list-heading')?.focus())) }
@@ -121,7 +131,8 @@ export default function DiscoverPage() {
     onOpen: r => (r.kind === 'nearTown' ? setTown(r.item.town) : open(r.kind, r.item.id, r.key)),
     bandName: id => data.bands.find(b => b.id === id)?.name ?? '',
     placeOf: id => data.places.find(p => p.id === id),
-  }), [data, groups, now, filtered, points, open, setTown])
+    onStartCard: profile ? null : onStartCard, onMyCard,
+  }), [data, groups, now, filtered, points, open, setTown, profile, onStartCard, onMyCard])
 
   return (
     <div className="discover" ref={page}>
