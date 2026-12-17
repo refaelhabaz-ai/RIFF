@@ -36,3 +36,6 @@ Items come from the old RIFF app (`app/`, read-only reference). A feature leaves
 - **MIN_GROUP** (`shared/groups.js`): now 1, so a neighbourhood with a single musician is drawn and named. Decide the real minimum before real people are on the map (privacy of a lone teenager in a small neighbourhood).
 - **Ages**: fixtures show ages 13–17; decide what is shown, to whom, and any parental-consent rules.
 - **Tile hardening**: OpenFreeMap direct from the standalone file; proxy cache + serve-stale on the server. Decide self-hosting / pre-warm / rate limits before launch.
+
+## Design phase (deferred by owner decision, 2026-12-17)
+- The map's functionality is closed; its look stays "comfortable, not beautiful". A dedicated design phase (visual polish of every feature) will be started explicitly by the owner at the end. Do no design polish before then.
