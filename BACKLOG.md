@@ -16,6 +16,13 @@ Items come from the old RIFF app (`app/`, read-only reference). A feature leaves
 - Neighbourhoods for the other five towns (none exist in OSM today; revisit if they get added)
 - Re-fetch neighbourhood outlines periodically (`scripts/fetch-areas.mjs`, then `build-areas.mjs`)
 
+## Profile (deferred by owner decision, 2026-12-17)
+- Weekly availability grid (7 days × morning / afternoon / evening) and its use in ranking: until real people exist
+- This-or-that duels and the "player type" result: until real people exist
+- Songs I can play, influences, an avatar choice
+- The `fit()` list ordering (PROFILE-SPEC §1): until real people exist
+- Profile accounts (storage option B): auth, database, legal review for minors
+
 ## Other tabs
 - בית (home feed)
 - הלהקה (band room, chat, weekly board)
@@ -31,8 +38,10 @@ Items come from the old RIFF app (`app/`, read-only reference). A feature leaves
 - Auth, SQLite/database, payments, notifications (explicitly not before the features that need them)
 - Business/venue accounts and invitations
 - Design extras: illustrations, animations, themes (none requested)
+- **Design phase**: richer instrument art (3D) and richer instrument sounds for the Card flow; today it uses the existing icons and short generated tones
 
 ## Pre-launch decisions (must be decided before real users)
+- **Nickname moderation**: filter offensive words (Hebrew, Arabic, English, and common spellings around a filter) before any shared or backend step. Today a nickname is only seen on its own device.
 - **MIN_GROUP** (`shared/groups.js`): now 1, so a neighbourhood with a single musician is drawn and named. Decide the real minimum before real people are on the map (privacy of a lone teenager in a small neighbourhood).
 - **Ages**: fixtures show ages 13–17; decide what is shown, to whom, and any parental-consent rules.
 - **Tile hardening**: OpenFreeMap direct from the standalone file; proxy cache + serve-stale on the server. Decide self-hosting / pre-warm / rate limits before launch.
