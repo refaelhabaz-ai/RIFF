@@ -1,4 +1,4 @@
-# PROFILE-SPEC — Feature 2: Profile & sign-up (phase 1b, draft for approval)
+# PROFILE-SPEC — Feature 2: Profile & sign-up (phase 1b, approved by the owner 2026-12-17)
 
 **The job:** in under 45 seconds, a young musician makes a small "Card" and sees themselves on the RIFF map, in their neighbourhood. Everything else is optional and comes later.
 
@@ -245,6 +245,9 @@ Profile = { v: 1, nickname, instruments[1..2], level, lookingFor, area /* read a
 ---
 
 ## 9. Open questions for the owner
+
+The spec was approved as written on 2026-12-17. Where the owner gives no other answer before the build, the recommendation stands: A (on the device); Depth = genres + week + needs; `fit()` not shipped yet; 03:00; listed on; the wording as written; max 2 instruments.
+
 1. Do you approve storage **A (on the device only)** for this phase, with B as a separate, later decision?
 2. Which Depth cards should be in this feature? I suggest **genres + the weekly grid + needs** (the ones that feed ranking) and leaving about, duels, songs, influences and avatar to BACKLOG.
 3. Should the `fit()` ordering ship now, or stay as distance order until real people exist?

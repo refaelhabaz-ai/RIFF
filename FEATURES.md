@@ -14,7 +14,7 @@
 | Map 1c-1b: neighbourhood/town areas instead of person points (towns always shown, neighbourhoods ≥3, pills ≤2 icons, same look in 3D and flat, no glow), dev frame-time readout, pin-on-tower | Done |
 | Map 1c-2 + polish + 1d review fixes: bottom sheet (3 snaps, default half), hidden summary line for screen readers, filters incl. "זמינים הערב", list, cards (musician, band, show, place, area), sparse states + CTAs (stubs), location button, offline banner, skip link, keyboard/focus | Done | Not yet: real messaging, real invites, real availability (all stubs); speed targets on real hardware |
 | Proxy serve-stale-on-error | Done | — |
-| **Profile & sign-up (Feature 2)** | Audit + spec written (`PROFILE-AUDIT.md`, `PROFILE-SPEC.md`), **awaiting owner approval** | Build not started |
+| **Profile & sign-up (Feature 2)** | Audit + spec written (`PROFILE-AUDIT.md`, `PROFILE-SPEC.md`), **spec approved 2026-12-17** | Build (1c) not started; waits for the owner's go |
 | Home, band, learning, me | Not started | Deferred, see BACKLOG.md |
 
 ## Product decision (2026-12-17)
