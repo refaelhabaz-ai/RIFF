@@ -106,11 +106,17 @@ textarea{min-height:90px;font-family:"Text",serif}
 .zoom img{display:block;width:760px;max-width:none;margin:0 8px 40px}
 .orig img{cursor:zoom-in}
 .site{font-family:"Hand",cursive;font-size:30px;line-height:1;text-align:center;padding:4px 0 10px;border-bottom:2px dashed #c9c2ae;margin-bottom:6px}
+.who{display:block;margin:6px auto 0;font-family:"Body",sans-serif;font-size:14px;background:none;border:0;border-bottom:1.5px dashed var(--ink2);color:var(--ink2);padding:2px 4px;cursor:pointer}
+.who b{color:var(--ink)}
+.welcome{position:fixed;inset:0;z-index:70;background:rgba(40,36,28,.45);display:flex;align-items:flex-end;justify-content:center}
+.welcome .card2{background:#fffdf6;width:100%;max-width:460px;border-radius:18px 18px 0 0;border:2px solid var(--ink);border-bottom:0;padding:18px 18px 26px;max-height:92vh;overflow:auto}
+.welcome h2{margin-top:0}
+.err{color:#b3261e;font-size:15px;min-height:20px;margin:4px 0}
 .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:50;font-size:15px}
 </style>
 </head>
 <body>
-<div class="page" id="page"><div class="holes"></div><header class="site"><span class="hl-y">האולימפיאדה של רפאל</span></header><div id="view"></div></div>
+<div class="page" id="page"><div class="holes"></div><header class="site"><span class="hl-y">האולימפיאדה של רפאל</span><button class="who" id="who"></button></header><div id="view"></div></div>
 <div class="tabs"><nav id="tabs">
   <button data-t="cards">כרטיסיות</button><button data-t="exams">שאלונים</button><button data-t="study">לימוד</button>
 </nav></div>
@@ -210,7 +216,7 @@ function cardsHome(){
   <details class="orig" style="margin-top:28px"><summary>גיבוי ההתקדמות</summary><p class="sub">ההתקדמות נשמרת בדפדפן של המכשיר הזה.</p>
   <button class="btn" id="exp">ייצוא גיבוי (קובץ JSON)</button><button class="btn" id="imp">ייבוא גיבוי</button><input type="file" id="file" accept=".json,application/json" style="display:none">
   <button class="btn ghost" id="rst">איפוס כל ההתקדמות</button></details>
-  <details class="orig" id="syncbox" ${Sync.on()?'':''}><summary>סנכרון בין מכשירים ${Sync.on()?'· מחובר':''}</summary><div id="syncui"></div></details>
+  <details class="orig" id="syncbox" ${Sync.on()?'':''}><summary>החשבון שלי ${Sync.on()?'· מחובר':'· שמירה בשרת (לא חובה)'}</summary><div id="syncui"></div></details>
   <details class="orig"><summary>מקורות</summary><div class="note" style="border-style:solid">
   <p>• שאלוני האולימפיאדה והפתרונות הרשמיים, תשפ"ב–תשפ"ו, החוג ללשון העברית ולבלשנות שמית, אוניברסיטת תל אביב.</p>
   <p>• ספר האולימפיאדה: אוסף שאלות ופתרונות תשפ"ב–תשפ"ה (לסיווג נושאים ולבדיקת תשובות).</p>
@@ -422,8 +428,76 @@ function genCode(){const a='abcdefghjkmnpqrstuvwxyz23456789';const r=new Uint32A
   let s='';for(let i=0;i<24;i++){s+=a[r[i]%a.length];if(i%6===5&&i<23)s+='-';}return s;}
 function linkOf(c){return 'OLY1:'+btoa(unescape(encodeURIComponent(JSON.stringify({u:c.url,k:c.key,c:c.code}))));}
 function parseLink(t){t=String(t||'').trim();if(!t.startsWith('OLY1:'))return null;try{const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(5)))));return o.u&&o.k&&o.c?{url:o.u,key:o.k,code:o.c}:null;}catch(e){return null;}}
+/* ---------- account (username only, optional) ---------- */
+const WELCOME_KEY='olympiad-welcome-skip';
+function normUser(n){return String(n||'').trim().normalize('NFC').toLowerCase();}
+function userOk(n){return /^[\p{L}\p{N}_\-]{3,20}$/u.test(n);}
+async function account(raw,mode){
+  const name=normUser(raw);
+  if(!userOk(name))return 'שם משתמש: 3–20 אותיות או ספרות (אפשר גם _ או -), בלי רווחים.';
+  if(!navigator.onLine)return 'אין חיבור לאינטרנט. נסו שוב כשיש חיבור.';
+  const cfg={url:SB_DEFAULT.url,key:SB_DEFAULT.key,code:'olympiad-user-v1::'+name,user:String(raw).trim()};
+  const prev=Sync.cfg;Sync.cfg=cfg;let remote;
+  try{remote=await Sync.rpc('get_progress',{p_code:cfg.code});}
+  catch(e){Sync.cfg=prev;return 'השרת לא ענה. נסו שוב בעוד רגע.';}
+  if(mode==='new'&&remote!==null){Sync.cfg=prev;return 'השם הזה כבר תפוס. בחרו שם אחר, או היכנסו אם זה שלכם.';}
+  if(mode==='login'&&remote===null){Sync.cfg=prev;return 'לא מצאתי משתמש בשם הזה. אפשר ליצור אותו בכפתור "משתמש חדש".';}
+  Sync.store();Sync.status='';await Sync.now(false);
+  if(!Sync.last){const st=Sync.status;Sync.cfg=prev;Sync.store();return st||'החיבור נכשל.';}
+  localStorage.setItem(WELCOME_KEY,'1');updateWho();return null;}
+function loginForm(box,done){
+  box.innerHTML=`<input type="text" class="uname" placeholder="שם משתמש" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20">
+  <p class="err uerr"></p>
+  <div class="row"><button class="btn pri ulog">כניסה</button><button class="btn unew">משתמש חדש</button></div>`;
+  const inp=box.querySelector('.uname'),err=box.querySelector('.uerr');
+  const run=async mode=>{err.textContent=mode==='new'?'יוצר משתמש…':'מתחבר…';box.querySelectorAll('button').forEach(b=>b.disabled=true);
+    const e=await account(inp.value,mode);box.querySelectorAll('button').forEach(b=>b.disabled=false);
+    if(e){err.textContent=e;return;}toast(mode==='new'?'המשתמש נוצר. ההתקדמות תישמר מעכשיו':'ברוכים השבים, '+Sync.cfg.user);done();};
+  box.querySelector('.ulog').onclick=()=>run('login');box.querySelector('.unew').onclick=()=>run('new');
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();run('login');}};
+  return inp;}
+function welcome(){
+  if(document.querySelector('.welcome'))return;
+  const o=document.createElement('div');o.className='welcome';
+  o.innerHTML=`<div class="card2"><h2><span class="hl-y">שלום!</span></h2>
+  <p>רוצים שההתקדמות תישמר גם אם תחליפו טלפון או דפדפן? אפשר להיכנס עם שם משתמש, או ליצור שם חדש. זה לא חובה.</p>
+  <div id="wform"></div>
+  <p class="note">אין סיסמה, רק שם משתמש. כל מי שיודע את השם יכול לפתוח את ההתקדמות שלו, אז כדאי לבחור שם קצת פחות צפוי (למשל rafael-77).</p>
+  <button class="btn ghost" id="wskip">להמשיך בלי חשבון</button></div>`;
+  document.body.appendChild(o);
+  const close=()=>{o.remove();};
+  const inp=loginForm(o.querySelector('#wform'),()=>{close();go(curTab());});
+  o.querySelector('#wskip').onclick=()=>{localStorage.setItem(WELCOME_KEY,'1');close();};
+  o.onclick=e=>{if(e.target===o){localStorage.setItem(WELCOME_KEY,'1');close();}};
+}
+function curTab(){const b=document.querySelector('#tabs button.on');return b?b.dataset.t:'cards';}
+function updateWho(){const b=document.getElementById('who');if(!b)return;
+  if(Sync.on()&&Sync.cfg.user)b.innerHTML='מחובר: <b>'+esc(Sync.cfg.user)+'</b>';
+  else if(Sync.on())b.textContent='מסונכרן עם קוד';
+  else b.textContent='התחברות עם שם משתמש (לא חובה)';
+  b.onclick=()=>{if(Sync.on()){go('cards');const d=document.getElementById('syncbox');if(d){d.open=true;d.scrollIntoView({behavior:'smooth'});}}else welcome();};}
+async function logout(){
+  if(!confirm('להתנתק? ההתקדמות שמורה בשרת ותחזור כשתיכנסו שוב. בטלפון הזה היא תימחק.'))return;
+  clearTimeout(Sync.timer);Sync.last=0;await Sync.now(false);
+  if(!Sync.last&&!confirm('לא הצלחתי לשמור בשרת את השינויים האחרונים. להתנתק בכל זאת? השינויים שלא נשמרו יאבדו.'))return;Sync.cfg=null;Sync.store();Sync.status='';Sync.last=0;
+  S={cards:{},quiz:{},mistakes:{},qa:{},qt:{},reset:0};saveLocal();updateWho();go('cards');toast('התנתקת');}
 function syncUI(){
   const box=document.getElementById('syncui');if(!box)return;
+  if(Sync.on()&&Sync.cfg.user){
+    box.innerHTML=`<p>מחובר בתור <b class="hl-y">${esc(Sync.cfg.user)}</b>. ההתקדמות נשמרת בשרת אחרי כל שינוי. בטלפון או בדפדפן אחר, היכנסו עם אותו שם.</p>
+    <p id="syncst" class="sub">${esc(Sync.status)}</p>
+    <button class="btn pri" id="snow">לשמור ולסנכרן עכשיו</button>
+    <button class="btn ghost" id="sout">התנתקות</button>`;
+    $('#snow').onclick=async()=>{Sync.setStatus('מסנכרן…');const ch=await Sync.now(false);if(ch)cardsHome();};
+    $('#sout').onclick=logout;return;}
+  if(!Sync.on()){
+    box.innerHTML=`<p class="sub">אפשר לשמור את ההתקדמות בשרת עם שם משתמש, וכך לקבל אותה בכל מכשיר. לא חובה.</p><div id="acform"></div>
+    <p class="note">אין סיסמה, רק שם משתמש. כל מי שיודע את השם יכול לפתוח את ההתקדמות.</p>
+    <details><summary class="sub">סנכרון עם קוד (בלי שם משתמש)</summary><div id="codeui"></div></details>`;
+    loginForm($('#acform'),()=>cardsHome());
+    codeUI(document.getElementById('codeui'));return;}
+  codeUI(box);}
+function codeUI(box){
   if(Sync.on()){
     box.innerHTML=`<p id="syncst" class="sub">${esc(Sync.status||'מחובר. הסנכרון קורה אוטומטית אחרי כל שינוי.')}</p>
     <button class="btn pri" id="snow">לסנכרן עכשיו</button>
@@ -433,7 +507,7 @@ function syncUI(){
     <button class="btn ghost" id="soff">ניתוק המכשיר הזה (ההתקדמות נשארת בטלפון)</button>`;
     $('#snow').onclick=async()=>{Sync.setStatus('מסנכרן…');const ch=await Sync.now(false);if(ch)cardsHome();};
     $('#scopy').onclick=async()=>{const t=linkOf(Sync.cfg);try{await navigator.clipboard.writeText(t);toast('הקוד הועתק');}catch(e){const a=$('#slink');a.select();document.execCommand&&document.execCommand('copy');toast('סמנו והעתיקו את הקוד מהתיבה');}};
-    $('#soff').onclick=()=>{if(confirm('לנתק את הסנכרון במכשיר הזה?')){Sync.cfg=null;Sync.store();Sync.status='';cardsHome();}};
+    $('#soff').onclick=()=>{if(confirm('לנתק את הסנכרון במכשיר הזה?')){Sync.cfg=null;Sync.store();Sync.status='';updateWho();cardsHome();}};
   }else{
     box.innerHTML=`<p class="sub">שמירת ההתקדמות בשרת, כדי לקבל אותה בכל מכשיר.</p>
     <h3 style="font-size:24px">מכשיר ראשון</h3>
@@ -447,7 +521,7 @@ function syncUI(){
     <button class="btn" id="snew">יצירת חשבון סנכרון בשרת הזה</button></details>
     <p id="syncst" class="sub">${esc(Sync.status)}</p>`;
     const connect=async cfg=>{Sync.cfg=cfg;Sync.store();Sync.setStatus('מתחבר…');const ok=await Sync.now(false);
-      if(Sync.last){toast('מחובר ומסונכרן');cardsHome();const d=document.getElementById('syncbox');if(d)d.open=true;}else{Sync.cfg=null;Sync.store();const st=Sync.status;cardsHome();Sync.setStatus(st);const d=document.getElementById('syncbox');if(d)d.open=true;Sync.setStatus(st);}};
+      if(Sync.last){toast('מחובר ומסונכרן');updateWho();cardsHome();const d=document.getElementById('syncbox');if(d)d.open=true;}else{Sync.cfg=null;Sync.store();const st=Sync.status;cardsHome();Sync.setStatus(st);const d=document.getElementById('syncbox');if(d)d.open=true;Sync.setStatus(st);}};
     $('#squick').onclick=()=>connect({url:SB_DEFAULT.url,key:SB_DEFAULT.key,code:genCode()});
     $('#sjoin').onclick=()=>{const c=parseLink($('#spaste').value);if(!c){toast('הקוד לא תקין');return;}connect(c);};
     $('#snew').onclick=()=>{const u=$('#surl').value.trim(),k=$('#skey').value.trim();if(!/^https:\/\/.+/.test(u)||k.length<20){toast('צריך כתובת פרויקט ומפתח');return;}connect({url:u,key:k,code:genCode()});};
@@ -456,7 +530,8 @@ let firstSync=true;
 async function autoSync(){if(!Sync.on())return;const ch=await Sync.now();if(ch&&document.getElementById('cgo'))cardsHome();else if(ch&&document.querySelector('[data-e]'))examsHome();}
 window.addEventListener('online',autoSync);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoSync();});
-go('cards');autoSync();
+go('cards');updateWho();autoSync();
+if(!Sync.on()&&!localStorage.getItem(WELCOME_KEY))setTimeout(welcome,300);
 </script>
 </body>
 </html>
