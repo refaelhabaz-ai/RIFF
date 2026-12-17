@@ -222,7 +222,7 @@ if (!FILE) {
   await page.getByRole('button', { name: 'המיקום שלי' }).click(); await settle(page, 1400)
   check('location inside a neighbourhood: toast "אתם ברמות, באר שבע" (top of the map, clear of the sheet)', (await page.locator('.toast').textContent()).includes('אתם ברמות, באר שבע') && await page.evaluate(() => document.querySelector('.toast').getBoundingClientRect().bottom <= document.querySelector('.sheet').getBoundingClientRect().top))
   const strip = await page.evaluate(() => { const t = document.querySelector('.toast'), r = t.getBoundingClientRect(), p = t.querySelector('p'), cs = getComputedStyle(t), m = document.querySelector('.map').getBoundingClientRect()
-    return { h: Math.round(r.height), top: Math.round(r.top - m.top), oneLine: p.scrollWidth <= p.clientWidth + 1, bg: cs.backgroundColor, ctrl: Math.round(document.querySelector('.map-ctrl').getBoundingClientRect().top - r.bottom) } })
+    return { h: Math.round(r.height), top: Math.round(r.top - m.top), oneLine: p.scrollWidth <= p.clientWidth + 1 && Math.round(r.height) <= 40, bg: cs.backgroundColor, ctrl: Math.round(document.querySelector('.map-ctrl').getBoundingClientRect().top - r.bottom) } })
   check('...the toast is one thin line at the top of the map (≤ 40 px, cream, not dark) and the controls step below it', strip.h <= 40 && strip.top <= 12 && strip.oneLine && strip.bg === 'rgb(250, 246, 241)' && strip.ctrl >= 0, JSON.stringify(strip))
   check('...the area chip says "רמות, באר שבע", and only the area id is stored (no coordinates)', (await areaChip(page)).includes('רמות, באר שבע') && await page.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage })) === '{"riff-area":"bs-ramot"}{}')
   check('..."my area" is a PILL on the map ("האזור שלי" + outline), not a dot', JSON.stringify(await mine(page)) === '["bs-ramot"]')
@@ -254,7 +254,13 @@ if (!FILE) {
   const msg = await page.locator('.toast p').textContent()
   check(FILE ? 'page not on https (a file): "כדי להשתמש במיקום, פתחו את האתר בדפדפן", never "אין הרשאה"' : 'location denied: "אין הרשאה למיקום"',
     FILE ? msg === 'כדי להשתמש במיקום, פתחו את האתר בדפדפן' : msg === 'אין הרשאה למיקום', msg)
-  check('...one line, with a small "בחירת אזור" text link (no big button)', await page.$eval('.toast', t => t.querySelector('p').scrollWidth <= t.querySelector('p').clientWidth + 1 && t.getBoundingClientRect().height <= 40) && await page.$eval('.toast-link', e => e.textContent === 'בחירת אזור' && e.getBoundingClientRect().height <= 32))
+  check('...not clipped, with a small "בחירת אזור" text link (no big button)', await page.$eval('.toast', t => t.querySelector('p').scrollWidth <= t.querySelector('p').clientWidth + 1 && t.getBoundingClientRect().height <= 60) && await page.$eval('.toast-link', e => e.textContent === 'בחירת אזור' && e.getBoundingClientRect().height <= 32))
+  // 320 px with a much larger system font: the text wraps to a second line, is never clipped, the toast stays inside the map and the controls stay below it
+  await page.setViewportSize({ width: 320, height: 740 }); await page.addStyleTag({ content: '.toast{font-size:17px!important}' }); await settle(page, 300)
+  const big = await page.evaluate(() => { const t = document.querySelector('.toast'), r = t.getBoundingClientRect(), p = t.querySelector('p'), m = document.querySelector('.map').getBoundingClientRect(), c = document.querySelector('.map-ctrl').getBoundingClientRect()
+    return { clipped: p.scrollWidth > p.clientWidth + 1 || p.scrollHeight > p.clientHeight + 1, inside: r.left >= m.left && r.right <= m.right, h: Math.round(r.height), ctrlGap: Math.round(c.top - r.bottom) } })
+  check('320 px, font 17 px: the toast wraps instead of clipping, stays inside the map, controls below it', !big.clipped && big.inside && big.h <= 64 && big.ctrlGap >= 0, JSON.stringify(big))
+  await page.setViewportSize({ width: 360, height: 740 }); await settle(page, 200)
   await page.locator('.toast-link').click(); await settle(page, 400)
   check('..."בחירת אזור" opens the sheet and the town/neighbourhood choice, focused', await page.evaluate(() => document.activeElement?.id) === 'area-town' && await snap(page) === 'half' && await page.locator('#area-chip').getAttribute('aria-expanded') === 'true')
   await page.selectOption('#area-town', 'באר שבע'); await page.selectOption('#area-hood', 'bs-ramot'); await settle(page, 900)
