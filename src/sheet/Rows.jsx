@@ -1,11 +1,12 @@
 import { pillText } from '../../shared/groups.js'
 import { whereLabel } from '../listing.js'
 import { describeWhen } from '../shows.js'
+import { instrumentsOf } from '../../shared/profile.js'
 
-const LOOK = { band: 'מחפש/ת להקה', jam: 'מחפש/ת ג׳אם' }
+const LOOK = { band: 'מחפש/ת להקה', jam: 'מחפש/ת ג׳אם', players: 'מחפש/ת נגנים ללהקה' }
 export const Tonight = () => <span className="tag tonight">זמין/ה הערב (נתון לדוגמה)</span>
 export const Demo = () => <span className="tag demo">דוגמה</span>
-export const levelLine = m => (m.genre ? [m.genre, `חסרים: ${m.lookingFor.join(', ')}`] : [m.instrument, m.level, LOOK[m.lookingFor]]).filter(Boolean).join(' · ')
+export const levelLine = m => (m.genre ? [m.genre, `חסרים: ${m.lookingFor.join(', ')}`] : [instrumentsOf(m).join(' ו') || null, m.level, LOOK[m.lookingFor]]).filter(Boolean).join(' · ')
 export const instrumentNames = a => (a.instruments.length ? a.instruments.join(', ') : null)
 
 /** One list row = one button. Everything it says is text (tonight is a sentence, not just a colour). */

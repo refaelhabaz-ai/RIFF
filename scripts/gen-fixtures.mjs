@@ -22,9 +22,11 @@ const hoodFor = town => town !== 'באר שבע' || rnd() < 0.15 ? null : pick(H
 const FIXED = [['באר שבע', 'bs-ramot'], ['באר שבע', 'bs-ramot'], ['באר שבע', 'bs-ramot'], ['באר שבע', 'bs-center']]
 const people = Array.from({ length: 40 }, (_, i) => {
   const [town, neighborhood] = FIXED[i] ?? (t => [t, hoodFor(t)])(pick(TOWN_POOL))
+  const id = `p${String(i + 1).padStart(2, '0')}`, name = `${pick(FIRST)} ${pick(LAST_INITIAL)}׳`
+  rnd() // this draw was the age, which is no longer collected (PROFILE-SPEC §4); kept so the rest of the data stays the same
   return {
-    id: `p${String(i + 1).padStart(2, '0')}`, name: `${pick(FIRST)} ${pick(LAST_INITIAL)}׳`, age: 14 + Math.floor(rnd() * 5),
-    instrument: pick(INSTRUMENTS), level: pick(LEVELS), genres: [...new Set([pick(GENRES), pick(GENRES)])],
+    id, name,
+    instruments: [pick(INSTRUMENTS)], level: pick(LEVELS), genres: [...new Set([pick(GENRES), pick(GENRES)])],
     lookingFor: rnd() < 0.45 ? 'band' : rnd() < 0.5 ? 'jam' : null,
     town, neighborhood,
     availableTonight: rnd() < 0.2, // stub data, not real availability

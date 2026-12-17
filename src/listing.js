@@ -1,5 +1,6 @@
 // The discovery list, as pure data: filters, the summary line, the sections and their order. No React, no map.
 import { TOWNS } from '../shared/towns.js'
+import { instrumentsOf } from '../shared/profile.js'
 import { placeLine } from '../shared/groups.js'
 import { distance, townAreaOf, areaIdOf, areaById, inArea, myArea } from '../shared/where.js'
 import { isThisWeek, dayWord } from './shows.js'
@@ -7,7 +8,7 @@ import { isThisWeek, dayWord } from './shows.js'
 export const NEAR_KM = 20
 export const CHIPS = [['all', 'הכול'], ['tonight', 'זמינים הערב'], ['looking', 'מחפשים להקה'], ['missing', 'להקות שחסר בהן נגן'], ['shows', 'הופעות השבוע']]
 export const NO_FILTER = { chip: 'all', instrument: '' }
-export const INSTRUMENT_LIST = ['גיטרה', 'בס', 'תופים', 'קלידים', 'שירה', 'כינור', 'חצוצרה', 'סקסופון']
+export { INSTRUMENTS as INSTRUMENT_LIST } from '../shared/profile.js'
 export const DEFAULT_AREA = 't-bs'
 export const isBand = x => 'genre' in x
 
@@ -25,7 +26,7 @@ export function filterItems({ people = [], bands = [], shows = [] }, { chip = 'a
   else if (chip === 'looking') { p = p.filter(x => x.lookingFor === 'band'); b = [] }
   else if (chip === 'missing') { p = []; b = b.filter(x => x.lookingFor?.length) }
   else if (chip === 'shows') { p = []; b = []; s = s.filter(x => isThisWeek(x, now)) }
-  if (instrument) { p = p.filter(x => x.instrument === instrument); b = b.filter(x => x.lookingFor?.includes(instrument)) }
+  if (instrument) { p = p.filter(x => instrumentsOf(x).includes(instrument)); b = b.filter(x => x.lookingFor?.includes(instrument)) }
   return { people: p, bands: b, shows: s }
 }
 /** What the MAP is fed: the "shows" chip never hides musicians on the map, so for it the chip counts as "all". */
