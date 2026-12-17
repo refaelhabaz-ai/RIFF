@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf8ef">
+<title>מחברת אולימפיאדת הלשון</title>
+<style>
+@font-face{font-family:"Hand";src:url(data:font/woff2;base64,__FONT_HAND__) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Body";src:url(data:font/woff2;base64,__FONT_BODY__) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Text";src:url(data:font/woff2;base64,__FONT_TEXT__) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  --paper:#fbf8ef;--line:#cfe0ee;--margin:#e8a3a3;--ink:#23272f;--ink2:#5b6270;--pen:#1f4e8c;
+  --yel:#fff176;--pink:#ffb3cf;--grn:#b9f0a8;--ok:#2e7d32;--bad:#c62828;
+  --lh:30px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Body",system-ui,sans-serif;color:var(--ink);background:#e9e4d6;font-size:17px;line-height:1.55}
+.page{max-width:460px;margin:0 auto;min-height:100vh;position:relative;background-color:var(--paper);
+  background-image:linear-gradient(to left,transparent 38px,var(--margin) 38px,var(--margin) 40px,transparent 40px),
+  repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--lh) - 1px),var(--line) calc(var(--lh) - 1px),var(--line) var(--lh));
+  background-attachment:local;padding:14px 50px 96px 16px;box-shadow:0 0 0 1px #d9d2bf}
+.holes{position:absolute;right:12px;top:0;bottom:0;width:14px;pointer-events:none;
+  background:radial-gradient(circle at 7px 7px,#e9e4d6 6px,transparent 7px) 0 40px/14px 120px repeat-y}
+h1,h2,h3,.hand{font-family:"Hand","Body",cursive;font-weight:700;letter-spacing:.5px}
+h1{font-size:44px;line-height:1;margin:6px 0 2px}
+h2{font-size:34px;line-height:1.05;margin:14px 0 6px}
+h3{font-size:27px;line-height:1.1;margin:12px 0 4px}
+.sub{color:var(--ink2);font-size:15px;margin:0 0 10px}
+.hl-y{background:linear-gradient(100deg,transparent 2%,var(--yel) 4%,var(--yel) 94%,transparent 98%);padding:0 4px;border-radius:3px}
+.hl-p{background:linear-gradient(97deg,transparent 2%,var(--pink) 4%,var(--pink) 95%,transparent 99%);padding:0 4px;border-radius:3px}
+.hl-g{background:linear-gradient(103deg,transparent 2%,var(--grn) 4%,var(--grn) 93%,transparent 98%);padding:0 4px;border-radius:3px}
+mark.ans{background:linear-gradient(100deg,transparent 2%,var(--grn) 4%,var(--grn) 94%,transparent 98%);color:inherit;padding:0 3px}
+.blu{color:var(--pen)}
+.text,.sol,.fb,.face,.opt span,.item{overflow-wrap:anywhere;word-break:break-word}
+.text{font-family:"Text","Body",serif;font-size:19px;line-height:1.65}
+button{font-family:"Body",sans-serif;font-size:17px;color:var(--ink)}
+.btn{display:block;width:100%;min-height:52px;margin:10px 0;padding:12px 14px;border:2px solid var(--ink);border-radius:14px 10px 13px 9px;
+  background:#fffdf6;text-align:right;font-weight:600;cursor:pointer;box-shadow:2px 3px 0 var(--ink)}
+.btn:active{transform:translate(2px,3px);box-shadow:none}
+.btn.pri{background:var(--yel)}
+.btn.pink{background:var(--pink)}
+.btn.grn{background:var(--grn)}
+.btn.ghost{border-style:dashed;box-shadow:none;background:transparent;font-weight:500}
+.btn small{display:block;font-weight:400;color:var(--ink2);font-size:14px}
+.row{display:flex;gap:8px}
+.row>.btn{flex:1;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{border:1.5px solid var(--ink);border-radius:999px;padding:7px 12px;background:#fffdf6;font-size:15px;cursor:pointer;min-height:38px}
+.chip.on{background:var(--yel);font-weight:700}
+input[type=search],textarea,input[type=text]{width:100%;font:inherit;font-size:18px;padding:12px;border:2px solid var(--ink);border-radius:10px;background:#fffef9}
+textarea{min-height:90px;font-family:"Text",serif}
+.list a,.item{display:block;text-decoration:none;color:inherit}
+.item{padding:10px 4px;border-bottom:1.5px dashed #c9c2ae;cursor:pointer;min-height:52px}
+.item .t{font-weight:700;font-size:18px}
+.item .m{color:var(--ink2);font-size:14px}
+.prog{height:10px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}
+.prog i{display:block;height:100%;background:var(--grn)}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:center;pointer-events:none}
+.tabs nav{pointer-events:auto;max-width:460px;width:100%;display:flex;background:#fffdf6;border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;border:0;background:transparent;padding:10px 2px 12px;font-family:"Hand",cursive;font-size:24px;line-height:1;cursor:pointer;min-height:56px}
+.tabs button.on{background:var(--yel)}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.back{border:0;background:transparent;font-size:16px;padding:10px 6px;cursor:pointer;color:var(--pen);font-weight:700;min-height:44px}
+.src{font-size:13px;color:var(--ink2);margin-top:8px}
+.src a{color:var(--pen)}
+/* flashcard */
+.card{perspective:1200px;margin:10px 0}
+.card .in{position:relative;min-height:300px;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fffef8;border:2px solid var(--ink);
+  border-radius:6px 14px 8px 12px;padding:18px 16px;overflow:auto;box-shadow:3px 4px 0 rgba(0,0,0,.15)}
+.face.b{transform:rotateY(180deg);background:#fffbe3}
+.face .tp{font-size:13px;color:var(--ink2);margin-bottom:6px}
+.face .big{font-family:"Text",serif;font-size:23px;line-height:1.5;white-space:pre-line}
+.face .ans{font-family:"Text",serif;font-size:25px;font-weight:700;margin:4px 0 10px}
+.tape{position:absolute;top:-10px;left:50%;width:90px;height:22px;margin-left:-45px;background:rgba(255,241,118,.75);transform:rotate(-3deg);z-index:2}
+.hint{text-align:center;color:var(--ink2);font-size:14px}
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink2)}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:right;margin:9px 0;padding:12px;border:2px solid var(--ink);border-radius:12px 8px 11px 9px;
+  background:#fffef9;cursor:pointer;min-height:52px;font-family:"Text",serif;font-size:18px;line-height:1.5}
+.opt b{font-family:"Body";min-width:22px}
+.opt.ok{background:var(--grn);border-color:var(--ok)}
+.opt.bad{background:var(--pink);border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.fb{margin:12px 0;padding:12px;border-right:5px solid var(--ok);background:rgba(185,240,168,.35)}
+.fb.no{border-color:var(--bad);background:rgba(255,179,207,.35)}
+.fb .h{font-family:"Hand",cursive;font-size:30px;line-height:1}
+.lab{display:inline-block;font-size:12px;border:1px solid var(--ink2);border-radius:4px;padding:0 5px;color:var(--ink2);margin-inline-start:4px}
+.orig{margin:10px 0}
+.orig img{width:100%;border:1.5px solid #bbb;background:#fff;border-radius:4px}
+.orig summary{cursor:pointer;color:var(--pen);font-weight:700;padding:8px 0;min-height:40px}
+.sol{font-family:"Text",serif;font-size:17px;line-height:1.6}
+.sol p{margin:0 0 2px}
+.score{font-family:"Hand",cursive;font-size:84px;line-height:1;text-align:center;margin:10px 0}
+.note{font-size:14px;color:var(--ink2);border:1.5px dashed var(--ink2);padding:8px 10px;border-radius:8px;margin:10px 0}
+.steps li{margin:6px 0}
+.empty{color:var(--ink2);padding:20px 0;text-align:center}
+.stat{display:flex;gap:6px;margin:8px 0}
+.stat div{flex:1;text-align:center;border:1.5px solid var(--ink);border-radius:10px;padding:6px 2px;background:#fffdf6}
+.stat b{display:block;font-family:"Hand",cursive;font-size:32px;line-height:1}
+.stat span{font-size:12px;color:var(--ink2)}
+.zoom{position:fixed;inset:0;z-index:60;background:#fffdf6;overflow:auto;-webkit-overflow-scrolling:touch}
+.zoom img{display:block;width:760px;max-width:none;margin:0 8px 40px}
+.orig img{cursor:zoom-in}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:50;font-size:15px}
+</style>
+</head>
+<body>
+<div class="page" id="page"><div class="holes"></div><div id="view"></div></div>
+<div class="tabs"><nav id="tabs">
+  <button data-t="cards">כרטיסיות</button><button data-t="exams">שאלונים</button><button data-t="study">לימוד</button><button data-t="more">התקדמות</button>
+</nav></div>
+<script id="d-exams" type="application/json">__EXAMS__</script>
+<script id="d-cards" type="application/json">__CARDS__</script>
+<script id="d-study" type="application/json">__STUDY__</script>
+<script id="d-img" type="application/json">__IMGS__</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const J=id=>JSON.parse(document.getElementById(id).textContent);
+const EXAMS=J('d-exams'), CARDS=J('d-cards'), STUDY=J('d-study');
+let IMGS=null; const img=k=>{ if(!k) return null; if(!IMGS) IMGS=J('d-img'); return IMGS[k]||null; };
+const QBY={}; EXAMS.forEach(e=>e.questions.forEach(q=>{q.exam=e.id; QBY[q.id]=q;}));
+const CBY={}; CARDS.forEach(c=>CBY[c.id]=c);
+const TOPICS=['אוצר מילים','ניבים וביטויים','צירופים','תקינות לשונית','רובדי הלשון','חוקיות וחשיבה לשונית','משחקי מילים','צפנים ופענוח'];
+const HL=['hl-y','hl-p','hl-g'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- storage ---------- */
+const KEY='olympiad-notebook-v1';
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){S={};}
+S.cards=S.cards||{}; S.quiz=S.quiz||{}; S.mistakes=S.mistakes||{}; S.qa=S.qa||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('לא הצלחתי לשמור. האחסון מלא?');}};
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200);}
+/* ---------- router ---------- */
+let TAB='cards';
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go(b.dataset.t);});
+function setTab(t){TAB=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));}
+function render(html){$('#view').onclick=null;$('#view').innerHTML=html;window.scrollTo(0,0);}
+function go(t){setTab(t);({cards:cardsHome,exams:examsHome,study:studyHome,more:moreHome})[t]();}
+/* ---------- text helpers ---------- */
+const NIK=/[\u0591-\u05C7]/g;
+function norm(s){return String(s||'').replace(NIK,'').replace(/[״"׳'`.,:;!?()\[\]\-–—_/\\״]/g,' ').replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ').replace(/\s+/g,' ').trim();}
+const squash=s=>norm(s).replace(/ /g,'');
+function stemHtml(q){const out=[];let cur='';
+  q.stem.forEach(l=>{l=l.trim();if(!l)return;const brk=/^(•|[א-ו][.)]\s|\d+[.)]\s|_{3,})/.test(l)||/[:?]$/.test(cur)||/_{5,}$/.test(cur)||l.length<25&&cur.length<25;
+    if(cur&&brk){out.push(cur);cur=l;}else cur=cur?cur+' '+l:l;});
+  if(cur)out.push(cur);return out.map(l=>'<p style="margin:0 0 6px">'+esc(l)+'</p>').join('');}
+/* =================== FLASHCARDS =================== */
+let CF={topics:[],src:'all',only:'all',shuffle:true,q:''};
+function cstate(id){return S.cards[id]||{box:0,n:0};}
+function cardSource(c){return c.id[0]==='q'?'exam':c.id[0]==='w'?'wikt':'acad';}
+function filtered(){
+  return CARDS.filter(c=>(CF.topics.length===0||CF.topics.includes(c.topic))&&(CF.src==='all'||cardSource(c)===CF.src)
+   &&(CF.only==='all'||(CF.only==='unknown'&&S.cards[c.id]&&S.cards[c.id].st==='no')||(CF.only==='again'&&S.cards[c.id]&&S.cards[c.id].st==='again')
+      ||(CF.only==='new'&&!S.cards[c.id])||(CF.only==='weak'&&S.cards[c.id]&&S.cards[c.id].st!=='yes')));
+}
+function cardsHome(){
+  const cnt=t=>CARDS.filter(c=>c.topic===t).length;
+  const st={yes:0,no:0,again:0};Object.values(S.cards).forEach(v=>{if(st[v.st]!=null)st[v.st]++;});
+  const f=filtered();
+  render(`<h1>כרטיסיות</h1><p class="sub">${CARDS.length} כרטיסים · מהשאלונים, מהאקדמיה ללשון ומוויקימילון</p>
+  <div class="stat"><div><b>${st.yes}</b><span>יודע</span></div><div><b>${st.no}</b><span>לא יודע</span></div><div><b>${st.again}</b><span>לחזור</span></div></div>
+  <h3>נושא</h3><div class="chips" id="ctop">${TOPICS.filter(t=>cnt(t)).map(t=>`<button class="chip ${CF.topics.includes(t)?'on':''}" data-t="${t}">${t} · ${cnt(t)}</button>`).join('')}</div>
+  <h3>רשימה</h3><div class="chips" id="csrc">${[['all','הכול'],['exam','מהשאלונים הרשמיים'],['acad','מילים מהאקדמיה'],['wikt','ניבים ופתגמים']].map(([k,v])=>`<button class="chip ${CF.src===k?'on':''}" data-k="${k}">${v}</button>`).join('')}</div>
+  <h3>מה לתרגל</h3><div class="chips" id="conly">${[['all','הכול'],['new','חדשים'],['weak','כל מה שעוד לא ידעתי'],['unknown','רק "לא יודע"'],['again','רק "לחזור"']].map(([k,v])=>`<button class="chip ${CF.only===k?'on':''}" data-k="${k}">${v}</button>`).join('')}</div>
+  <div class="chips"><button class="chip ${CF.shuffle?'on':''}" id="cshuf">ערבוב אקראי</button></div>
+  <button class="btn pri" id="cgo">להתחיל · ${f.length} כרטיסים<small>מה שסימנת "לא יודע" יחזור לעיתים קרובות יותר</small></button>
+  <h3>חיפוש</h3><input type="search" id="cq" placeholder="מילה, ביטוי או פירוש…" value="${esc(CF.q)}"><div id="cres" class="list"></div>`);
+  $('#ctop').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const t=b.dataset.t;CF.topics=CF.topics.includes(t)?CF.topics.filter(x=>x!==t):[...CF.topics,t];cardsHome();};
+  $('#csrc').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;CF.src=b.dataset.k;cardsHome();};
+  $('#conly').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;CF.only=b.dataset.k;cardsHome();};
+  $('#cshuf').onclick=()=>{CF.shuffle=!CF.shuffle;cardsHome();};
+  $('#cgo').onclick=()=>{const f=filtered();if(!f.length){toast('אין כרטיסים בסינון הזה');return;}startDeck(f.map(c=>c.id));};
+  const doSearch=()=>{CF.q=$('#cq').value;const q=norm(CF.q);if(q.length<2){$('#cres').innerHTML='';return;}
+    const r=CARDS.filter(c=>norm(c.f+' '+c.b+' '+c.x).includes(q)).slice(0,60);
+    $('#cres').innerHTML=r.length?r.map(c=>`<div class="item" data-id="${esc(c.id)}"><div class="t">${esc(c.b.length<40?c.b:c.f.split('\n')[0].slice(0,60))}</div><div class="m">${esc(c.f.split('\n')[0].slice(0,80))} · ${esc(c.topic)}</div></div>`).join(''):'<div class="empty">לא נמצא</div>';};
+  $('#cq').oninput=doSearch; doSearch();
+  $('#cres').onclick=e=>{const it=e.target.closest('.item');if(it)startDeck([it.dataset.id]);};
+}
+let D=null;
+function weight(id){const s=S.cards[id];if(!s)return 3;return s.st==='no'?8:s.st==='again'?4:Math.max(.4,2/(1+s.box));}
+function startDeck(ids){
+  if(CF.shuffle)ids=ids.slice().sort(()=>Math.random()-.5);
+  else ids=ids.slice().sort((a,b)=>weight(b)-weight(a));
+  D={ids,pos:0,queue:[],done:0,stats:{yes:0,no:0,again:0},last:null};next();}
+function pick(){
+  // re-show cards marked "no"/"again" after a few cards
+  const due=D.queue.findIndex(x=>x.at<=D.done);
+  if(due>=0)return D.queue.splice(due,1)[0].id;
+  if(D.pos<D.ids.length){
+    if(CF.shuffle&&D.ids.length-D.pos>1){ // weighted pick among next 12
+      const win=D.ids.slice(D.pos,D.pos+12);let tot=win.reduce((a,id)=>a+weight(id),0),r=Math.random()*tot,k=0;
+      for(;k<win.length;k++){r-=weight(win[k]);if(r<=0)break;}
+      k=Math.min(k,win.length-1);const id=win[k];D.ids.splice(D.pos+k,1);D.ids.splice(D.pos,0,id);}
+    return D.ids[D.pos++];}
+  if(D.queue.length)return D.queue.shift().id;
+  return null;}
+function next(){
+  const id=pick();
+  if(!id){render(`<div class="top"><button class="back" id="bk">→ חזרה</button></div><h2>סיימת את הסבב</h2>
+    <div class="stat"><div><b>${D.stats.yes}</b><span>יודע</span></div><div><b>${D.stats.no}</b><span>לא יודע</span></div><div><b>${D.stats.again}</b><span>לחזור</span></div></div>
+    <button class="btn pri" id="rep">סבב נוסף רק על מה שלא ידעתי</button>`);
+    $('#bk').onclick=cardsHome;$('#rep').onclick=()=>{CF.only='weak';const f=filtered();if(!f.length){toast('כל הכבוד, אין מה לחזור!');cardsHome();return;}startDeck(f.map(c=>c.id));};return;}
+  D.last=id;const c=CBY[id];const s=S.cards[id];
+  const tag=s?(s.st==='yes'?'<span class="hl-g">ידעתי</span>':s.st==='no'?'<span class="hl-p">לא ידעתי</span>':'<span class="hl-y">לחזור</span>'):'חדש';
+  render(`<div class="top"><button class="back" id="bk">→ סיום</button><span class="sub" style="margin:0">${D.done+1} · נשארו ${D.ids.length-D.pos+D.queue.length}</span></div>
+  <div class="card" id="card"><div class="in">
+   <div class="face f"><div class="tape"></div><div class="tp">${esc(c.topic)} · ${tag}</div><div class="big">${esc(c.f)}</div><p class="hint">הקישו כדי להפוך</p></div>
+   <div class="face b"><div class="tape"></div><div class="tp">${esc(c.topic)}</div><div class="ans"><span class="hl-y">${esc(c.b)}</span></div>
+    ${c.x?`<div class="text" style="font-size:17px">${esc(c.x)}</div>`:''}
+    <div class="src">מקור: ${esc(c.src)}${c.url?` · <a href="${esc(c.url)}" target="_blank" rel="noopener">קישור</a>`:''}${c.qid?` · <a href="#" id="toq">לשאלה המלאה</a>`:''}</div></div>
+  </div></div>
+  <div class="row"><button class="btn grn" data-a="yes">יודע</button><button class="btn pink" data-a="no">לא יודע</button><button class="btn pri" data-a="again">לחזור</button></div>`);
+  const card=$('#card');const fit=()=>{const h=Math.max(...[...card.querySelectorAll('.face')].map(f=>f.scrollHeight));card.querySelector('.in').style.minHeight=Math.max(300,h)+'px';};fit();
+  card.onclick=e=>{if(e.target.closest('a'))return;card.classList.toggle('flip');};
+  $('#bk').onclick=cardsHome;
+  const toq=document.getElementById('toq');if(toq)toq.onclick=e=>{e.preventDefault();e.stopPropagation();setTab('exams');runQuiz([c.qid],'שאלה מכרטיסייה',()=>{setTab('cards');next();});};
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>mark(id,b.dataset.a));
+}
+function mark(id,a){
+  const s=S.cards[id]||{box:0,n:0};s.n++;s.st=a;s.t=Date.now();
+  if(a==='yes')s.box=Math.min(5,s.box+1);else if(a==='no'){s.box=0;D.queue.push({id,at:D.done+3});}else{s.box=Math.max(0,s.box-1);D.queue.push({id,at:D.done+6});}
+  S.cards[id]=s;save();D.stats[a]++;D.done++;next();}
+/* =================== EXAMS =================== */
+function examScore(e){const r=S.quiz[e.id];return r?r:null;}
+function examsHome(){
+  const years=[...new Set(EXAMS.filter(e=>e.year).map(e=>e.year))];
+  const nm=Object.keys(S.mistakes).filter(id=>QBY[id]).length;
+  let h=`<h1>שאלונים</h1><p class="sub">כל שאלון רשמי בנפרד. שאלה אחת בכל מסך, ומיד רואים אם צדקתם ולמה.</p>
+   <button class="btn pink" id="mis">תרגול הטעויות שלי · ${nm} שאלות<small>כל שאלה שטעיתם בה בכל השאלונים</small></button>
+   <button class="btn ghost" id="bytopic">תרגול לפי נושא, מכל השאלונים</button>`;
+  for(const y of years){h+=`<h2><span class="${HL[years.indexOf(y)%3]}">${y}</span></h2>`;
+    for(const e of EXAMS.filter(x=>x.year===y)){const r=examScore(e);
+      h+=`<div class="item" data-e="${e.id}"><div class="t">${esc(e.stage)} · ${esc(e.level)}</div><div class="m">${e.questions.length} שאלות${r?` · ציון אחרון ${r.last}% · הכי טוב ${r.best}%`:''}</div>${r?`<div class="prog"><i style="width:${r.best}%"></i></div>`:''}</div>`;}}
+  const smp=EXAMS.find(e=>!e.year);
+  if(smp){const r=examScore(smp);h+=`<h2><span class="hl-g">לדוגמה</span></h2><div class="item" data-e="${smp.id}"><div class="t">${esc(smp.title)}</div><div class="m">${smp.questions.length} שאלות${r?` · הכי טוב ${r.best}%`:''}</div></div>`;}
+  render(h);
+  $('#view').onclick=e=>{const it=e.target.closest('[data-e]');if(it)examIntro(it.dataset.e);};
+  $('#mis').onclick=e=>{e.stopPropagation();const ids=Object.keys(S.mistakes).filter(id=>QBY[id]);if(!ids.length){toast('אין טעויות שמורות עדיין');return;}runQuiz(ids,'תרגול הטעויות',examsHome);};
+  $('#bytopic').onclick=e=>{e.stopPropagation();topicPicker();};
+}
+function topicPicker(){
+  render(`<div class="top"><button class="back" id="bk">→ חזרה</button></div><h2>תרגול לפי נושא</h2><p class="sub">השאלות מכל השנים, בסדר אקראי</p>
+  ${TOPICS.map((t,i)=>{const n=EXAMS.reduce((a,e)=>a+e.questions.filter(q=>q.topic===t).length,0);return `<button class="btn" data-t="${t}"><span class="${HL[i%3]}">${t}</span><small>${n} שאלות</small></button>`;}).join('')}`);
+  $('#bk').onclick=examsHome;
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const ids=[];EXAMS.forEach(e=>e.questions.forEach(q=>{if(q.topic===b.dataset.t)ids.push(q.id);}));ids.sort(()=>Math.random()-.5);runQuiz(ids,b.dataset.t,topicPicker);});
+}
+function examIntro(eid){
+  const e=EXAMS.find(x=>x.id===eid);const r=examScore(e);
+  const mc=e.questions.filter(q=>q.kind==='mc').length;
+  render(`<div class="top"><button class="back" id="bk">→ כל השאלונים</button></div>
+  <h2>${esc(e.title)}</h2><p class="sub">${e.questions.length} שאלות · ${mc} אמריקאיות · ${e.questions.length-mc} פתוחות</p>
+  ${r?`<p>ציון אחרון: <span class="hl-y">${r.last}%</span> · הכי טוב: <span class="hl-g">${r.best}%</span></p>`:''}
+  ${e.hasQ?'':'<div class="note">את השאלון הזה (בלי פתרונות) לא הצלחתי להוריד מהאתר, ולכן נוסח השאלות נלקח מקובץ הפתרונות והתשובות הוסתרו. ייתכן שחסרות בו הדגשות. איורים מוצגים אחרי שעונים.</div>'}
+  <button class="btn pri" id="go">להתחיל מההתחלה</button>
+  <button class="btn" id="rnd">בסדר אקראי</button>
+  <div class="note">השאלות, התשובות וההסברים לקוחים מהשאלון הרשמי עם הפתרונות של אוניברסיטת תל אביב. בשאלות פתוחות צוות האולימפיאדה מקבל לעיתים תשובות נוספות. אם ניסחתם אחרת, השוו לפתרון וסמנו בעצמכם.</div>`);
+  $('#bk').onclick=examsHome;
+  const finish=()=>examIntro(eid);
+  $('#go').onclick=()=>runQuiz(e.questions.map(q=>q.id),e.title,finish,eid);
+  $('#rnd').onclick=()=>runQuiz(e.questions.map(q=>q.id).sort(()=>Math.random()-.5),e.title,finish,eid);
+}
+let Q=null;
+function runQuiz(ids,title,onExit,examId){Q={ids,title,i:0,res:{},onExit,examId};showQ();}
+function origBlock(q,open){
+  const k=q.qimg;if(!k)return '';
+  return `<details class="orig" ${open?'open':''}><summary>${open?'השאלה כפי שהופיעה בשאלון (הקישו להגדלה)':'להציג את השאלה המקורית'}</summary><img alt="השאלה מהשאלון המקורי" data-img="${k}"></details>`;}
+function hydrate(){document.querySelectorAll('img[data-img]').forEach(im=>{if(!im.getAttribute('src'))im.src=img(im.dataset.img);im.onclick=()=>zoom(im.src);});}
+function zoom(src){const o=document.createElement('div');o.className='zoom';o.innerHTML='<button class="btn" style="position:sticky;top:8px;width:auto;margin:8px;display:inline-block">✕ סגירה</button><img alt="">';
+  o.querySelector('img').src=src;o.querySelector('button').onclick=()=>o.remove();document.body.appendChild(o);}
+function showQ(){
+  const q=QBY[Q.ids[Q.i]];const total=Q.ids.length;
+  let h=`<div class="top"><button class="back" id="bk">→ יציאה</button></div>
+  <div class="qhead"><span>${esc(Q.title)}</span><span>${Q.i+1} / ${total}</span></div>
+  <div class="prog"><i style="width:${Math.round(Q.i/total*100)}%"></i></div>
+  <p class="src" style="margin-top:6px">${esc(q.src)} · <span class="hl-y">${esc(q.topic)}</span></p>
+  <div class="text">${stemHtml(q)}</div>${origBlock(q,q.visual)}`;
+  if(q.kind==='mc'){h+=`<div id="opts">${q.opts.map(o=>`<button class="opt" data-l="${o[0]}"><b>${o[0]}.</b><span>${esc(o[1])}</span></button>`).join('')}</div>`;}
+  else{h+=`<textarea id="ans" placeholder="כתבו את התשובה כאן…"></textarea>
+    <button class="btn pri" id="chk">${q.acc&&q.acc.length?'לבדוק':'לבדוק מול הפתרון'}</button>`;}
+  h+=`<div id="fb"></div>`;
+  render(h);hydrate();
+  $('#bk').onclick=()=>{if(Object.keys(Q.res).length&&!confirm('לצאת מהשאלון? התשובות עד עכשיו לא ייכנסו לציון.'))return;Q.onExit();};
+  if(q.kind==='mc'){$('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    const ok=q.correct.includes(b.dataset.l);
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(q.correct.includes(x.dataset.l))x.classList.add('ok');});
+    if(!ok)b.classList.add('bad');feedback(q,ok);};}
+  else{$('#chk').onclick=()=>{const v=$('#ans').value.trim();
+    const okAuto=v&&q.acc&&q.acc.some(a=>{const A=squash(a),V=squash(v);return A&&(A===V||(A.length>=3&&V.length>=3&&(V.includes(A)&&V.length<=A.length*2.5||A.includes(V)&&V.length>=A.length*0.75)));});
+    $('#chk').remove();$('#ans').readOnly=true;
+    if(okAuto)feedback(q,true);else feedback(q,null,v);};}
+}
+function solBlock(q){
+  let h='';
+  if(q.kind==='mc'){if(q.expl&&q.expl.length)h+=`<div class="sol">${q.expl.map(l=>'<p>'+l+'</p>').join('')}</div>`;}
+  else{h+=`<div class="sol">${q.sol.map(l=>'<p>'+l+'</p>').join('')}</div>`;}
+  if(q.simg)h+=`<details class="orig" ${q.kind==='open'?'open':''}><summary>הפתרון כפי שהופיע בקובץ הרשמי</summary><img alt="הפתרון הרשמי" data-img="${q.simg}"></details>`;
+  else if(q.kind==='mc'&&!(q.expl&&q.expl.length))h+=`<p class="src">בפתרון הרשמי לשאלה זו מסומנת התשובה בלבד, בלי הסבר.</p>`;
+  return h;}
+function feedback(q,ok,typed){
+  let h;
+  if(ok===null){h=`<div class="fb" style="border-color:var(--pen);background:#eef4fb"><div class="h">הפתרון הרשמי</div>
+    ${q.acc&&q.acc.length&&typed?`<p class="src">התשובה שלך לא זהה לתשובה הצפויה (${esc(q.acc.join(' / '))}). אם היא נכונה בניסוח אחר, סמנו "צדקתי".</p>`:''}
+    ${solBlock(q)}<p class="src">${esc(q.src)} · השאלון הרשמי עם הפתרונות</p></div>
+    <div class="row"><button class="btn grn" id="me1">צדקתי</button><button class="btn pink" id="me0">טעיתי</button></div>`;}
+  else{h=`<div class="fb ${ok?'':'no'}"><div class="h">${ok?'נכון!':'לא נכון'}</div>${solBlock(q)}<p class="src">ההסבר מהפתרון הרשמי · ${esc(q.src)}</p></div>
+    <button class="btn pri" id="nx">${Q.i+1<Q.ids.length?'לשאלה הבאה':'לסיכום'}</button>`;}
+  $('#fb').innerHTML=h;hydrate();
+  const rec=v=>{Q.res[q.id]=v;if(v)delete S.mistakes[q.id];else S.mistakes[q.id]=Date.now();S.qa[q.id]=v?1:0;save();};
+  if(ok===null){$('#me1').onclick=()=>{rec(true);nextQ();};$('#me0').onclick=()=>{rec(false);nextQ();};}
+  else{rec(ok);$('#nx').onclick=nextQ;}
+  $('#fb').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function nextQ(){Q.i++;if(Q.i<Q.ids.length)showQ();else endQuiz();}
+function endQuiz(){
+  const ids=Q.ids;const good=ids.filter(id=>Q.res[id]).length;const pct=Math.round(good/ids.length*100);
+  if(Q.examId){const r=S.quiz[Q.examId]||{best:0};r.last=pct;r.best=Math.max(r.best||0,pct);r.t=Date.now();S.quiz[Q.examId]=r;save();}
+  const bad=ids.filter(id=>!Q.res[id]);
+  render(`<div class="top"><button class="back" id="bk">→ חזרה</button></div><h2>${esc(Q.title)}</h2>
+  <div class="score"><span class="${pct>=70?'hl-g':pct>=40?'hl-y':'hl-p'}">${pct}%</span></div>
+  <p style="text-align:center">${good} מתוך ${ids.length} נכונות</p>
+  ${bad.length?`<button class="btn pink" id="again">לתרגל שוב רק את ${bad.length} הטעויות</button><h3>הטעויות שלי</h3>
+  ${bad.map(id=>{const q=QBY[id];return `<div class="item" data-q="${id}"><div class="t">${esc(q.stem.join(' ').slice(0,70))}…</div><div class="m">${esc(q.src)}</div></div>`;}).join('')}`:'<p class="hand" style="font-size:34px;text-align:center">בלי אף טעות!</p>'}`);
+  const exit=Q.onExit;$('#bk').onclick=exit;
+  if(bad.length){$('#again').onclick=()=>runQuiz(bad,'תרגול הטעויות',exit);
+    $('#view').onclick=e=>{const it=e.target.closest('[data-q]');if(it)runQuiz([it.dataset.q],'שאלה חוזרת',exit);};}
+}
+/* =================== STUDY =================== */
+function studyHome(){
+  render(`<h1>לימוד</h1><p class="sub">דף קצר לכל סוג שאלה: איך ניגשים אליו, ודוגמה אמיתית מהשאלונים</p>
+  ${STUDY.map((s,i)=>`<div class="item" data-s="${s.id}"><div class="t"><span class="${HL[i%3]}">${esc(s.title)}</span></div><div class="m">${esc(s.topic)}</div></div>`).join('')}`);
+  $('#view').onclick=e=>{const it=e.target.closest('[data-s]');if(it)studyPage(it.dataset.s);};
+}
+function studyPage(id){
+  const s=STUDY.find(x=>x.id===id);const q=QBY[s.ex];
+  render(`<div class="top"><button class="back" id="bk">→ כל הדפים</button></div>
+  <h2>${esc(s.title)}</h2><p class="sub">${esc(s.topic)}</p>
+  <h3>מה שואלים</h3><p>${esc(s.what)}</p>
+  <h3>איך ניגשים</h3><ol class="steps">${s.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  <p><span class="hl-p">טיפ:</span> ${esc(s.tip)}</p>
+  <div class="note">ההדרכה בדף הזה נכתבה בשביל האפליקציה ואינה חלק מהחומר הרשמי. הדוגמה, התשובה וההסבר שלה לקוחים מהשאלון הרשמי.</div>
+  <h3>דוגמה פתורה <span class="lab">${esc(q.src)}</span></h3>
+  <div class="text">${stemHtml(q)}</div>${origBlock(q,q.visual)}
+  ${q.kind==='mc'?`<div>${q.opts.map(o=>`<div class="opt ${q.correct.includes(o[0])?'ok':''}" style="cursor:default"><b>${o[0]}.</b><span>${esc(o[1])}</span></div>`).join('')}</div>`:''}
+  <details class="orig"><summary>להציג את הפתרון הרשמי</summary><div class="fb">${solBlock(q)}</div></details>
+  <button class="btn pri" id="try">לנסות לבד את השאלה הזאת</button>
+  <button class="btn" id="more">עוד שאלות בנושא "${esc(s.topic)}"</button>`);hydrate();
+  document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',hydrate));
+  $('#bk').onclick=studyHome;
+  $('#try').onclick=()=>runQuiz([q.id],s.title,()=>studyPage(id));
+  $('#more').onclick=()=>{const ids=[];EXAMS.forEach(e=>e.questions.forEach(x=>{if(x.topic===s.topic)ids.push(x.id);}));ids.sort(()=>Math.random()-.5);runQuiz(ids.slice(0,10),s.topic,()=>studyPage(id));};
+}
+/* =================== MORE =================== */
+function moreHome(){
+  const qTot=EXAMS.reduce((a,e)=>a+e.questions.length,0);const done=Object.keys(S.qa).length;const right=Object.values(S.qa).filter(v=>v).length;
+  const kn=Object.values(S.cards).filter(v=>v.st==='yes').length;
+  render(`<h1>התקדמות</h1>
+  <div class="stat"><div><b>${done}</b><span>שאלות שנענו מתוך ${qTot}</span></div><div><b>${done?Math.round(right/done*100):0}%</b><span>הצלחה</span></div><div><b>${kn}</b><span>כרטיסים "יודע"</span></div></div>
+  <h3>לפי נושא</h3>${TOPICS.map(t=>{const ids=[];EXAMS.forEach(e=>e.questions.forEach(q=>{if(q.topic===t)ids.push(q.id);}));const a=ids.filter(i=>i in S.qa),r=a.filter(i=>S.qa[i]);
+    return `<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:15px"><span>${t}</span><span>${r.length}/${ids.length}</span></div><div class="prog"><i style="width:${ids.length?r.length/ids.length*100:0}%"></i></div></div>`;}).join('')}
+  <h2>גיבוי</h2><p class="sub">ההתקדמות נשמרת בדפדפן של המכשיר הזה. כדאי לייצא גיבוי מדי פעם.</p>
+  <button class="btn pri" id="exp">ייצוא גיבוי (קובץ JSON)</button>
+  <button class="btn" id="imp">ייבוא גיבוי</button><input type="file" id="file" accept=".json,application/json" style="display:none">
+  <button class="btn ghost" id="rst">איפוס כל ההתקדמות</button>
+  <h2>מקורות</h2>
+  <div class="note" style="border-style:solid">
+  <p>• <b>שאלוני האולימפיאדה והפתרונות הרשמיים</b>, תשפ"ב–תשפ"ו, החוג ללשון העברית ולבלשנות שמית, אוניברסיטת תל אביב (humanities.tau.ac.il/hebrew/hebrew-olympiad-questionnaire).</p>
+  <p>• <b>ספר האולימפיאדה: אוסף שאלות ופתרונות תשפ"ב–תשפ"ה</b>. שימש לסיווג הנושאים ולבדיקה של התשובות.</p>
+  <p>• <b>האקדמיה ללשון העברית</b>, אתר המונחים: מילון "מונחים יחידים [כללי]" (terms.hebrew-academy.org.il).</p>
+  <p>• <b>ויקימילון העברי</b>, הקטגוריות "ניבים" ו"פתגמים" (he.wiktionary.org), ברישיון CC BY-SA.</p>
+  <p>דפי הלימוד הם הדרכה שנכתבה לאפליקציה, והם מסומנים ככאלה. כל השאלות, התשובות וההסברים בשאלונים לקוחים מהחומר הרשמי.</p></div>`);
+  $('#exp').onclick=()=>{const b=new Blob([JSON.stringify({app:'olympiad-notebook',v:1,date:new Date().toISOString(),data:S})],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='olympiad-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
+  $('#imp').onclick=()=>$('#file').click();
+  $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);const x=d.data||d;
+    if(!x||typeof x!=='object'||!('cards' in x))throw 0;if(!confirm('לייבא? ההתקדמות הנוכחית תוחלף בגיבוי.'))return;S=x;S.cards=S.cards||{};S.quiz=S.quiz||{};S.mistakes=S.mistakes||{};S.qa=S.qa||{};save();toast('הגיבוי נטען');moreHome();}catch(err){toast('הקובץ לא נראה כמו גיבוי של האפליקציה');}};r.readAsText(f);};
+  $('#rst').onclick=()=>{if(confirm('למחוק את כל ההתקדמות? אי אפשר לבטל.')){S={cards:{},quiz:{},mistakes:{},qa:{}};save();moreHome();}};
+}
+go('cards');
+</script>
+</body>
+</html>
