@@ -132,8 +132,45 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 /* ---------- storage ---------- */
 const KEY='olympiad-notebook-v1';
 let S; try{S=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){S={};}
-S.cards=S.cards||{}; S.quiz=S.quiz||{}; S.mistakes=S.mistakes||{}; S.qa=S.qa||{};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('לא הצלחתי לשמור. האחסון מלא?');}};
+function fixS(){S.cards=S.cards||{}; S.quiz=S.quiz||{}; S.mistakes=S.mistakes||{}; S.qa=S.qa||{}; S.qt=S.qt||{}; S.reset=S.reset||0;}
+fixS();
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('לא הצלחתי לשמור. האחסון מלא?');}};
+const save=()=>{saveLocal();Sync.schedule();};
+/* ---------- sync (Supabase, optional) ---------- */
+function mergeS(a,b){
+  a=a||{};b=b||{};const R=Math.max(a.reset||0,b.reset||0);const o={cards:{},quiz:{},mistakes:{},qa:{},qt:{},reset:R};
+  const keys=(x,y)=>new Set([...Object.keys(x||{}),...Object.keys(y||{})]);
+  for(const k of keys(a.cards,b.cards)){const x=(a.cards||{})[k],y=(b.cards||{})[k];const w=!x?y:!y?x:((y.t||0)>(x.t||0)?y:x);if(w&&(w.t||0)>=R)o.cards[k]=w;}
+  for(const k of keys(a.qa,b.qa)){const ta=(a.qt||{})[k]||0,tb=(b.qt||{})[k]||0;const useB=!(k in (a.qa||{}))||((k in (b.qa||{}))&&tb>ta);
+    const t=useB?tb:ta;if(t>=R&&(t>0||!R)){o.qa[k]=useB?b.qa[k]:a.qa[k];if(t)o.qt[k]=t;}}
+  for(const k of keys(a.mistakes,b.mistakes)){const x=(a.mistakes||{})[k]||0,y=(b.mistakes||{})[k]||0;const w=Math.abs(y)>Math.abs(x)?y:x;if(Math.abs(w)>=R)o.mistakes[k]=w;}
+  for(const k of keys(a.quiz,b.quiz)){const x=(a.quiz||{})[k],y=(b.quiz||{})[k];
+    const cand=[x,y].filter(z=>z&&(z.t||0)>=R);if(!cand.length)continue;const nw=cand.reduce((p,c)=>(c.t||0)>(p.t||0)?c:p);
+    o.quiz[k]={best:Math.max(...cand.map(z=>z.best||0)),last:nw.last,t:nw.t};}
+  return o;}
+const Sync={KEY:'olympiad-sync-v1',cfg:null,timer:null,busy:false,status:'',last:0,
+  load(){try{this.cfg=JSON.parse(localStorage.getItem(this.KEY));}catch(e){this.cfg=null;}},
+  store(){if(this.cfg)localStorage.setItem(this.KEY,JSON.stringify(this.cfg));else localStorage.removeItem(this.KEY);},
+  on(){return !!(this.cfg&&this.cfg.url&&this.cfg.key&&this.cfg.code);},
+  async rpc(fn,body){const c=this.cfg;const h={'Content-Type':'application/json',apikey:c.key};if(/^eyJ/.test(c.key))h.Authorization='Bearer '+c.key;
+    const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);
+    try{const r=await fetch(c.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(body),signal:ctl.signal});
+      const txt=await r.text();if(!r.ok)throw new Error(r.status+' '+txt.slice(0,160));return txt?JSON.parse(txt):null;}finally{clearTimeout(tm);}},
+  schedule(){if(!this.on())return;clearTimeout(this.timer);this.timer=setTimeout(()=>this.now(),3000);},
+  async now(quiet=true){
+    if(!this.on()||this.busy)return false;if(!navigator.onLine){this.setStatus('אין חיבור לאינטרנט. ההתקדמות נשמרת בטלפון ותסונכרן אחר כך.');return false;}
+    this.busy=true;
+    try{const remote=await this.rpc('get_progress',{p_code:this.cfg.code});
+      const before=JSON.stringify(S);S=mergeS(S,remote||{});fixS();saveLocal();
+      await this.rpc('save_progress',{p_code:this.cfg.code,p_data:S});
+      this.last=Date.now();this.cfg.last=this.last;this.store();this.setStatus('מסונכרן · '+new Date(this.last).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}));
+      return before!==JSON.stringify(S);
+    }catch(e){const m=String(e.message||e);
+      this.setStatus(/40[14]|PGRST|Invalid API key|No API key/.test(m)?'החיבור ל-Supabase נכשל. בדקו את הכתובת, המפתח, ושהרצתם את קובץ ה-SQL. ('+m.slice(0,80)+')':
+        /abort|Failed to fetch|NetworkError|Load failed/i.test(m)?'השרת לא ענה. אולי הפרויקט ב-Supabase הושהה: היכנסו ל-supabase.com ולחצו Restore. ההתקדמות נשמרת בטלפון בינתיים.':'שגיאת סנכרון: '+m.slice(0,120));
+      return false;}finally{this.busy=false;}},
+  setStatus(t){this.status=t;const el=document.getElementById('syncst');if(el)el.textContent=t;}};
+Sync.load();
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200);}
 /* ---------- router ---------- */
 let TAB='cards';
@@ -172,13 +209,14 @@ function cardsHome(){
   <details class="orig" style="margin-top:28px"><summary>גיבוי ההתקדמות</summary><p class="sub">ההתקדמות נשמרת בדפדפן של המכשיר הזה.</p>
   <button class="btn" id="exp">ייצוא גיבוי (קובץ JSON)</button><button class="btn" id="imp">ייבוא גיבוי</button><input type="file" id="file" accept=".json,application/json" style="display:none">
   <button class="btn ghost" id="rst">איפוס כל ההתקדמות</button></details>
+  <details class="orig" id="syncbox" ${Sync.on()?'':''}><summary>סנכרון בין מכשירים ${Sync.on()?'· מחובר':''}</summary><div id="syncui"></div></details>
   <details class="orig"><summary>מקורות</summary><div class="note" style="border-style:solid">
   <p>• שאלוני האולימפיאדה והפתרונות הרשמיים, תשפ"ב–תשפ"ו, החוג ללשון העברית ולבלשנות שמית, אוניברסיטת תל אביב.</p>
   <p>• ספר האולימפיאדה: אוסף שאלות ופתרונות תשפ"ב–תשפ"ה (לסיווג נושאים ולבדיקת תשובות).</p>
   <p>• האקדמיה ללשון העברית, אתר המונחים: מילון "מונחים יחידים [כללי]".</p>
   <p>• ויקימילון העברי, הקטגוריות "ניבים" ו"פתגמים" (CC BY-SA).</p>
   <p>דפי הלימוד נכתבו בשביל האפליקציה ומסומנים ככאלה.</p></div></details>`);
-  backupHandlers();
+  backupHandlers();syncUI();
   $('#ctop').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const t=b.dataset.t;CF.topics=CF.topics.includes(t)?CF.topics.filter(x=>x!==t):[...CF.topics,t];cardsHome();};
   $('#csrc').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;CF.src=b.dataset.k;cardsHome();};
   $('#conly').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;CF.only=b.dataset.k;cardsHome();};
@@ -244,7 +282,7 @@ function mark(id,a){
 function examScore(e){const r=S.quiz[e.id];return r?r:null;}
 function examsHome(){
   const years=[...new Set(EXAMS.filter(e=>e.year).map(e=>e.year))];
-  const nm=Object.keys(S.mistakes).filter(id=>QBY[id]).length;
+  const nm=Object.keys(S.mistakes).filter(id=>QBY[id]&&S.mistakes[id]>0).length;
   let h=`<h1>שאלונים</h1><p class="sub">כל שאלון רשמי בנפרד. שאלה אחת בכל מסך, ומיד רואים אם צדקתם ולמה.</p>
    <button class="btn pink" id="mis">תרגול הטעויות שלי · ${nm} שאלות<small>כל שאלה שטעיתם בה בכל השאלונים</small></button>
    <button class="btn ghost" id="bytopic">תרגול לפי נושא, מכל השאלונים</button>`;
@@ -255,7 +293,7 @@ function examsHome(){
   if(smp){const r=examScore(smp);h+=`<h2><span class="hl-g">לדוגמה</span></h2><div class="item" data-e="${smp.id}"><div class="t">${esc(smp.title)}</div><div class="m">${smp.questions.length} שאלות${r?` · הכי טוב ${r.best}%`:''}</div></div>`;}
   render(h);
   $('#view').onclick=e=>{const it=e.target.closest('[data-e]');if(it)examIntro(it.dataset.e);};
-  $('#mis').onclick=e=>{e.stopPropagation();const ids=Object.keys(S.mistakes).filter(id=>QBY[id]);if(!ids.length){toast('אין טעויות שמורות עדיין');return;}runQuiz(ids,'תרגול הטעויות',examsHome);};
+  $('#mis').onclick=e=>{e.stopPropagation();const ids=Object.keys(S.mistakes).filter(id=>QBY[id]&&S.mistakes[id]>0);if(!ids.length){toast('אין טעויות שמורות עדיין');return;}runQuiz(ids,'תרגול הטעויות',examsHome);};
   $('#bytopic').onclick=e=>{e.stopPropagation();topicPicker();};
 }
 function topicPicker(){
@@ -325,7 +363,7 @@ function feedback(q,ok,typed){
   else{h=`<div class="fb ${ok?'':'no'}"><div class="h">${ok?'נכון!':'לא נכון'}</div>${solBlock(q)}<p class="src">ההסבר מהפתרון הרשמי · ${esc(q.src)}</p></div>
     <button class="btn pri" id="nx">${Q.i+1<Q.ids.length?'לשאלה הבאה':'לסיכום'}</button>`;}
   $('#fb').innerHTML=h;hydrate();
-  const rec=v=>{Q.res[q.id]=v;if(v)delete S.mistakes[q.id];else S.mistakes[q.id]=Date.now();S.qa[q.id]=v?1:0;save();};
+  const rec=v=>{Q.res[q.id]=v;const now=Date.now();if(v){if(S.mistakes[q.id])S.mistakes[q.id]=-now;}else S.mistakes[q.id]=now;S.qa[q.id]=v?1:0;S.qt[q.id]=now;save();};
   if(ok===null){$('#me1').onclick=()=>{rec(true);nextQ();};$('#me0').onclick=()=>{rec(false);nextQ();};}
   else{rec(ok);$('#nx').onclick=nextQ;}
   $('#fb').scrollIntoView({behavior:'smooth',block:'start'});
@@ -375,11 +413,46 @@ function backupHandlers(){
     const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='olympiad-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
   $('#imp').onclick=()=>$('#file').click();
   $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);const x=d.data||d;
-    if(!x||typeof x!=='object'||!('cards' in x))throw 0;if(!confirm('לייבא? ההתקדמות הנוכחית תוחלף בגיבוי.'))return;S=x;S.cards=S.cards||{};S.quiz=S.quiz||{};S.mistakes=S.mistakes||{};S.qa=S.qa||{};save();toast('הגיבוי נטען');cardsHome();}catch(err){toast('הקובץ לא נראה כמו גיבוי של האפליקציה');}};r.readAsText(f);};
-  $('#rst').onclick=()=>{if(confirm('למחוק את כל ההתקדמות? אי אפשר לבטל.')){S={cards:{},quiz:{},mistakes:{},qa:{}};save();cardsHome();}};
+    if(!x||typeof x!=='object'||!('cards' in x))throw 0;if(!confirm('לייבא? ההתקדמות הנוכחית תוחלף בגיבוי.'))return;S=mergeS(x,{});fixS();save();toast('הגיבוי נטען');cardsHome();}catch(err){toast('הקובץ לא נראה כמו גיבוי של האפליקציה');}};r.readAsText(f);};
+  $('#rst').onclick=()=>{if(confirm('למחוק את כל ההתקדמות? אי אפשר לבטל.')){S={cards:{},quiz:{},mistakes:{},qa:{},qt:{},reset:Date.now()};save();cardsHome();}};
 
 }
-go('cards');
+function genCode(){const a='abcdefghjkmnpqrstuvwxyz23456789';const r=new Uint32Array(24);(window.crypto||{getRandomValues:x=>x.map(()=>Math.random()*4e9)}).getRandomValues(r);
+  let s='';for(let i=0;i<24;i++){s+=a[r[i]%a.length];if(i%6===5&&i<23)s+='-';}return s;}
+function linkOf(c){return 'OLY1:'+btoa(unescape(encodeURIComponent(JSON.stringify({u:c.url,k:c.key,c:c.code}))));}
+function parseLink(t){t=String(t||'').trim();if(!t.startsWith('OLY1:'))return null;try{const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(5)))));return o.u&&o.k&&o.c?{url:o.u,key:o.k,code:o.c}:null;}catch(e){return null;}}
+function syncUI(){
+  const box=document.getElementById('syncui');if(!box)return;
+  if(Sync.on()){
+    box.innerHTML=`<p id="syncst" class="sub">${esc(Sync.status||'מחובר. הסנכרון קורה אוטומטית אחרי כל שינוי.')}</p>
+    <button class="btn pri" id="snow">לסנכרן עכשיו</button>
+    <p class="sub">כדי לחבר מכשיר נוסף: העתיקו את קוד החיבור, פתחו את האפליקציה במכשיר השני והדביקו אותו שם.</p>
+    <button class="btn" id="scopy">העתקת קוד חיבור למכשיר אחר</button>
+    <textarea id="slink" readonly style="min-height:70px;font-size:13px;font-family:monospace;direction:ltr">${esc(linkOf(Sync.cfg))}</textarea>
+    <button class="btn ghost" id="soff">ניתוק המכשיר הזה (ההתקדמות נשארת בטלפון)</button>`;
+    $('#snow').onclick=async()=>{Sync.setStatus('מסנכרן…');const ch=await Sync.now(false);if(ch)cardsHome();};
+    $('#scopy').onclick=async()=>{const t=linkOf(Sync.cfg);try{await navigator.clipboard.writeText(t);toast('הקוד הועתק');}catch(e){const a=$('#slink');a.select();document.execCommand&&document.execCommand('copy');toast('סמנו והעתיקו את הקוד מהתיבה');}};
+    $('#soff').onclick=()=>{if(confirm('לנתק את הסנכרון במכשיר הזה?')){Sync.cfg=null;Sync.store();Sync.status='';cardsHome();}};
+  }else{
+    box.innerHTML=`<p class="sub">אפשר לשמור את ההתקדמות בחשבון Supabase חינמי, ולקבל אותה בכל מכשיר. ההוראות בקובץ SUPABASE.md.</p>
+    <h3 style="font-size:24px">מכשיר שכבר מחובר?</h3>
+    <textarea id="spaste" placeholder="הדביקו כאן קוד חיבור (מתחיל ב-OLY1:)" style="min-height:70px;font-size:14px;direction:ltr"></textarea>
+    <button class="btn pri" id="sjoin">חיבור עם קוד</button>
+    <h3 style="font-size:24px">חיבור ראשון</h3>
+    <input type="text" id="surl" placeholder="Project URL (https://xxxx.supabase.co)" style="direction:ltr;margin-bottom:8px">
+    <input type="text" id="skey" placeholder="anon / publishable key" style="direction:ltr">
+    <button class="btn" id="snew">יצירת חשבון סנכרון חדש</button>
+    <p id="syncst" class="sub">${esc(Sync.status)}</p>`;
+    const connect=async cfg=>{Sync.cfg=cfg;Sync.store();Sync.setStatus('מתחבר…');const ok=await Sync.now(false);
+      if(Sync.last){toast('מחובר ומסונכרן');cardsHome();const d=document.getElementById('syncbox');if(d)d.open=true;}else{Sync.cfg=null;Sync.store();const st=Sync.status;cardsHome();Sync.setStatus(st);const d=document.getElementById('syncbox');if(d)d.open=true;Sync.setStatus(st);}};
+    $('#sjoin').onclick=()=>{const c=parseLink($('#spaste').value);if(!c){toast('הקוד לא תקין');return;}connect(c);};
+    $('#snew').onclick=()=>{const u=$('#surl').value.trim(),k=$('#skey').value.trim();if(!/^https:\/\/.+/.test(u)||k.length<20){toast('צריך כתובת פרויקט ומפתח');return;}connect({url:u,key:k,code:genCode()});};
+  }}
+let firstSync=true;
+async function autoSync(){if(!Sync.on())return;const ch=await Sync.now();if(ch&&document.getElementById('cgo'))cardsHome();else if(ch&&document.querySelector('[data-e]'))examsHome();}
+window.addEventListener('online',autoSync);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoSync();});
+go('cards');autoSync();
 </script>
 </body>
 </html>
