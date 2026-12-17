@@ -14,7 +14,7 @@
 | Map 1c-1b: neighbourhood/town areas instead of person points (towns always shown, neighbourhoods ≥3, pills ≤2 icons, same look in 3D and flat, no glow), dev frame-time readout, pin-on-tower | Done |
 | Map 1c-2 + polish + 1d review fixes: bottom sheet (3 snaps, default half), hidden summary line for screen readers, filters incl. "זמינים הערב", list, cards (musician, band, show, place, area), sparse states + CTAs (stubs), location button, offline banner, skip link, keyboard/focus | Done | Not yet: real messaging, real invites, real availability (all stubs); speed targets on real hardware |
 | Proxy serve-stale-on-error | Done | — |
-| **Profile & sign-up (Feature 2)** | Audit + spec written (`PROFILE-AUDIT.md`, `PROFILE-SPEC.md`), **spec approved 2026-12-17** | Build (1c) not started; waits for the owner's go |
+| **Profile & sign-up (Feature 2)** | Audit + spec written (`PROFILE-AUDIT.md`, `PROFILE-SPEC.md`), **spec approved by the owner on 2026-12-17 with these answers**: on-device storage; Depth = genres + needs + "about"; no `fit()` yet; tonight ends 03:00; listed on; at most 2 instruments | Build (1c): PR 1 (data model) waits locally until this PR is merged; then the Card flow, the profile page and the Depth cards |
 | Home, band, learning, me | Not started | Deferred, see BACKLOG.md |
 
 ## Product decision (2026-12-17)

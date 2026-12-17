@@ -1,4 +1,4 @@
-# PROFILE-SPEC — Feature 2: Profile & sign-up (phase 1b, approved by the owner 2026-12-17)
+# PROFILE-SPEC — Feature 2: Profile & sign-up (phase 1b, approved by the owner on 2026-12-17 with the answers in §9)
 
 **The job:** in under 45 seconds, a young musician makes a small "Card" and sees themselves on the RIFF map, in their neighbourhood. Everything else is optional and comes later.
 
@@ -30,23 +30,27 @@
 | `area` | Card | A neighbourhood or town id (the existing `riff-area`) | **Yes:** distance ordering (centroid of the area only) |
 | `nickname` | Card | 2–20 characters | No (display only) |
 | `tonightUntil` | Card | null, or the time it expires | **Yes:** the "זמינים הערב" chip, the red dot, sorted first |
-| `genres` | Depth | Up to 3 of the 8 existing genres | **Yes:** a tie-breaker |
-| `week` | Depth | A 7 × 3 grid (morning / afternoon / evening) | **Yes:** overlap is a tie-breaker (*later*, once there are real people) |
+| `genres` | Depth | Up to 3 of the 8 existing genres | Later (`fit()`, not shipped now); shown on the card |
 | `needs` | Depth (only for `players`) | 1–2 instruments the band is missing | **Yes:** shown as "חסר/ה: …" |
-| `about` | Depth | One prompt plus a short answer (≤ 80 characters), with example chips | No |
-| `duels` | Depth | 4 this-or-that pairs, giving a "player type" | No (display) |
-| `songs`, `influences` | Depth | Chips, ≤ 5 each | No |
-| `avatar` | Depth | One of the instrument icons (the default is your first instrument) | No |
+| `about` | Depth | One prompt plus a short answer (≤ 80 characters), with example chips (below) | No |
+| `avatar` | Not a choice yet | Your first instrument's icon | No |
 | `listed` | Setting | true by default | — |
 
-**The ranking rule (a pure function `fit(me, other)`, used only for the order of "musicians" in the list):**
+**Depth in this feature (Q2): `genres`, `needs` and `about` only.** The weekly grid, the duels (player type), songs, influences and an avatar choice are in BACKLOG until real people exist.
+
+**"About" (one prompt):** you pick one of 3 prompts and answer it, or tap an example chip to fill the answer and then edit it.
+- "הג׳אם של החלומות שלי…": "רוק בחדר חזרות", "אקוסטי בפארק", "לנגן שירים של אחרים"
+- "אני מחפש/ת מישהו/י ש…": "מתאמן/ת כל שבוע", "אוהב/ת לאלתר", "רוצה להופיע"
+- "השיר שאני הכי אוהב/ת לנגן…": free text only, no chips
+
+**The ranking rule (a pure function `fit(me, other)`). NOT shipped in this feature (Q3): the list stays in distance order until real people exist. It is kept here for later:**
 - complementary instrument, +3
 - a `band` ↔ `players` pair, +3
 - level within ±1, +1
 - tonight while you are tonight, +1
 - each shared genre, +0.5
 
-Ties then fall back to distance, then name. It is unit-tested, and *no score or count is ever displayed*. Whether to ship it in this feature is **Q3**.
+Ties then fall back to distance, then name. When it ships it is unit-tested, and *no score or count is ever displayed*.
 
 ### The flow: 6 screens, one decision each
 
@@ -117,7 +121,7 @@ No transition between steps is longer than 300 ms, and no animation blocks input
 ```
 ProfileStore = { load(): Profile|null, save(p), remove() }   // A: localStorage. B later: the same 3 calls, against an API
 Profile = { v: 1, nickname, instruments[1..2], level, lookingFor, area /* read and written through riff-area */,
-            tonightUntil: null|ISO, listed: true, depth: { genres, week, needs, about, duels, songs, influences, avatar },
+            tonightUntil: null|ISO, listed: true, depth: { genres, needs, about: { prompt, answer } },
             createdAt, updatedAt }
 ```
 
@@ -161,13 +165,13 @@ Profile = { v: 1, nickname, instruments[1..2], level, lookingFor, area /* read a
   1. **Identity card.** It is the **same `PersonCard` component** used for others: nickname, instrument icons, level, "רמות, באר שבע", and "זמין/ה הערב" when it is on. It has no "דוגמה" tag and no message button.
   2. **The "tonight" switch** sits right under the card. It is the most-used action.
   3. **Tabs, "אודות" / "מתי":**
-     - **אודות** shows what I'm looking for, genres, needs, about, player type, songs, influences. An empty field reads "+ הוספה".
-     - **מתי** shows tonight and the weekly grid.
+     - **אודות** shows what I'm looking for, genres, needs (for `players`) and the "about" answer. An empty field reads "+ הוספה".
+     - **מתי** shows tonight only for now. The weekly grid is in BACKLOG.
   4. **One button, "עריכת הכרטיס"**, opens **one edit screen**. It is a plain form with every Card and Depth field, not the animated flow. It saves on "שמירה", and "ביטול" discards.
   5. **Completeness meter: 3 states, no points.**
      - *בסיסי*: the Card is done.
-     - *טוב*: plus genres plus the weekly grid (the two fields that feed ranking).
-     - *מצוין*: plus "about" plus the duels.
+     - *טוב*: plus genres (plus needs, for `players`).
+     - *מצוין*: plus the "about" answer.
 
      It is text plus 3 segments, and the next step is offered as one Depth card ("השלמת הכרטיס: באילו סגנונות?").
   6. **Settings:** "להופיע ברשימה ובמפה", the sound, "מחיקת הכרטיס שלי", and the storage notice.
@@ -192,6 +196,7 @@ Profile = { v: 1, nickname, instruments[1..2], level, lookingFor, area /* read a
 | Where | "איפה מנגנים?" · "המיקום שלי" · "או לבחור מהרשימה" · location problems: the existing 5 lines |
 | Nickname | "איך לקרוא לך?" · hint "כינוי במה (לא שם מלא)" · errors: "לפחות 2 תווים" / "עד 20 תווים" / "בלי טלפון, מייל או קישור" |
 | Tonight | "פנוי/ה לנגן הערב?" · "כן, הערב" · "לא הערב" |
+| Depth | "באילו סגנונות? (עד 3)" · "איזה כלי חסר לכם?" · "כמה מילים עליך" · the 3 prompts and chips in §1 · "עד 80 תווים" · "שמירה" / "דילוג" |
 | Payoff | Toast "כך תופיעו במפה: נגן/ית <כלי> ב<אזור>" · link "לכרטיס שלי" |
 | Storage refused | "אי אפשר לשמור במכשיר הזה (גלישה פרטית?). הכרטיס יישמר רק עד שתסגרו את הדף." |
 | Draft resumed | "ממשיכים מאיפה שעצרת" |
@@ -233,25 +238,24 @@ Profile = { v: 1, nickname, instruments[1..2], level, lookingFor, area /* read a
 14. The scripted Card run takes < 45 s (it is expected to be far under that).
 
 **Test plan:**
-- **Unit (node:test):** the schema, validation and migration; nickname rules; `tonightUntil`; `asPerson`; `instruments[]` in the filter and `topInstruments`; the completeness state; `fit()` if Q3 says yes.
+- **Unit (node:test):** the schema, validation and migration; nickname rules; `tonightUntil`; `asPerson`; `instruments[]` in the filter and `topInstruments`; the completeness state. (`fit()` is not shipped, Q3.)
 - **e2e:** a new `tests/profile.e2e.mjs`, run served and standalone. Plus one full run of the map and sheet suites per PR, and `npm run budget`.
 
 **Suggested PRs:**
-1. The schema, the store and the `instruments[]` migration, plus removing `age` from the fixtures.
+1. The schema, the store and the `instruments[]` migration, plus removing `age` from the fixtures. (Built locally; before it is pushed, its weekly grid is replaced by `about`, and its completeness rule is updated to match §6.)
 2. The Card flow plus the payoff.
 3. The profile page, edit and delete.
-4. Depth cards, in the scope chosen in Q2.
+4. Depth cards: genres, needs and "about".
 
 ---
 
-## 9. Open questions for the owner
+## 9. The owner's answers (2026-12-17)
 
-The spec was approved as written on 2026-12-17. Where the owner gives no other answer before the build, the recommendation stands: A (on the device); Depth = genres + week + needs; `fit()` not shipped yet; 03:00; listed on; the wording as written; max 2 instruments.
-
-1. Do you approve storage **A (on the device only)** for this phase, with B as a separate, later decision?
-2. Which Depth cards should be in this feature? I suggest **genres + the weekly grid + needs** (the ones that feed ranking) and leaving about, duels, songs, influences and avatar to BACKLOG.
-3. Should the `fit()` ordering ship now, or stay as distance order until real people exist?
-4. Should "tonight" expire at **03:00** or at midnight?
-5. "Listed" on by default: OK while it is on the device only? (For B it must be decided again.)
-6. Is the payoff wording "כך תופיעו במפה" acceptable, given that others can't see you yet?
-7. Is a maximum of 2 instruments right, or should it be 3?
+The spec is **approved by the owner on 2026-12-17 with these answers**:
+1. Storage: **A, on the device only.** B is a separate, later decision.
+2. Depth cards: **genres + needs + "about"** (one prompt with example chips). The weekly grid and the duels move to BACKLOG until real people exist, along with songs, influences and an avatar choice.
+3. `fit()`: **not shipped yet.** The list stays in distance order.
+4. "Tonight" expires at **03:00** Israel time.
+5. "Listed" is **on by default** (to be decided again for B).
+6. The payoff wording "כך תופיעו במפה" is **OK**.
+7. **At most 2 instruments.**

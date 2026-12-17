@@ -14,6 +14,11 @@ No code changed. Delivery: `PROFILE-AUDIT.md`, `PROFILE-SPEC.md`, this file.
   - Privacy defaults, the profile page, Hebrew copy, accessibility, metrics.
   - 14 Definition of Done items, a test plan and the budget.
   - 7 open questions.
-- **FEATURES.md**: a new row, "Profile & sign-up: 1a + 1b awaiting approval".
+- **Owner's answers (2026-12-17)** recorded in PROFILE-SPEC §9: on-device storage; Depth = genres + needs + "about"; no `fit()` yet; tonight ends 03:00; listed on by default; the payoff wording OK; at most 2 instruments. The spec's fields, profile page, completeness meter, copy and suggested PRs now match.
+- **FEATURES.md**: the Profile row says "approved by the owner on 2026-12-17 with these answers".
+- **BACKLOG.md**:
+  - A new "Profile" section: the weekly grid, the duels, songs, influences, an avatar choice, `fit()`, accounts.
+  - **Nickname moderation** (offensive words) under pre-launch decisions, before any shared or backend step.
+  - **Richer instrument art (3D) and sounds** for the design phase.
 
 Tests: none run (documents only). The last full run was 68/68 unit and 79/79 sheet e2e.
