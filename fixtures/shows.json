@@ -1,0 +1,74 @@
+[
+ {
+  "id": "s1",
+  "title": "ערב מוזיקה 1",
+  "bandId": "b1",
+  "placeId": "meitar-learn",
+  "town": "מיתר",
+  "lat": 31.32709,
+  "lon": 34.93844,
+  "dayOffset": 0,
+  "hour": 21,
+  "synthetic": true
+ },
+ {
+  "id": "s2",
+  "title": "ערב מוזיקה 2",
+  "bandId": "b2",
+  "placeId": "ofakim-stage",
+  "town": "אופקים",
+  "lat": 31.31258,
+  "lon": 34.62085,
+  "dayOffset": 0,
+  "hour": 20,
+  "synthetic": true
+ },
+ {
+  "id": "s3",
+  "title": "ערב מוזיקה 3",
+  "bandId": "b3",
+  "placeId": "omer-jam",
+  "town": "עומר",
+  "lat": 31.26594,
+  "lon": 34.84762,
+  "dayOffset": 2,
+  "hour": 20,
+  "synthetic": true
+ },
+ {
+  "id": "s4",
+  "title": "ערב מוזיקה 4",
+  "bandId": "b4",
+  "placeId": "meitar-learn",
+  "town": "מיתר",
+  "lat": 31.32709,
+  "lon": 34.93844,
+  "dayOffset": 3,
+  "hour": 21,
+  "synthetic": true
+ },
+ {
+  "id": "s5",
+  "title": "ערב מוזיקה 5",
+  "bandId": "b5",
+  "placeId": "ofakim-stage",
+  "town": "אופקים",
+  "lat": 31.31258,
+  "lon": 34.62085,
+  "dayOffset": 5,
+  "hour": 20,
+  "synthetic": true
+ },
+ {
+  "id": "s6",
+  "title": "ערב מוזיקה 6",
+  "bandId": "b6",
+  "placeId": "omer-jam",
+  "town": "עומר",
+  "lat": 31.26594,
+  "lon": 34.84762,
+  "dayOffset": 10,
+  "hour": 20,
+  "synthetic": true
+ }
+]

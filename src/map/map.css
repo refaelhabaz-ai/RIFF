@@ -1,0 +1,31 @@
+/* ---- map overlays ---- */
+.btn, .btn-ctrl, .btn-x { font: inherit; cursor: pointer; border: 1px solid var(--rf-edge); background: var(--rf-card); color: var(--rf-tx); min-height: var(--rf-hit); min-width: var(--rf-hit); }
+.btn { padding: 0 var(--rf-s4); border-radius: var(--rf-pill); font-weight: 700; }
+.btn-ctrl { border-radius: var(--rf-r1); font-weight: 800; font-size: 13px; box-shadow: var(--rf-shadow); }
+.btn-ctrl[aria-pressed='true'] { background: var(--rf-red-soft); border-color: var(--rf-red); color: var(--rf-red-tx); }
+.btn-x { border: 0; background: none; font-size: 16px; }
+.map-status { position: absolute; top: var(--rf-s3); inset-inline: 0; margin: 0 auto; width: max-content; max-width: 90%; padding: var(--rf-s2) var(--rf-s4); background: var(--rf-card); border-radius: var(--rf-pill); box-shadow: var(--rf-shadow); }
+.map-error { position: absolute; inset: 0 0 var(--sheet-h, 0) 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--rf-s3); background: var(--rf-soft); }
+.map-error p { margin: 0; }
+.map-ctrl { position: absolute; top: var(--rf-s3); inset-inline-start: var(--rf-s3); display: flex; flex-direction: column; gap: var(--rf-s2); }
+/* the notice is a bar across the top; the controls move down while it is shown */
+.map-notice { position: absolute; top: 0; inset-inline: 0; z-index: 2; margin: 0; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: var(--rf-s2); padding: 0 var(--rf-s1) 0 var(--rf-s4); background: var(--rf-tx); color: #fff; }
+.map[data-notice] .map-ctrl, .map[data-notice] .dev { top: 64px; }
+.map-notice .btn-x { color: #fff; }
+.dev { position: absolute; top: var(--rf-s3); inset-inline-end: var(--rf-s3); display: flex; flex-direction: column; gap: var(--rf-s2); }
+.dev-row { display: flex; gap: var(--rf-s2); justify-content: flex-end; }
+
+/* MapLibre attribution stays visible (licence); its button gets a 44px tap target. Inline links inside the text are exempt.
+   The selectors repeat MapLibre's own, so they win whatever the stylesheet order. */
+.maplibregl-ctrl-attrib.maplibregl-compact { min-height: var(--rf-hit); padding: 0 var(--rf-hit) 0 0; border-radius: var(--rf-r2); }
+.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button { width: var(--rf-hit); height: var(--rf-hit); background-size: 24px; background-position: center; background-repeat: no-repeat; border-radius: var(--rf-hit); }
+.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner { padding: var(--rf-s3) var(--rf-s3) var(--rf-s3) var(--rf-s2); line-height: 1.5; }
+
+/* ---- areas ---- */
+.map-caption { position: absolute; top: var(--rf-s3); inset-inline-end: var(--rf-s3); margin: 0; width: max-content; max-width: calc(100% - 140px); padding: 2px var(--rf-s3); font-size: 12px; text-align: center; color: var(--rf-tx2); background: rgb(255 255 255 / 85%); border-radius: var(--rf-pill); pointer-events: none; }
+.map[data-notice] .map-caption { top: 64px; }
+.muted { color: var(--rf-tx2); font-size: 13px; }
+.tag { display: inline-block; margin-inline-start: var(--rf-s1); padding: 0 var(--rf-s2); font-size: 11px; font-weight: 700; color: var(--rf-tx2); background: var(--rf-soft); border-radius: var(--rf-pill); }
+.tag.tonight { color: var(--rf-red-tx); background: var(--rf-red-soft); }
+.dev-readout { direction: ltr; text-align: left; margin: 0; padding: var(--rf-s1) var(--rf-s2); max-width: 220px; font-size: 11px; line-height: 1.3; color: var(--rf-tx); background: rgb(255 255 255 / 92%); border-radius: var(--rf-r1); }
+.map:has(.dev) .map-caption { top: 152px; }

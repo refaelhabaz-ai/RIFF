@@ -1,0 +1,110 @@
+[
+ {
+  "id": "b1",
+  "name": "הדים",
+  "genre": "היפ הופ",
+  "town": "באר שבע",
+  "neighborhood": null,
+  "lookingFor": [
+   "קלידים"
+  ],
+  "members": 2,
+  "note": "להקה לדוגמה",
+  "synthetic": true
+ },
+ {
+  "id": "b2",
+  "name": "קו הרקיע",
+  "genre": "מזרחי",
+  "town": "באר שבע",
+  "neighborhood": "bs-nahal-beka",
+  "lookingFor": [
+   "כינור",
+   "תופים"
+  ],
+  "members": 2,
+  "note": "להקה לדוגמה",
+  "synthetic": true
+ },
+ {
+  "id": "b3",
+  "name": "חול נע",
+  "genre": "ג׳אז",
+  "town": "באר שבע",
+  "neighborhood": "bs-center",
+  "lookingFor": [
+   "חצוצרה"
+  ],
+  "members": 4,
+  "note": "להקה לדוגמה",
+  "synthetic": true
+ },
+ {
+  "id": "b4",
+  "name": "שעת זהב",
+  "genre": "מטאל",
+  "town": "באר שבע",
+  "neighborhood": "bs-d",
+  "lookingFor": [
+   "כינור",
+   "בס"
+  ],
+  "members": 4,
+  "note": "להקה לדוגמה",
+  "synthetic": true
+ },
+ {
+  "id": "b5",
+  "name": "צליל מדבר",
+  "genre": "פולק",
+  "town": "נתיבות",
+  "neighborhood": null,
+  "lookingFor": [
+   "סקסופון",
+   "תופים"
+  ],
+  "members": 2,
+  "note": "להקה לדוגמה",
+  "synthetic": true
+ },
+ {
+  "id": "b6",
+  "name": "שבעה נחלים",
+  "genre": "פולק",
+  "town": "באר שבע",
+  "neighborhood": "bs-k11",
+  "lookingFor": [
+   "קלידים"
+  ],
+  "members": 2,
+  "note": "להקה לדוגמה",
+  "synthetic": true
+ },
+ {
+  "id": "b7",
+  "name": "ליל חמישי",
+  "genre": "בלוז",
+  "town": "עומר",
+  "neighborhood": null,
+  "lookingFor": [
+   "שירה",
+   "תופים"
+  ],
+  "members": 2,
+  "note": "להקה לדוגמה",
+  "synthetic": true
+ },
+ {
+  "id": "b8",
+  "name": "פסנתר שבור",
+  "genre": "היפ הופ",
+  "town": "אופקים",
+  "neighborhood": null,
+  "lookingFor": [
+   "קלידים"
+  ],
+  "members": 3,
+  "note": "להקה לדוגמה",
+  "synthetic": true
+ }
+]

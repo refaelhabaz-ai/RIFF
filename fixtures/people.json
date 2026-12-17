@@ -1,0 +1,639 @@
+[
+ {
+  "id": "p01",
+  "name": "רוני ת׳",
+  "age": 17,
+  "instrument": "תופים",
+  "level": "מתקדם/ת",
+  "genres": [
+   "היפ הופ",
+   "פופ"
+  ],
+  "lookingFor": "jam",
+  "town": "באר שבע",
+  "neighborhood": "bs-ramot",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p02",
+  "name": "נוי פ׳",
+  "age": 14,
+  "instrument": "תופים",
+  "level": "ממשיך/ה",
+  "genres": [
+   "מזרחי",
+   "בלוז"
+  ],
+  "lookingFor": "band",
+  "town": "באר שבע",
+  "neighborhood": "bs-ramot",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p03",
+  "name": "דנה ש׳",
+  "age": 17,
+  "instrument": "קלידים",
+  "level": "מתחיל/ה",
+  "genres": [
+   "פולק",
+   "מטאל"
+  ],
+  "lookingFor": "band",
+  "town": "באר שבע",
+  "neighborhood": "bs-ramot",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p04",
+  "name": "עידו נ׳",
+  "age": 17,
+  "instrument": "חצוצרה",
+  "level": "ממשיך/ה",
+  "genres": [
+   "בלוז"
+  ],
+  "lookingFor": "band",
+  "town": "באר שבע",
+  "neighborhood": "bs-center",
+  "availableTonight": true,
+  "synthetic": true
+ },
+ {
+  "id": "p05",
+  "name": "נועם ד׳",
+  "age": 17,
+  "instrument": "גיטרה",
+  "level": "ממשיך/ה",
+  "genres": [
+   "פופ",
+   "מזרחי"
+  ],
+  "lookingFor": "band",
+  "town": "באר שבע",
+  "neighborhood": "bs-d",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p06",
+  "name": "יובל ת׳",
+  "age": 15,
+  "instrument": "חצוצרה",
+  "level": "מתחיל/ה",
+  "genres": [
+   "מזרחי",
+   "היפ הופ"
+  ],
+  "lookingFor": "jam",
+  "town": "באר שבע",
+  "neighborhood": "bs-c",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p07",
+  "name": "נוי צ׳",
+  "age": 17,
+  "instrument": "סקסופון",
+  "level": "ממשיך/ה",
+  "genres": [
+   "פולק",
+   "פופ"
+  ],
+  "lookingFor": "jam",
+  "town": "באר שבע",
+  "neighborhood": "bs-b",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p08",
+  "name": "נוי נ׳",
+  "age": 16,
+  "instrument": "גיטרה",
+  "level": "מתקדם/ת",
+  "genres": [
+   "מטאל",
+   "בלוז"
+  ],
+  "lookingFor": "band",
+  "town": "באר שבע",
+  "neighborhood": "bs-old-city",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p09",
+  "name": "רוני ס׳",
+  "age": 16,
+  "instrument": "שירה",
+  "level": "מתחיל/ה",
+  "genres": [
+   "רוק",
+   "מזרחי"
+  ],
+  "lookingFor": "band",
+  "town": "להבים",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p10",
+  "name": "איתי ס׳",
+  "age": 15,
+  "instrument": "גיטרה",
+  "level": "מתקדם/ת",
+  "genres": [
+   "ג׳אז",
+   "בלוז"
+  ],
+  "lookingFor": "jam",
+  "town": "מיתר",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p11",
+  "name": "גל ש׳",
+  "age": 17,
+  "instrument": "כינור",
+  "level": "מתחיל/ה",
+  "genres": [
+   "מטאל",
+   "היפ הופ"
+  ],
+  "lookingFor": null,
+  "town": "עומר",
+  "neighborhood": null,
+  "availableTonight": true,
+  "synthetic": true
+ },
+ {
+  "id": "p12",
+  "name": "ליאור נ׳",
+  "age": 18,
+  "instrument": "גיטרה",
+  "level": "מתקדם/ת",
+  "genres": [
+   "פופ",
+   "רוק"
+  ],
+  "lookingFor": "band",
+  "town": "נתיבות",
+  "neighborhood": null,
+  "availableTonight": true,
+  "synthetic": true
+ },
+ {
+  "id": "p13",
+  "name": "אופיר ג׳",
+  "age": 18,
+  "instrument": "קלידים",
+  "level": "מתחיל/ה",
+  "genres": [
+   "פולק",
+   "רוק"
+  ],
+  "lookingFor": "band",
+  "town": "מיתר",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p14",
+  "name": "אורי כ׳",
+  "age": 14,
+  "instrument": "כינור",
+  "level": "ממשיך/ה",
+  "genres": [
+   "ג׳אז",
+   "מזרחי"
+  ],
+  "lookingFor": "jam",
+  "town": "מיתר",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p15",
+  "name": "תמר פ׳",
+  "age": 17,
+  "instrument": "כינור",
+  "level": "ממשיך/ה",
+  "genres": [
+   "רוק",
+   "פולק"
+  ],
+  "lookingFor": null,
+  "town": "להבים",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p16",
+  "name": "תמר ס׳",
+  "age": 15,
+  "instrument": "בס",
+  "level": "ממשיך/ה",
+  "genres": [
+   "פופ",
+   "היפ הופ"
+  ],
+  "lookingFor": null,
+  "town": "נתיבות",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p17",
+  "name": "לירון כ׳",
+  "age": 15,
+  "instrument": "סקסופון",
+  "level": "מתחיל/ה",
+  "genres": [
+   "היפ הופ",
+   "פופ"
+  ],
+  "lookingFor": "jam",
+  "town": "באר שבע",
+  "neighborhood": "bs-c",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p18",
+  "name": "שירה ס׳",
+  "age": 17,
+  "instrument": "שירה",
+  "level": "מתחיל/ה",
+  "genres": [
+   "פופ",
+   "בלוז"
+  ],
+  "lookingFor": "band",
+  "town": "באר שבע",
+  "neighborhood": "bs-a",
+  "availableTonight": true,
+  "synthetic": true
+ },
+ {
+  "id": "p19",
+  "name": "ירין ג׳",
+  "age": 18,
+  "instrument": "חצוצרה",
+  "level": "ממשיך/ה",
+  "genres": [
+   "מטאל",
+   "בלוז"
+  ],
+  "lookingFor": "jam",
+  "town": "מיתר",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p20",
+  "name": "לירון ב׳",
+  "age": 17,
+  "instrument": "שירה",
+  "level": "מתחיל/ה",
+  "genres": [
+   "היפ הופ",
+   "פופ"
+  ],
+  "lookingFor": "band",
+  "town": "להבים",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p21",
+  "name": "רוני ג׳",
+  "age": 17,
+  "instrument": "קלידים",
+  "level": "ממשיך/ה",
+  "genres": [
+   "מזרחי",
+   "ג׳אז"
+  ],
+  "lookingFor": "band",
+  "town": "באר שבע",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p22",
+  "name": "הילה פ׳",
+  "age": 14,
+  "instrument": "קלידים",
+  "level": "ממשיך/ה",
+  "genres": [
+   "פולק"
+  ],
+  "lookingFor": "band",
+  "town": "באר שבע",
+  "neighborhood": "bs-c",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p23",
+  "name": "הילה צ׳",
+  "age": 16,
+  "instrument": "חצוצרה",
+  "level": "מתקדם/ת",
+  "genres": [
+   "רוק",
+   "מטאל"
+  ],
+  "lookingFor": "band",
+  "town": "באר שבע",
+  "neighborhood": "bs-b",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p24",
+  "name": "ליאור ד׳",
+  "age": 14,
+  "instrument": "גיטרה",
+  "level": "מתחיל/ה",
+  "genres": [
+   "מטאל",
+   "פופ"
+  ],
+  "lookingFor": "band",
+  "town": "מיתר",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p25",
+  "name": "רוני ג׳",
+  "age": 18,
+  "instrument": "שירה",
+  "level": "מתקדם/ת",
+  "genres": [
+   "היפ הופ",
+   "מטאל"
+  ],
+  "lookingFor": "jam",
+  "town": "באר שבע",
+  "neighborhood": "bs-a",
+  "availableTonight": true,
+  "synthetic": true
+ },
+ {
+  "id": "p26",
+  "name": "ירין ס׳",
+  "age": 16,
+  "instrument": "סקסופון",
+  "level": "ממשיך/ה",
+  "genres": [
+   "פופ",
+   "מזרחי"
+  ],
+  "lookingFor": "jam",
+  "town": "מיתר",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p27",
+  "name": "איתי ל׳",
+  "age": 16,
+  "instrument": "כינור",
+  "level": "מתחיל/ה",
+  "genres": [
+   "מטאל",
+   "היפ הופ"
+  ],
+  "lookingFor": "jam",
+  "town": "באר שבע",
+  "neighborhood": "bs-neve-zeev",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p28",
+  "name": "עומר ד׳",
+  "age": 14,
+  "instrument": "בס",
+  "level": "ממשיך/ה",
+  "genres": [
+   "מזרחי"
+  ],
+  "lookingFor": "jam",
+  "town": "נתיבות",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p29",
+  "name": "שקד ב׳",
+  "age": 17,
+  "instrument": "תופים",
+  "level": "מתחיל/ה",
+  "genres": [
+   "פולק",
+   "פופ"
+  ],
+  "lookingFor": null,
+  "town": "באר שבע",
+  "neighborhood": "bs-b",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p30",
+  "name": "עומר ג׳",
+  "age": 16,
+  "instrument": "סקסופון",
+  "level": "מתקדם/ת",
+  "genres": [
+   "היפ הופ",
+   "מזרחי"
+  ],
+  "lookingFor": "band",
+  "town": "באר שבע",
+  "neighborhood": "bs-b",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p31",
+  "name": "דנה כ׳",
+  "age": 15,
+  "instrument": "כינור",
+  "level": "ממשיך/ה",
+  "genres": [
+   "רוק",
+   "ג׳אז"
+  ],
+  "lookingFor": "band",
+  "town": "באר שבע",
+  "neighborhood": "bs-center",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p32",
+  "name": "עומר פ׳",
+  "age": 15,
+  "instrument": "שירה",
+  "level": "מתקדם/ת",
+  "genres": [
+   "בלוז",
+   "מזרחי"
+  ],
+  "lookingFor": "band",
+  "town": "באר שבע",
+  "neighborhood": "bs-k11",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p33",
+  "name": "רוני פ׳",
+  "age": 17,
+  "instrument": "חצוצרה",
+  "level": "מתחיל/ה",
+  "genres": [
+   "בלוז",
+   "ג׳אז"
+  ],
+  "lookingFor": "band",
+  "town": "באר שבע",
+  "neighborhood": "bs-a",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p34",
+  "name": "אביב ש׳",
+  "age": 15,
+  "instrument": "בס",
+  "level": "ממשיך/ה",
+  "genres": [
+   "פולק",
+   "מטאל"
+  ],
+  "lookingFor": "band",
+  "town": "באר שבע",
+  "neighborhood": "bs-d",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p35",
+  "name": "איתי צ׳",
+  "age": 14,
+  "instrument": "חצוצרה",
+  "level": "מתקדם/ת",
+  "genres": [
+   "היפ הופ",
+   "פולק"
+  ],
+  "lookingFor": "band",
+  "town": "עומר",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p36",
+  "name": "גל ת׳",
+  "age": 16,
+  "instrument": "חצוצרה",
+  "level": "מתקדם/ת",
+  "genres": [
+   "ג׳אז",
+   "רוק"
+  ],
+  "lookingFor": "jam",
+  "town": "באר שבע",
+  "neighborhood": "bs-b",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p37",
+  "name": "דנה ב׳",
+  "age": 17,
+  "instrument": "סקסופון",
+  "level": "מתקדם/ת",
+  "genres": [
+   "היפ הופ",
+   "פולק"
+  ],
+  "lookingFor": null,
+  "town": "באר שבע",
+  "neighborhood": "bs-c",
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p38",
+  "name": "מאיה צ׳",
+  "age": 18,
+  "instrument": "חצוצרה",
+  "level": "ממשיך/ה",
+  "genres": [
+   "היפ הופ",
+   "פולק"
+  ],
+  "lookingFor": "jam",
+  "town": "עומר",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p39",
+  "name": "אורי א׳",
+  "age": 17,
+  "instrument": "בס",
+  "level": "מתקדם/ת",
+  "genres": [
+   "מטאל",
+   "רוק"
+  ],
+  "lookingFor": "band",
+  "town": "באר שבע",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ },
+ {
+  "id": "p40",
+  "name": "הילה צ׳",
+  "age": 18,
+  "instrument": "תופים",
+  "level": "ממשיך/ה",
+  "genres": [
+   "בלוז",
+   "פולק"
+  ],
+  "lookingFor": "band",
+  "town": "עומר",
+  "neighborhood": null,
+  "availableTonight": false,
+  "synthetic": true
+ }
+]
