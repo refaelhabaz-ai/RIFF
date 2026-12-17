@@ -148,6 +148,7 @@ function mergeS(a,b){
     const cand=[x,y].filter(z=>z&&(z.t||0)>=R);if(!cand.length)continue;const nw=cand.reduce((p,c)=>(c.t||0)>(p.t||0)?c:p);
     o.quiz[k]={best:Math.max(...cand.map(z=>z.best||0)),last:nw.last,t:nw.t};}
   return o;}
+const SB_DEFAULT={url:'https://hbdccfrkjyakrnhjcspl.supabase.co',key:'sb_publishable_lzXlvfWISnPW6yuz_yOFew_kIGh22a0'};
 const Sync={KEY:'olympiad-sync-v1',cfg:null,timer:null,busy:false,status:'',last:0,
   load(){try{this.cfg=JSON.parse(localStorage.getItem(this.KEY));}catch(e){this.cfg=null;}},
   store(){if(this.cfg)localStorage.setItem(this.KEY,JSON.stringify(this.cfg));else localStorage.removeItem(this.KEY);},
@@ -434,17 +435,20 @@ function syncUI(){
     $('#scopy').onclick=async()=>{const t=linkOf(Sync.cfg);try{await navigator.clipboard.writeText(t);toast('הקוד הועתק');}catch(e){const a=$('#slink');a.select();document.execCommand&&document.execCommand('copy');toast('סמנו והעתיקו את הקוד מהתיבה');}};
     $('#soff').onclick=()=>{if(confirm('לנתק את הסנכרון במכשיר הזה?')){Sync.cfg=null;Sync.store();Sync.status='';cardsHome();}};
   }else{
-    box.innerHTML=`<p class="sub">אפשר לשמור את ההתקדמות בחשבון Supabase חינמי, ולקבל אותה בכל מכשיר. ההוראות בקובץ SUPABASE.md.</p>
-    <h3 style="font-size:24px">מכשיר שכבר מחובר?</h3>
+    box.innerHTML=`<p class="sub">שמירת ההתקדמות בשרת, כדי לקבל אותה בכל מכשיר.</p>
+    <h3 style="font-size:24px">מכשיר ראשון</h3>
+    <button class="btn pri" id="squick">הפעלת סנכרון<small>יוצר קוד סנכרון חדש ומעלה את ההתקדמות שבמכשיר הזה</small></button>
+    <h3 style="font-size:24px">מכשיר נוסף</h3>
     <textarea id="spaste" placeholder="הדביקו כאן קוד חיבור (מתחיל ב-OLY1:)" style="min-height:70px;font-size:14px;direction:ltr"></textarea>
     <button class="btn pri" id="sjoin">חיבור עם קוד</button>
-    <h3 style="font-size:24px">חיבור ראשון</h3>
-    <input type="text" id="surl" placeholder="Project URL (https://xxxx.supabase.co)" style="direction:ltr;margin-bottom:8px">
-    <input type="text" id="skey" placeholder="anon / publishable key" style="direction:ltr">
-    <button class="btn" id="snew">יצירת חשבון סנכרון חדש</button>
+    <details><summary class="sub">שרת אחר (מתקדם)</summary>
+    <input type="text" id="surl" value="${esc(SB_DEFAULT.url)}" style="direction:ltr;margin-bottom:8px">
+    <input type="text" id="skey" value="${esc(SB_DEFAULT.key)}" style="direction:ltr">
+    <button class="btn" id="snew">יצירת חשבון סנכרון בשרת הזה</button></details>
     <p id="syncst" class="sub">${esc(Sync.status)}</p>`;
     const connect=async cfg=>{Sync.cfg=cfg;Sync.store();Sync.setStatus('מתחבר…');const ok=await Sync.now(false);
       if(Sync.last){toast('מחובר ומסונכרן');cardsHome();const d=document.getElementById('syncbox');if(d)d.open=true;}else{Sync.cfg=null;Sync.store();const st=Sync.status;cardsHome();Sync.setStatus(st);const d=document.getElementById('syncbox');if(d)d.open=true;Sync.setStatus(st);}};
+    $('#squick').onclick=()=>connect({url:SB_DEFAULT.url,key:SB_DEFAULT.key,code:genCode()});
     $('#sjoin').onclick=()=>{const c=parseLink($('#spaste').value);if(!c){toast('הקוד לא תקין');return;}connect(c);};
     $('#snew').onclick=()=>{const u=$('#surl').value.trim(),k=$('#skey').value.trim();if(!/^https:\/\/.+/.test(u)||k.length<20){toast('צריך כתובת פרויקט ומפתח');return;}connect({url:u,key:k,code:genCode()});};
   }}
