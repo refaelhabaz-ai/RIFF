@@ -26,8 +26,10 @@ node scripts/gen-fixtures.mjs # regenerate the synthetic fixtures (deterministic
 node scripts/fetch-areas.mjs && node scripts/build-areas.mjs   # one-time: neighbourhood outlines from OpenStreetMap -> shared/hoods.js
 npm run build:standalone      # one HTML file: standalone/riff-core-standalone.html (opens from disk)
 node tests/map.e2e.mjs [url]      # map e2e (needs playwright-core); a file:// standalone URL also works
+node tests/sheet.e2e.mjs [url]    # sheet, list and cards e2e
+node tests/profile.e2e.mjs [url]  # the Card flow and its payoff e2e
 node tests/perf.mjs               # 3D vs flat frame times with 2,000 points (THROTTLE=4 POINTS=2000 env)
-npm run budget                    # bundle budget check (after npm run build)
+npm run budget                    # bundle budget check (after npm run build): shell, map, profile
 ```
 
 ## Layout
