@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import '../controls.css'
 import './map.css'
 import { useMap } from './useMap.js'
 import { useScene, initialScene } from './useScene.js'

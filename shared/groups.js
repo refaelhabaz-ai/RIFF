@@ -1,5 +1,5 @@
 import { TOWN_IDS, TOWN_AREAS, HOOD_AREAS, areaById } from './areas.js'
-import { inArea } from './where.js'
+import { placeLine } from './where.js'
 import { instrumentsOf } from './profile.js'
 
 /** THE one place the minimum group lives. 1 for now: every neighbourhood with at least one person is drawn.
@@ -37,14 +37,6 @@ export function groupAreas({ people = [], bands = [] }, min = MIN_GROUP, keep = 
   return { areas, shownHoods }
 }
 
-/** Where a musician or band is, in words: "בשכונת רמות" / "בשכונה א" when the neighbourhood is shown on the map, else "ב<town>".
-    Never "באזור <town>" for someone whose neighbourhood is known (with MIN_GROUP = 1 every known neighbourhood is shown).
-    `withTown` adds ", באר שבע" (cards). Never anything finer than a neighbourhood. */
-export function placeLine(item, shownHoods, { withTown = false } = {}) {
-  if (!item.neighborhood || !shownHoods.has(item.neighborhood)) return `ב${item.town}`
-  return inArea(areaById(item.neighborhood)) + (withTown ? `, ${item.town}` : '')
-}
-
 /** The text on an area's pill: "שכונה א · 5 נגנים · להקה אחת"; an empty area says so (or "אין התאמה" while a filter is on).
     The user's own area starts with "האזור שלי" (in words, not only the pill's outline). */
 export function pillText(a, filtered = false, mine = false) {
@@ -57,4 +49,4 @@ export function pillText(a, filtered = false, mine = false) {
 }
 /** Cache key for the pill image: changes whenever anything drawn on it changes. */
 export const pillKey = (a, { selected = false, filtered = false, mine = false } = {}) => `pill|${a.id}|${pillText(a, filtered, mine)}|${a.instruments.join(',')}|${a.tonight > 0 ? 1 : 0}|${mine ? 1 : 0}|${selected ? 1 : 0}`
-export { TOWN_IDS }
+export { TOWN_IDS, placeLine }

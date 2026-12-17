@@ -9,7 +9,7 @@ const html = await readFile('dist/index.html', 'utf8')
 const initialFiles = [...html.matchAll(/assets\/([^"]+\.(?:js|css))/g)].map(m => m[1])
 const all = (await readdir('dist/assets')).filter(f => /\.(js|css)$/.test(f))
 const sum = async list => (await Promise.all(list.map(gz))).reduce((a, b) => a + b, 0)
-const lazy = all.filter(f => !initialFiles.includes(f)), PROFILE = /^(CardFlow|MePage|flow)-/ // flow-*.css: the Card flow's own styles
+const lazy = all.filter(f => !initialFiles.includes(f)), PROFILE = /^(CardFlow|MePage)-|^flow-.*\.css$/ // + flow-*.css: the Card flow's own styles
 const shared = lazy.filter(f => !f.startsWith('DiscoverPage-') && !PROFILE.test(f))
 const initial = await sum(initialFiles), map = await sum(lazy.filter(f => !PROFILE.test(f)))
 const profile = await sum([...lazy.filter(f => PROFILE.test(f)), ...shared])

@@ -4,6 +4,7 @@ import { isMusicPlace } from '../map/scene.js'
 import { describeWhen } from '../shows.js'
 import { Demo, Tonight, levelLine, instrumentNames, personTitle } from './Rows.jsx'
 import { useIncremental } from './useIncremental.js'
+import { PersonFacts } from './PersonFacts.jsx'
 
 const CAT = { shop: 'חנות', practice: 'חדר חזרות', learn: 'לימוד', stage: 'במה', community: 'קהילה' }
 /** Escape closes a card (and does not also collapse the sheet). */
@@ -20,14 +21,9 @@ export function Card({ sel, item, ctx, onBack }) {
   if (sel.type === 'person' || sel.type === 'band') {
     const b = sel.type === 'band'
     title = b ? `להקה: ${item.name}` : personTitle(item)
-    body = <>
-      <p className="muted">{!item.self && <Demo />}{item.availableTonight && <Tonight mine={item.self} />}</p>
-      <p>{levelLine(item)}</p>
-      <p>{placeLine(item, shownHoods, { withTown: true })}</p>
-      {b && <p>{item.members} חברים · חסר/ה: {item.lookingFor.join(', ')}</p>}
-    </>
-    action = item.self // my own Card: no message button; it lives on this device only
-      ? <><p className="muted">הכרטיס שלך נשמר רק במכשיר הזה.</p>{ctx.onMyCard && <button type="button" className="btn btn-primary" onClick={ctx.onMyCard}>לכרטיס שלי</button>}</>
+    body = <PersonFacts item={item} shownHoods={shownHoods} band={b} />
+    action = item.self // my own Card: no message button; it lives on this device only. "עריכה" opens the one edit screen.
+      ? <><p className="muted">הכרטיס שלך נשמר רק במכשיר הזה.</p>{ctx.onEditCard && <button type="button" className="btn btn-primary" onClick={ctx.onEditCard}>עריכה</button>}</>
       : stub(b ? 'שלח/י הודעה ללהקה' : 'שלח/י הודעה')
   } else if (sel.type === 'show') {
     const p = placeOf(item.placeId)

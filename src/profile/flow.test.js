@@ -37,3 +37,12 @@ test('payoff line and area label', () => {
   assert.equal(payoffLine({ instruments: ['בס'], area: 't-omer' }), 'כך תופיעו במפה: נגן/ית בס בעומר')
   assert.equal(areaLabel('bs-ramot'), 'רמות, באר שבע'); assert.equal(areaLabel('t-omer'), 'עומר')
 })
+
+test('the meter offers the one next step: genres, then needs (for "players"), then "about", then nothing', async () => {
+  const { nextStep } = await import('./flow.js')
+  const p = { lookingFor: 'jam', depth: { genres: [], needs: [], about: null } }
+  assert.equal(nextStep(p).field, 'genres')
+  assert.equal(nextStep({ ...p, depth: { ...p.depth, genres: ['רוק'] } }).field, 'about')
+  assert.equal(nextStep({ ...p, lookingFor: 'players', depth: { ...p.depth, genres: ['רוק'] } }).field, 'needs')
+  assert.equal(nextStep({ ...p, depth: { genres: ['רוק'], needs: [], about: { prompt: 'song', answer: 'x' } } }), null)
+})
