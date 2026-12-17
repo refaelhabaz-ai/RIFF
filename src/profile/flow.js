@@ -38,3 +38,13 @@ export function nicknameExamples(instruments = [], areaId = null) {
 export const areaLabel = id => { const a = areaById(id); return !a ? '' : a.level === 'hood' ? `${a.name}, ${a.town}` : a.town }
 /** The payoff line: "כך תופיעו במפה: נגן/ית תופים בשכונת רמות". */
 export const payoffLine = p => `כך תופיעו במפה: נגן/ית ${p.instruments[0]} ${inArea(areaById(p.area))}`
+
+/** The completeness meter's words, and the one next step it offers (PROFILE-SPEC §6). null = nothing left to add. */
+export const METER_WORDS = { basic: 'בסיסי', good: 'טוב', great: 'מצוין' }
+export function nextStep(p) {
+  const d = p?.depth ?? {}
+  if (!d.genres?.length) return { field: 'genres', text: 'השלמת הכרטיס: באילו סגנונות?' }
+  if (p.lookingFor === 'players' && !d.needs?.length) return { field: 'needs', text: 'השלמת הכרטיס: איזה כלי חסר לכם?' }
+  if (!d.about?.answer) return { field: 'about', text: 'השלמת הכרטיס: כמה מילים עליך' }
+  return null
+}

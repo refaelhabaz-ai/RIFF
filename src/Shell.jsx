@@ -18,12 +18,14 @@ function EmptyPage({ title }) {
 }
 
 export function Shell() {
-  const [tab, setTab] = useState('discover'), [flow, setFlow] = useState(false), [payoff, setPayoff] = useState(0)
+  const [tab, setTab] = useState('discover'), [flow, setFlow] = useState(false), [payoff, setPayoff] = useState(0), [meMode, setMeMode] = useState('view')
   const title = TABS.find(t => t.id === tab).label
   const startCard = useCallback(() => setFlow(true), [])
   const flowDone = useCallback(() => { setFlow(false); setTab('discover'); setPayoff(n => n + 1) }, [])
   const payoffDone = useCallback(() => setPayoff(0), [])
-  const toMe = useCallback(() => setTab('me'), []), toMap = useCallback(() => setTab('discover'), [])
+  const toMe = useCallback(() => { setMeMode('view'); setTab('me') }, []), toMap = useCallback(() => setTab('discover'), [])
+  const toEdit = useCallback(() => { setMeMode('edit'); setTab('me') }, []) // "עריכה" on my own card on the map
+  const select = useCallback(id => { setMeMode('view'); setTab(id) }, [])
   if (flow) {
     return (
       <div className="shell">
@@ -35,12 +37,12 @@ export function Shell() {
     <div className="shell">
       <main className="shell-main" id="main">
         {tab === 'discover'
-          ? <Suspense fallback={<EmptyPage title={title} />}><DiscoverPage onStartCard={startCard} onMyCard={toMe} payoff={payoff} onPayoffDone={payoffDone} /></Suspense>
+          ? <Suspense fallback={<EmptyPage title={title} />}><DiscoverPage onStartCard={startCard} onMyCard={toMe} onEditCard={toEdit} payoff={payoff} onPayoffDone={payoffDone} /></Suspense>
           : tab === 'me'
-            ? <Suspense fallback={<EmptyPage title={title} />}><MePage onStartCard={startCard} onShowMap={toMap} /></Suspense>
+            ? <Suspense fallback={<EmptyPage title={title} />}><MePage key={meMode} initialMode={meMode} onStartCard={startCard} onShowMap={toMap} /></Suspense>
             : <EmptyPage key={tab} title={title} />}
       </main>
-      <BottomNav active={tab} onSelect={setTab} />
+      <BottomNav active={tab} onSelect={select} />
     </div>
   )
 }

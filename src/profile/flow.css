@@ -52,9 +52,49 @@
   .tile:active, .option:active { transform: none; }
 }
 
-/* the "אני" tab (minimal until the profile page PR) */
+/* the "אני" tab: profile page and its one edit screen */
 .me { flex: 1; min-height: 0; overflow-y: auto; }
 .me-empty, .me-card { display: flex; flex-direction: column; gap: var(--rf-s3); padding: 0 var(--rf-s4) var(--rf-s5); }
 .me-lead { margin: 0; font-size: 17px; font-weight: 700; }
 .me .btn { min-height: 48px; }
 .me-tonight { margin: 6px 0 0; color: var(--rf-red-tx); font-weight: 700; font-size: 14px; }
+
+.me-id { padding: var(--rf-s3); border: 1px solid var(--rf-edge); border-radius: var(--rf-r2); background: var(--rf-card); }
+.me-id .card-title { margin-top: 0; }
+.me-icons { display: flex; gap: 6px; margin: 0 0 var(--rf-s1); color: var(--rf-tx); }
+.me-h2 { margin: 0; font-size: 17px; font-weight: 800; }
+.me-said { margin: 0; color: var(--rf-tx2); font-size: 14px; }
+.me-said:empty { display: none; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: var(--rf-s3); width: 100%; min-height: 52px; padding: 0 var(--rf-s3); border: 1px solid var(--rf-line); border-radius: var(--rf-r1); background: var(--rf-card); color: var(--rf-tx); font: inherit; text-align: start; cursor: pointer; }
+.switch-text { display: flex; flex-direction: column; }
+.switch-text small { color: var(--rf-tx2); font-size: 12px; }
+.switch-knob { flex: none; position: relative; width: 40px; height: 24px; border-radius: 12px; background: var(--rf-line); transition: background 150ms; }
+.switch-knob::after { content: ''; position: absolute; top: 3px; inset-inline-start: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: inset-inline-start 150ms; }
+.switch[aria-checked='true'] .switch-knob { background: var(--rf-red-tx); }
+.switch[aria-checked='true'] .switch-knob::after { inset-inline-start: 19px; }
+.meter3 p { display: flex; align-items: center; gap: var(--rf-s2); margin: 0; }
+.meter3 .link { padding: 0; text-align: start; }
+.me-tabs { display: flex; border-bottom: 1px solid var(--rf-edge); }
+.me-tabs [role=tab] { flex: 1; min-height: var(--rf-hit); border: 0; border-bottom: 3px solid transparent; background: none; color: var(--rf-tx2); font: inherit; font-weight: 700; cursor: pointer; }
+.me-tabs [role=tab][aria-selected='true'] { color: var(--rf-red-tx); border-bottom-color: var(--rf-red-tx); }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px var(--rf-s3); margin: 0; }
+.facts dt { color: var(--rf-tx2); font-size: 14px; }
+.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.facts .add { min-height: 0; padding: 0; }
+.settings { display: flex; flex-direction: column; gap: var(--rf-s2); margin-top: var(--rf-s3); }
+.btn-danger { color: var(--rf-red-tx); border-color: var(--rf-red-tx); background: var(--rf-card); }
+.confirm { max-width: 320px; padding: var(--rf-s4); border: 0; border-radius: var(--rf-r2); box-shadow: var(--rf-shadow); }
+.confirm::backdrop { background: rgb(34 32 28 / 40%); }
+.confirm .me-h2 { margin-bottom: var(--rf-s3); }
+.edit { display: flex; flex-direction: column; gap: var(--rf-s4); padding: 0 var(--rf-s4) var(--rf-s5); }
+.edit .page-title { padding-inline: 0; }
+.edit .page-title:focus { outline: none; }
+.group { display: flex; flex-wrap: wrap; gap: 4px var(--rf-s2); margin: 0; padding: 0; border: 0; min-width: 0; }
+.group legend, .group .legend { width: 100%; margin-bottom: 4px; padding: 0; font-size: 14px; font-weight: 700; color: var(--rf-tx2); }
+.group > select, .group > input { width: 100%; min-height: var(--rf-hit); padding: 0 var(--rf-s2); border: 1px solid var(--rf-line); border-radius: var(--rf-r1); background: var(--rf-card); color: var(--rf-tx); font: inherit; }
+.group .area-picker { width: 100%; }
+.check { display: inline-flex; align-items: center; gap: 6px; min-height: var(--rf-hit); padding-inline-end: var(--rf-s2); }
+.check input { width: 20px; height: 20px; accent-color: var(--rf-red-tx); }
+.edit-actions { display: flex; gap: var(--rf-s2); }
+.edit-actions .btn { flex: 1; min-height: 48px; }
+@media (prefers-reduced-motion: reduce) { .switch-knob, .switch-knob::after { transition: none; } }

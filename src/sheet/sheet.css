@@ -2,7 +2,6 @@
 .discover { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
 .skip { position: absolute; inset-inline-start: var(--rf-s2); top: -80px; z-index: 20; padding: var(--rf-s3) var(--rf-s4); background: var(--rf-tx); color: #fff; border-radius: var(--rf-r1); font-weight: 700; }
 .skip:focus { top: var(--rf-s2); }
-.sr-only, .list-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .list-heading:focus { outline: none; }
 
 .map { --sheet-h: 64px; }
@@ -30,9 +29,6 @@
 .chips[data-more-end] { mask-image: linear-gradient(to right, transparent, #000 var(--fade)); }
 .chips[data-more-start] { mask-image: linear-gradient(to left, transparent, #000 var(--fade)); }
 .chips[data-more-start][data-more-end] { mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
-.chip { flex: none; min-height: var(--rf-hit); padding: 0 var(--rf-s4); border: 1px solid var(--rf-line); border-radius: var(--rf-pill); background: var(--rf-card); font-weight: 600; white-space: nowrap; cursor: pointer; }
-.chip[aria-pressed='true'] { background: var(--rf-tx); color: #fff; border-color: var(--rf-tx); }
-.chip:disabled { opacity: 0.45; cursor: default; }
 .chip-pick { display: inline-flex; align-items: center; gap: 2px; font-weight: 700; }
 .chip-pick .caret { margin-inline-start: 4px; font-size: 11px; color: var(--rf-tx2); }
 .chip-pick[aria-expanded='true'], .chip-select[data-on] { border-color: var(--rf-tx); box-shadow: inset 0 0 0 1px var(--rf-tx); }
@@ -40,10 +36,6 @@
 .chip-select select { position: absolute; inset: -1px; width: calc(100% + 2px); opacity: 0; font: inherit; cursor: pointer; } /* the native picker, laid over the chip */
 .chip-select:has(select:focus-visible) { outline: 2px solid var(--rf-red); outline-offset: 2px; }
 [data-pointer] .filters :focus-visible, [data-pointer] .filters .chip-select:has(select:focus-visible) { outline: none; } /* touch/mouse: no ring; keyboard: the real one */
-.area-picker { display: flex; gap: var(--rf-s2); margin: var(--rf-s1) 0 0; padding: 0; border: 0; min-width: 0; }
-.area-picker label { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--rf-tx2); }
-.area-picker select { min-height: var(--rf-hit); padding: 0 var(--rf-s2); font: inherit; font-size: 15px; color: var(--rf-tx); background: var(--rf-card); border: 1px solid var(--rf-line); border-radius: var(--rf-r1); }
-.link { min-height: var(--rf-hit); padding: 0 var(--rf-s2); border: 0; background: none; color: var(--rf-red-tx); font-weight: 700; text-decoration: underline; cursor: pointer; }
 
 .list-section { margin: var(--rf-s4) 0 var(--rf-s1); font-size: 13px; font-weight: 700; color: var(--rf-tx2); }
 .rows { margin: 0; padding: 0; list-style: none; }
@@ -55,19 +47,11 @@ li.row.static { cursor: default; }
 .cta p { margin: 0; flex-basis: 100%; }
 .cta-msg { font-weight: 700; }
 p.cta-msg { margin: var(--rf-s3) 0 0; }
-.btn-primary { color: #fff; background: var(--rf-red-tx); border-color: var(--rf-red-tx); }
-a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .invite { margin: var(--rf-s4) 0; }
-.note { margin: var(--rf-s1) 0; font-size: 13px; color: var(--rf-tx2); }
-.note:empty { display: none; }
 .back { margin: var(--rf-s1) 0; }
-.card-title { margin: var(--rf-s2) 0; font-size: 20px; font-weight: 800; }
-.card p { margin: var(--rf-s1) 0; }
-.tonight-line { font-weight: 700; color: var(--rf-red-tx); }
 .sentinel { height: 1px; }
 
 /* "דוגמה" stays on every synthetic item, but small and quiet */
-.tag.demo { padding: 0 5px; font-size: 10px; font-weight: 500; line-height: 16px; vertical-align: 1px; color: var(--rf-tx2); background: none; border: 1px solid var(--rf-edge); }
 .toast { position: absolute; inset-inline: var(--rf-s1); top: var(--rf-s2); z-index: 4; display: flex; align-items: center; gap: 6px; min-height: 32px; padding-block: 2px; padding-inline: var(--rf-s2) 2px; background: var(--rf-bg); color: var(--rf-tx); border: 1px solid var(--rf-edge); border-radius: 16px; box-shadow: var(--rf-shadow); font-size: 12px; line-height: 1.3; }
 .toast[hidden] { display: none; }
 .toast p { flex: 1 1 auto; min-width: 0; margin: 0; font-weight: 500; overflow-wrap: anywhere; } /* wraps to a second line when the phone font is wide */

@@ -36,7 +36,7 @@ const areasSpoken = (areas, filtered) => {
   return top.length ? `. אזורים במפה: ${top.map(a => `${a.name} ${a.members.length}`).join(', ')}` : filtered ? '' : '. אין עדיין נגנים באף אזור'
 }
 
-export default function DiscoverPage({ onStartCard, onMyCard, payoff = 0, onPayoffDone }) {
+export default function DiscoverPage({ onStartCard, onMyCard, onEditCard, payoff = 0, onPayoffDone }) {
   const params = useMemo(() => readParams(location.search, location.hash), [])
   const [fixtures, setFixtures] = useState(null), [failed, setFailed] = useState(false)
   const [points, setPoints] = useState(params.points), [taps, setTaps] = useState(0)
@@ -131,8 +131,8 @@ export default function DiscoverPage({ onStartCard, onMyCard, payoff = 0, onPayo
     onOpen: r => (r.kind === 'nearTown' ? setTown(r.item.town) : open(r.kind, r.item.id, r.key)),
     bandName: id => data.bands.find(b => b.id === id)?.name ?? '',
     placeOf: id => data.places.find(p => p.id === id),
-    onStartCard: profile ? null : onStartCard, onMyCard,
-  }), [data, groups, now, filtered, points, open, setTown, profile, onStartCard, onMyCard])
+    onStartCard: profile ? null : onStartCard, onMyCard, onEditCard,
+  }), [data, groups, now, filtered, points, open, setTown, profile, onStartCard, onMyCard, onEditCard])
 
   return (
     <div className="discover" ref={page}>

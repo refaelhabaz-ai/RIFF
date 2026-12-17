@@ -55,3 +55,11 @@ export const inArea = a => (a.level === 'hood' ? (a.name.startsWith('שכונה 
 /** The confirmation after "המיקום שלי": "אתם ברמות, באר שבע" / "אתם בשכונה א, באר שבע" / "אתם בעומר". */
 export const youAreIn = a => (a.level === 'hood' ? `אתם ב${a.name}, ${a.town}` : `אתם ב${a.town}`)
 export { areaById }
+
+/** Where a musician or band is, in words: "בשכונת רמות" / "בשכונה א" when the neighbourhood is shown on the map, else "ב<town>".
+    Never "באזור <town>" for someone whose neighbourhood is known (with MIN_GROUP = 1 every known neighbourhood is shown).
+    `withTown` adds ", באר שבע" (cards). Never anything finer than a neighbourhood. */
+export function placeLine(item, shownHoods, { withTown = false } = {}) {
+  if (!item.neighborhood || !shownHoods.has(item.neighborhood)) return `ב${item.town}`
+  return inArea(areaById(item.neighborhood)) + (withTown ? `, ${item.town}` : '')
+}

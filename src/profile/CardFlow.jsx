@@ -10,8 +10,8 @@ import { STEPS, LEVEL_WORDS, LEVEL_BARS, LOOK_WORDS, NICK_ERRORS, firstOpenStep,
 import { nicknameProblem } from '../../shared/profile.js'
 import { play, soundOn, setSoundOn } from './sound.js'
 import { reducedMotion } from '../motion.js'
-import '../map/map.css' // .btn / .btn-ctrl
-import '../sheet/sheet.css' // .chip, .sr-only, the area picker
+import { stepEntered, stepDone, cardFinished } from './metrics.js'
+import '../controls.css' // .btn, .chip, .sr-only, the area picker
 import './flow.css'
 
 const TITLES = ['על מה את/ה מנגן/ת?', 'באיזו רמה?', 'מה את/ה מחפש/ת?', 'איפה מנגנים?', 'איך לקרוא לך?', 'פנוי/ה לנגן הערב?']
@@ -24,16 +24,16 @@ export default function CardFlow({ onDone, onExit }) {
   const [step, setStep] = useState(() => firstOpenStep(store.draft.load()?.answers ?? {}))
   const [dir, setDir] = useState('fwd'), [said, setSaid] = useState(''), [err, setErr] = useState(''), [sound, setSound] = useState(soundOn)
   const [resumeAt] = useState(() => (store.draft.load() ? step : -1)) // the screen a resumed draft opened on
-  const head = useRef(null)
-  useEffect(() => { head.current?.focus() }, [step])
+  const head = useRef(null), t0 = useRef(performance.now())
+  useEffect(() => { head.current?.focus(); stepEntered(step) }, [step])
 
   const answer = patch => { const next = { ...a, ...patch }; setA(next); store.draft.save(next); return next }
-  const go = n => { setErr(''); setDir(n > step ? 'fwd' : 'back'); setStep(n) }
+  const go = n => { setErr(''); if (n > step) stepDone(step); setDir(n > step ? 'fwd' : 'back'); setStep(n) }
   const back = () => (step === 0 ? onExit() : go(step - 1))
   const finish = tonight => {
     const { ok, problems } = store.save({ ...a, tonightUntil: tonight ? tonightEnds(new Date()).toISOString() : null })
     if (!ok && problems.length) { go(firstOpenStep(a)); return }
-    store.draft.remove(); onDone()
+    store.draft.remove(); stepDone(5); cardFinished(performance.now() - t0.current); onDone()
   }
   const toggleSound = () => { const on = !sound; setSoundOn(on); setSound(on); if (on) play('click') }
 

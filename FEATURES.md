@@ -14,7 +14,7 @@
 | Map 1c-1b: neighbourhood/town areas instead of person points (towns always shown, neighbourhoods ≥3, pills ≤2 icons, same look in 3D and flat, no glow), dev frame-time readout, pin-on-tower | Done |
 | Map 1c-2 + polish + 1d review fixes: bottom sheet (3 snaps, default half), hidden summary line for screen readers, filters incl. "זמינים הערב", list, cards (musician, band, show, place, area), sparse states + CTAs (stubs), location button, offline banner, skip link, keyboard/focus | Done | Not yet: real messaging, real invites, real availability (all stubs); speed targets on real hardware |
 | Proxy serve-stale-on-error | Done | — |
-| **Profile & sign-up (Feature 2)** | Spec approved by the owner on 2026-12-17 (`PROFILE-AUDIT.md`, `PROFILE-SPEC.md`). **PR 1 data model: done. PR 2 Card flow + payoff: done** (6 screens, draft, sound off by default, reduced motion, payoff on the map, me in the list). | PR 3 profile page (tabs, one edit screen, completeness meter, delete); PR 4 Depth cards (genres, needs, "about"). Not verified: a real phone, a real screen reader, real sound on a phone. |
+| **Profile & sign-up (Feature 2)** | Spec approved by the owner on 2026-12-17 (`PROFILE-AUDIT.md`, `PROFILE-SPEC.md`). **Done: PR 1 data model; PR 2 Card flow + payoff; PR 3 profile page** (my card, tonight switch, 3-state meter, About/When tabs, one edit screen, listed/sound settings, delete with a dialog, dev step counter). | PR 4 Depth cards one at a time (genres, needs, "about"). Not verified: a real phone, a real screen reader, real sound on a phone. |
 | Home, band, learning, me | Not started | Deferred, see BACKLOG.md |
 
 ## Product decision (2026-12-17)
