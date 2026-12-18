@@ -1,52 +1,78 @@
-# CHANGES: art direction round 3, "מחברת של חדר חזרות" (design/ only, no app code)
+# CHANGES: art direction round 4, "photo-first" (design/ only, no app code)
 
-**Open:** `design/round3-sketchbook.html`. It is standalone and works offline: 74 KB of page plus 65 KB of embedded fonts, with no libraries.
+**Open:** `design/round4-photo-first.html`. It is standalone and offline, 344 KB:
+- 243 KB of photos;
+- 41 KB of Heebo;
+- 59 KB of code.
 
-**What it is:**
-- **Look:** light. Warm paper, ink, one hot red-orange, one sky blue, a yellow highlighter.
-- **Illustration:** one hand-drawn line style (an SVG doodle kit with a "wobble" filter), with flat fills offset from the line like a risograph.
-- **Paper craft:** stickers and tape tilted 2–4°.
-- **Type:** Heebo for the interface. Gveret Levin (OFL) for small annotations only.
-- **Style tile** at the top: palette, type, the full doodle kit (22 doodles), stickers and tape, and 3 motion demos.
+Round 3 (the sketchbook) is dropped entirely.
 
-**The 5 screens:**
-1. **Drum level:** a drawn mixer fader instead of three boxes. The knob slides to the chosen answer, a drawn underline appears, sparks pop (more for a higher level), and the drums in the background "get hit". Radio semantics and arrow keys are kept.
-2. **Instruments:** 8 doodle stickers. Picking one stamps a red loop with a check and wiggles the sticker. A third pick is refused gently, with a hand-written hint. The step count goes from 5 to 6 live, and a new dot pops in.
-3. **Finish:** a taped polaroid on a yellow blob, note confetti once, and the "באוויר!" arrow. "כן, הערב" lights the bulb and stamps "הערב!".
+## Research: 10 patterns from current apps
+
+Sources: Instagram, TikTok, Spotify, Strava and BeReal, plus the Mobbin onboarding study and the Appcues and UserTesting guides. I took patterns only, no brand marks or assets.
+
+1. **One question per screen, with a thin top progress bar** and a back arrow (Spotify, Strava). Onboarding should feel like it takes about a minute.
+2. **Progress must be honest:** show where you are and what's left, and never promise a length the flow won't keep.
+3. **Picking things from big media tiles**, not lists, as in Spotify's artist picker and Pinterest's interests. The selected state is a ring plus a check, and the cards stay readable.
+4. **The primary action sits in a fixed bottom dock** in the thumb zone. It stays disabled until there's a valid answer.
+5. **First impression = one full-bleed photo or video, one line and one button** (BeReal, Strava's welcome). No carousel of feature slides.
+6. **The profile has a 9:16 grid with 2 px gaps** under sticky tabs. Instagram moved to vertical thumbnails so videos fit. The stats are a single row of number plus label.
+7. **The vertical feed:** full-bleed video, an action rail on one edge, name and caption at the bottom, a thin progress line at the top, and a bottom nav with a central "+".
+8. **Motion is small and physical:** a press scale of about .97 with a spring, shared-element moves between steps, and staggered reveals. Skeletons stand in for media while it loads.
+9. **Optional asks after completion go in a bottom sheet** (notifications, "available now"). They never block the flow.
+10. **Type is restrained:** one family, hierarchy by size and weight, near-black on warm neutrals, one bright accent reserved for action and selection.
+
+## Assets
+
+- **Photos:** the 10 owner-supplied photos, enough to proceed.
+  - The source files were screen captures with white margins and rounded corners, which I trimmed.
+  - All share one grade (slightly warm, contrast ×1.08) and a fine grain. They are WebP, load lazily when a phone nears the viewport, and blur up.
+- **Licensing:** the source URL and photographer of each photo are **pending**, as recorded in ASSETS-LICENSES.md. They are for the design page only until confirmed.
+- **Still missing:** photos for voice, violin, trumpet and saxophone. On the instrument screen they appear as pills.
+- **Mood images:** the Pinterest mood images were not visible to me again this round. Nothing was stored or traced.
+
+## Screens
+
+There are 8 phones: screens 2 and 4 each come in light and dark.
+
+0. **Welcome:** a hero photo, the line "מוצאים עם מי לנגן. קרוב לבית." and one button.
+1. **Drum level** (step 2 of 6).
+2. **Instrument choice:** the count goes from 5 to 6 live, and a third pick gets a gentle "no".
+   - "המשך" flies the chosen photo into the level step, a real shared-element move.
+3. **Finish:** "הפרופיל באוויר", then a bottom sheet with "פנויים לנגן הערב?".
 4. **Profile:**
-   - a drawn story ring and instrument sticker-badges with level dots;
-   - tabs with a self-drawing underline;
-   - colourful 9:16 doodle thumbnails marked "דמו";
-   - an illustrated empty state.
-5. **Feed (mock):**
-   - the video stays dark;
-   - the chrome is in the sketchbook language: a search "note", hand-drawn icons, a taped "ג׳אם?" sticker, and torn-paper nav.
+   - cover parallax, stats, bio and chips;
+   - the "available tonight" switch, which rings the avatar;
+   - sliding tabs and a 9:16 "דמו" grid with a skeleton.
+5. **Feed:** full-bleed video, search by name, a rail with "ג׳אם?", and a bottom nav.
 
-**Checks:**
-- No errors. Fits 390 px. Every control is 44 px or more.
+## Checks
+
+- No page errors, and it fits 390 px.
+- No buttons under 44 px.
 - No gender slashes and no "כרטיס".
-- Reduced motion: a page toggle plus the system setting.
-- Unit tests 99/99; budget unchanged.
+- Reduced motion works through the system setting and the page toggle.
+- Accent contrast with white text: 6.2:1 in light, 5.0:1 in dark.
 
-**Self-critique (one pass, then fixed):**
-- **Found and fixed:**
-  - the feed layout was broken (the action rail sat over the search);
-  - the fader ticks didn't line up with the answers;
-  - the stamp showed as an empty grey circle;
-  - the thumbnail captions were invisible (a CSS name clash);
-  - the answer descriptions were in the hand font, so they moved to Heebo for readability.
-- **Hand-made or templated?** Mostly hand-made in feel: wobble, offset fills, tape, tilts. But the doodles are simple, near-geometric shapes, so up close they read as "a tidy icon set with a wobble" more than an illustrator's hand.
-- **Boring or editorial?** No: light, playful, varied rhythm between screens.
-- **Would a 15-year-old find it cool?** Probably fun. The risk is that it tips toward "kids' app": stickers and pastel blue need the rock edge from real illustration and humour.
-- **UX clear in 2 seconds?** Yes: one question, one primary button, and the progress is always honest.
-- **AI tells?**
-  - no glow, gradients-as-decoration or glass;
-  - the instrument stickers still sit on a regular 2-column grid (softened with tilts, offsets and varied widths);
-  - the polaroid scene is fairly centred and symmetric.
+## Self-critique
 
-**Where it falls short of the mood references, and what a human illustrator would add:**
-- **Characters:** band characters with personality (none here; I chose no people over weak people).
-- **Humour:** illustrations with jokes, like the astronaut drummer or the Vitruvian guitarist.
-- **Line and print:** real line-weight variation, screen-print grain and halftone inside the colour fields, and misregistration on large areas.
-- **Lettering:** hand-lettered Hebrew headings for 2–3 hero moments.
-- **The doodle kit:** a consistent redraw of all 8 instruments with more character. The kit here is a working placeholder of the language, not final art.
+After screenshotting every phone, I fixed the following:
+- the avatar rendered as a square;
+- the cover slid over the profile with parallax;
+- the avatar image filled the whole finish card;
+- a class-name clash collapsed the dark profile into one row;
+- the level bars looked like pause icons;
+- the white screenshot borders showed on the photos.
+
+- **Does it look like a real app shipping in 2026?** Mostly yes. It has the conventions of current top apps, real photos and calm type. It is not childish and not outdated.
+- **AI or template tells:**
+  - the violet accent and the rounded cards are safe and somewhat generic;
+  - "RIFF" is plain text, not a designed wordmark;
+  - the status bar is a placeholder.
+- **Would a 15-year-old musician open it?** The welcome and the feed, yes; they carry the "cool". The questionnaire is clean but quiet.
+- **Still weak:**
+  - **Resolution:** the photos are low-res (about 400–550 px wide), so they look soft on retina screens. I need the originals.
+  - **Missing photos:** 4 instruments have no photo.
+  - **Repetition:** the same handful of photos repeats across the thumbnails and feed.
+  - **Video:** the feed is a still photo, not video.
+  - **Brand:** there is no brand mark yet. A real wordmark and a distinctive accent decision would add personality.
