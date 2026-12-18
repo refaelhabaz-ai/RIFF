@@ -169,7 +169,8 @@ const Sync={KEY:'olympiad-sync-v1',cfg:null,timer:null,busy:false,status:'',last
     this.busy=true;
     try{const remote=await this.rpc('get_progress',{p_code:this.cfg.code});
       const before=JSON.stringify(S);S=mergeS(S,remote||{});fixS();saveLocal();
-      await this.rpc('save_progress',{p_code:this.cfg.code,p_data:S});
+      const body={p_code:this.cfg.code,p_data:S};if(this.cfg.user)body.p_user=this.cfg.user;
+      try{await this.rpc('save_progress',body);}catch(e){if(!body.p_user||!/PGRST202|404/.test(String(e.message)))throw e;delete body.p_user;await this.rpc('save_progress',body);}
       this.last=Date.now();this.cfg.last=this.last;this.store();this.setStatus('מסונכרן · '+new Date(this.last).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}));
       return before!==JSON.stringify(S);
     }catch(e){const m=String(e.message||e);
@@ -527,10 +528,15 @@ function codeUI(box){
     $('#snew').onclick=()=>{const u=$('#surl').value.trim(),k=$('#skey').value.trim();if(!/^https:\/\/.+/.test(u)||k.length<20){toast('צריך כתובת פרויקט ומפתח');return;}connect({url:u,key:k,code:genCode()});};
   }}
 let firstSync=true;
+/* anonymous visit counter: a random device id, no personal data */
+function logVisit(){try{if(!navigator.onLine)return;let d=localStorage.getItem('olympiad-device');
+  if(!d){d=genCode().replace(/-/g,'');localStorage.setItem('olympiad-device',d);}
+  const h={'Content-Type':'application/json',apikey:SB_DEFAULT.key};
+  fetch(SB_DEFAULT.url+'/rest/v1/rpc/log_visit',{method:'POST',headers:h,body:JSON.stringify({p_device:d,p_user:Sync.on()&&Sync.cfg.user||null})}).catch(()=>{});}catch(e){}}
 async function autoSync(){if(!Sync.on())return;const ch=await Sync.now();if(ch&&document.getElementById('cgo'))cardsHome();else if(ch&&document.querySelector('[data-e]'))examsHome();}
 window.addEventListener('online',autoSync);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoSync();});
-go('cards');updateWho();autoSync();
+go('cards');updateWho();autoSync();logVisit();
 if(!Sync.on()&&!localStorage.getItem(WELCOME_KEY))setTimeout(welcome,300);
 </script>
 </body>
