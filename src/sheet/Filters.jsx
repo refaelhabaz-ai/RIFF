@@ -17,20 +17,9 @@ function useEdges() {
   return [ref, edges]
 }
 
-/** Touch and mouse do not leave a focus ring on the filters; the keyboard does (a real focus ring). Set once for the page. */
-let modality = false
-function trackModality() {
-  if (modality || typeof document === 'undefined') return
-  modality = true
-  const root = document.documentElement
-  addEventListener('pointerdown', () => { root.dataset.pointer = '' }, true)
-  addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey && !e.altKey) delete root.dataset.pointer }, true)
-}
-
 /** One row: the area chip ("רמות, באר שבע ▾", opens the town/neighbourhood choice), the instrument chip, then the show-type chips. */
 export function Filters({ filters, onChange, areaId, onArea, areaOpen, onAreaOpen, data }) {
   const [row, edges] = useEdges(), chipRef = useRef(null)
-  useEffect(trackModality, [])
   const me = myArea(areaId), areaLabel = me.level === 'hood' ? `${me.name}, ${me.town}` : me.town
   const done = () => { onAreaOpen(false); requestAnimationFrame(() => chipRef.current?.focus()) }
   return (

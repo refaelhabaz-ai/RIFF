@@ -34,8 +34,7 @@
 .chip-pick[aria-expanded='true'], .chip-select[data-on] { border-color: var(--rf-tx); box-shadow: inset 0 0 0 1px var(--rf-tx); }
 .chip-select { position: relative; }
 .chip-select select { position: absolute; inset: -1px; width: calc(100% + 2px); opacity: 0; font: inherit; cursor: pointer; } /* the native picker, laid over the chip */
-.chip-select:has(select:focus-visible) { outline: 2px solid var(--rf-red); outline-offset: 2px; }
-[data-pointer] .filters :focus-visible, [data-pointer] .filters .chip-select:has(select:focus-visible) { outline: none; } /* touch/mouse: no ring; keyboard: the real one */
+[data-input='keyboard'] .chip-select:has(select:focus-visible) { outline: 2px solid var(--rf-tx); outline-offset: 2px; }
 
 .list-section { margin: var(--rf-s4) 0 var(--rf-s1); font-size: 13px; font-weight: 700; color: var(--rf-tx2); }
 .rows { margin: 0; padding: 0; list-style: none; }

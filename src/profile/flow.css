@@ -18,8 +18,6 @@
 .step { display: flex; flex-direction: column; gap: var(--rf-s3); animation: step-in 220ms ease-out; }
 .step[data-dir='back'] { animation-name: step-back; }
 .step h1 { margin: 0; font-size: 22px; font-weight: 800; }
-.step h1:focus { outline: none; }
-.step h1:focus-visible { outline: 2px solid var(--rf-red); }
 .step form { display: flex; flex-direction: column; gap: var(--rf-s3); }
 
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: var(--rf-s2); }
