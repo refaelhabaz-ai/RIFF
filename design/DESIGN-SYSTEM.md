@@ -49,3 +49,51 @@ The tokens and components must leave room for the video grid and the feed. Speci
 - the rail size;
 - z-layers;
 - a single number formatter.
+
+---
+
+# Round 3 candidate: "rehearsal-room sketchbook" (pending owner choice)
+
+Page: `design/round3-sketchbook.html`. It is light, playful and hand-made, and replaces the dark round-2 look if chosen.
+
+## Tokens
+| Token | Value | Use |
+|---|---|---|
+| paper / paper-2 | `#f7f0e3` / `#fffaf1` | background / stickers and raised paper |
+| ink / ink-2 | `#1f1b17` / `#5b524a` | text and lines / secondary text |
+| hot / hot-text | `#ff4a1c` / `#c4320e` | fills, primary button, stamps / red text (5.3:1 on paper) |
+| blue / blue-text | `#4d9de0` / `#1f5f99` | secondary fills / focus ring |
+| yellow | `#ffe36e` | highlighter, tape, blobs |
+| line | ink at 16% | dashed separators |
+| type | Heebo: h1 700/26, body 15–16, small 13. Gveret Levin: annotations only (19–26 px) | the hand face never carries a question or an answer |
+| radius | `--r-blob` (uneven corners) | buttons, stickers |
+| motion | spring `(.3,1.5,.5,1)`, ease `(.2,.8,.2,1)`; every move ≤ 600 ms | the idle "breathe" is the only loop; it stops under reduced motion |
+| paper texture | inline SVG feTurbulence tile | page, phone and nav backgrounds |
+
+## Doodle kit
+- **Format:** inline SVG `<symbol>`s, reused with `<use>`.
+- **Instruments:** guitar, bass, drums, keys, mic, violin, trumpet, sax.
+- **Extras:**
+  - music and gear: note, notes, star, spark, amp, headphones, cassette, lightning bolt, bulb, calendar;
+  - drawn marks: arrow, underline, loop, check, wobbly dot, story ring, fader track, blob;
+  - interface icons: heart, comment, share, search, home, pin, band, book, user, back, close, gear, play.
+- **Structure:** each symbol has an optional fill shape (`style="fill:var(--f)"`, offset about 2.5 px like a risograph misregister) and a `g.l` line group in `currentColor` with round caps.
+- **Draw-in:** every line gets `pathLength="1"`, so any doodle can draw itself in with `stroke-dashoffset` (`.draw` + `.in` or `.go`).
+
+## Wobble filter
+- **`#wob`:** feTurbulence `baseFrequency .045`, 2 octaves, then feDisplacementMap `scale 1.8`. Used for small doodles.
+- **`#wob-lg`:** frequency `.02`, scale 4. Used for big background doodles.
+- **Why:** the filter makes clean paths look hand-drawn without hand-tuning each one.
+
+## Stickers and tape
+- **`.sticker`:** paper-2, 1.5 px ink line, uneven radius, a small paper lift (no glow), and a tilt of ±2–4° via `--rot`.
+- **`.tape`:** translucent yellow or blue, with jagged ends from `clip-path`.
+- **Stamp:** the loop and check in hot, popping on with a spring.
+
+## Component mapping
+- **Steps:** wobbly dots.
+- **ChoiceList → fader:** used for levels. The radio semantics are kept, and the fader is decoration.
+- **ChannelGrid → sticker grid:** used for instruments.
+- **Tabs:** the underline draws itself in.
+- **VideoThumb:** coloured paper with a big cropped doodle, a hand caption and "דמו".
+- **FeedCard:** the dark video, with chrome in the sketchbook language: a search "note", hand-drawn icons, the "ג׳אם?" sticker and a torn-paper nav.

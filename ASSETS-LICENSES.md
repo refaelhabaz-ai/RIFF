@@ -24,6 +24,11 @@ Every image, icon, font or sound in the repo is listed here with its license. No
 |---|---|---|
 | Heebo | App and design pages | SIL Open Font License 1.1 |
 | Karantina, Secular One | Round-1 art-direction page only (`design/art-directions.html`) | SIL Open Font License 1.1 (checked in google/fonts METADATA) |
+| Gveret Levin (AlefAlefAlef) | Round-3 page, annotations only (`design/round3-sketchbook.html`); Hebrew subset + a digits/punctuation subset, embedded | SIL Open Font License 1.1 (checked in google/fonts `ofl/gveretlevin/METADATA.pb`, 2026-12-18); all 27 Hebrew letters present |
+
+## Round 3 doodles
+
+The doodle kit in `design/round3-sketchbook.html` was drawn here as SVG paths: 8 instruments, music marks, UI icons, tape, stickers, the paper texture and the wobble filter. No third-party art. The owner's mood images (Pinterest, not licensed) were used as mood only: they are not stored, embedded or traced. No character packs (Open Peeps, Open Doodles) were used.
 
 ## Icons
 
