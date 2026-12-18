@@ -46,5 +46,15 @@ Items come from the old RIFF app (`app/`, read-only reference). A feature leaves
 - **Ages**: fixtures show ages 13–17; decide what is shown, to whom, and any parental-consent rules.
 - **Tile hardening**: OpenFreeMap direct from the standalone file; proxy cache + serve-stale on the server. Decide self-hosting / pre-warm / rate limits before launch.
 
-## Design phase (deferred by owner decision, 2026-12-17)
-- The map's functionality is closed; its look stays "comfortable, not beautiful". A dedicated design phase (visual polish of every feature) will be started explicitly by the owner at the end. Do no design polish before then.
+## Design phase (started by owner decision, 2026-12-18)
+- Phase A (now, see PROFILE-REDESIGN-SPEC.md): profile, questionnaire, location step, plus a small reusable design foundation.
+- **Phase B (later): apply the foundation to the map and the list.** Known issues from the 2026-12-18 review:
+  - area count labels clipped at the screen edge (e.g. "באר שבע · 22 נגנים · 5 להקות");
+  - the filter row cut mid-word ("זמינים הע…") with no hint that it scrolls;
+  - the "דוגמה" tag on every row: replace with one notice at the top of the list;
+  - the large, empty "גילוי" header bar;
+  - people and bands shown as text only: use the Phase A avatar and instrument marks;
+  - the person view's "שלח/י הודעה" is a stub (no messaging yet) and uses a slash;
+  - map pins to use the new instrument marks;
+  - remaining gender slashes in map and list copy.
+- Richer 3D instrument art and richer sound: still open; Phase A uses hand-drawn 2D vector instruments.

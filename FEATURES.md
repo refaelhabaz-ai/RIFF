@@ -19,3 +19,4 @@
 
 ## Product decision (2026-12-17)
 - **The map's functionality is closed.** Visual design is intentionally kept "comfortable, not beautiful" and is **deferred to a dedicated design phase that the owner starts explicitly at the end.** No design polish on any feature until the owner says so.
+- **Update 2026-12-18:** the owner started the design phase. Phase A = profile, questionnaire, location step + design foundation (PROFILE-REDESIGN-SPEC.md, awaiting approval). Phase B = map and list, later (BACKLOG).
