@@ -97,3 +97,75 @@ Page: `design/round3-sketchbook.html`. It is light, playful and hand-made, and r
 - **Tabs:** the underline draws itself in.
 - **VideoThumb:** coloured paper with a big cropped doodle, a hand caption and "דמו".
 - **FeedCard:** the dark video, with chrome in the sketchbook language: a search "note", hand-drawn icons, the "ג׳אם?" sticker and a torn-paper nav.
+
+---
+
+# Round 4 candidate: "photo-first" (pending owner choice)
+
+Page: `design/round4-photo-first.html`. It replaces round 3 entirely: no doodles, stickers, tape or hand fonts.
+
+## Principles
+
+- **Coolness comes from three things only:** real photography, restrained type and the quality of the motion.
+- **One vivid accent.** Everything else is neutral.
+- **Photos are large.** They are either full-bleed or 18 px rounded cards. Text sits on a photo only with a scrim, and only where needed.
+
+## Tokens
+
+| Token | Light | Dark |
+|---|---|---|
+| `--bg` | `#f5f4f1` | `#0d0d0f` |
+| `--surface` | `#ffffff` | `#18181b` |
+| `--sunk` | `#ebe9e4` | `#222226` |
+| `--line` | `#dedbd4` | `#2e2e33` |
+| `--tx` / `--tx2` | `#111112` / `#5c5a55` | `#f3f2ef` / `#a7a49d` |
+| `--ac` (accent) | `#5b3cf5` (white text 6.2:1) | `#6c50ff` (white text 5.0:1) |
+| `--r-card` / `--r-sheet` | 18 px / 24 px | same |
+
+**Type** (Heebo only):
+
+| Use | Size | Weight |
+|---|---|---|
+| Headline | 28–32 px, letter-spacing −0.01em | 700 |
+| Section | 20–24 px | 700 |
+| Body | 16 px | 400 |
+| Meta | 13–15 px | 600 |
+
+Hierarchy comes from contrast in size and weight, never from big, heavy blocks.
+
+## Layout rules
+
+- **Primary button:** pinned in the thumb zone (dock), 56 px high, with a 16 px radius. One per screen.
+- **Progress:** a sticky top bar with back, a 4 px bar and an "n/T" count, where T = 4 + the number of instruments. The bar fills from the right, for RTL.
+- **Instrument choice:** two columns with varied crop heights. Selected = a 3 px accent ring inside a 2 px white hairline, plus a check badge. Instruments without a photo yet become 44 px pills with the same checkbox semantics.
+- **Level questions:** three full-width rows with radio semantics and a level meter of 3 rising bars. The descriptions are per instrument.
+- **Bottom sheet:** for the one-tap "פנויים לנגן הערב?" after finishing.
+- **Profile:**
+  - a 190 px cover with parallax;
+  - a 92 px avatar that gets an accent ring while "available tonight" is on;
+  - stats, bio, instrument chips with their levels, and a switch row;
+  - sticky tabs with a sliding indicator;
+  - a 3-column 9:16 grid with 2 px gaps.
+
+## Motion
+
+All motion uses transform and opacity only, at 500 ms or less. `prefers-reduced-motion` and the page toggle remove it.
+
+| Name | Spec |
+|---|---|
+| Press | scale .97 in 120 ms, release with spring `cubic-bezier(.34,1.4,.64,1)` over 280 ms |
+| Shared element | FLIP of the chosen instrument photo into the next step's header, 440 ms `cubic-bezier(.22,1,.36,1)`, then a 160 ms crossfade |
+| Photo reveal | a blurred 16 px placeholder sits under the image; the image fades in over 460 ms, staggered 60 ms |
+| Progress | `scaleX` over 460 ms; the step count pops (scale 1.35) when the total changes |
+| Parallax | the cover moves at 0.35× scroll; the hero moves up to 10 px with the pointer |
+| Skeleton | a shimmer bar on 9:16 thumbnails until they load |
+| Sheet | `translateY` from 105% over 460 ms |
+
+## Component mapping (for Phase A, after a choice)
+
+- **PhotoChoiceCard:** the instrument card with `role="checkbox"`.
+- **LevelList:** a radiogroup with arrow keys and roving tabindex.
+- **StepHeader:** back, bar and count.
+- **BottomSheet:** a dialog.
+- **ProfileHeader**, **Tabs**, **VideoThumb** (9:16, "דמו" label, play count, skeleton).
+- **FeedCard:** full-bleed video, search pill, action rail with the accent "ג׳אם?", bottom nav.
