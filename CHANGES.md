@@ -1,27 +1,38 @@
-# CHANGES — Profile redesign, PR 1: design foundation + keyboard-only focus rings
+# CHANGES — Profile redesign: research + three art directions (no app changes)
 
-**What you will see**
-- **No more red boxes after a tap.** Focus rings show only when someone uses the keyboard (Tab, arrows), and then in dark ink rather than red. A tap or click never leaves one. Question headings that receive focus for screen readers never show one.
-- Everything else looks the same: this PR lays groundwork only.
+**What to open:** `design/art-directions.html`. It is one standalone file that works offline and on a phone.
 
-**Foundation (for the redesign, used once the owner picks an art direction)**
-- `src/tokens.css`:
-  - a 4-step type scale (display 28, title 20, body 16, small 13);
-  - a 48 px space step;
-  - motion durations and easings;
-  - reduced motion shortens movement to a short fade.
-- `src/motion.js`: `play()` runs an animation once with a motion token. Under reduced motion it plays only the fade, at most 150 ms, or nothing. Also `stepFrames()` for RTL screen slides.
-- `src/inputModality.js`: sets `<html data-input="pointer|keyboard">` for the whole app. It replaces the old trick that worked only for the filters.
+**Three directions**, each on two screens: the level question for drums (step 2 of 6, two instruments chosen) and the profile header. You can tap the answers and the "פנויים לנגן הערב" switch.
+- **א · מגבר:**
+  - look: a dark backstage with one amp-orange accent, heavy Heebo, grain and a speaker grille;
+  - motion: an equalizer burst that settles at the chosen level, an amp glow on the selected answer;
+  - profile: the avatar is a speaker cone that "thumps" when the switch turns on.
+- **ב · פוסטר:**
+  - look: a gig poster or zine, with paper grain, black ink and one hot pink-red, and Karantina for the headings;
+  - motion: a hand-drawn underline, the answer is stamped "זה אני", and the buttons press like print;
+  - profile: built like a gig ticket, with a "פנויים הערב" stamp.
+- **ג · במה:**
+  - look: light and comfortable, with one electric orange, Secular One headings, and Duolingo-style buttons that press down;
+  - motion: a waveform that sounds calmer or busier with each level;
+  - profile: a signature waveform built from the nickname, and a completeness ring.
+- **All three:**
+  - instruments shown in type only, with no drawings yet;
+  - neutral Hebrew with no gender slashes;
+  - tap targets of 44 px or more;
+  - reduced motion respected, and a button on the page previews it.
 
-**Spec**
-- PROFILE-REDESIGN-SPEC.md is approved, with these changes:
-  - research and art direction come first, and the instrument drawings wait for the chosen direction;
-  - progress shows the real total (one level screen per instrument).
-- The profile budget is now 35 KB.
+**Research** (inside the page):
+- 9 sites opened at phone width on 2026-12-18: Duolingo, SoundCloud, Discord, Splice, Bandcamp, Hinge, Strava, Spotify and the Wilde Weide festival.
+- Each one has what it does well and the pattern worth borrowing. Patterns only: nothing was copied.
+- Yeyeyeah did not load.
 
-**Checks** (all passed)
-- Unit tests: 99/99.
-- Map e2e: 38/38 served, 36/36 standalone.
-- Sheet e2e: 90/90 served, 79/79 standalone.
-- Profile e2e: 54/54 served and standalone (+4 focus-ring checks).
-- Budget: shell 71.1 KB (+0.4) of 72, map 317.4 of 350, profile 18.5 of 35.
+**Instrument visuals:**
+- **The three options:** licensed photos (Unsplash/Pexels), an open icon set, or a commissioned set.
+- **What was checked:** the licenses and which of our 8 instruments each set actually has. No open set covers all 8.
+- **Recommendation:** a commissioned set in the chosen direction. Until then, type only.
+
+**Fonts:** Karantina and Secular One are SIL OFL 1.1, so commercial use is allowed (checked in google/fonts).
+
+**Checks:**
+- No app code changed. Unit tests and the budget were re-run (below).
+- The page opens with no errors at 1180 px and 390 px (no sideways scroll).
