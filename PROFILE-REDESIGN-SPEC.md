@@ -1,6 +1,12 @@
 # Profile redesign — Phase A spec
 
-Status: **DRAFT, waiting for owner approval. Nothing is built.**
+Status: **approved by the owner on 2026-12-18, with these changes:**
+- **(a) Research and art direction come first.** 6–8 high-craft reference sites and apps (patterns only, nothing copied), then 2–3 art directions as a small standalone HTML page, each on two screens: one questionnaire screen and the profile header.
+  - The feel: "live, rock, kicking, but comfortable", human-made, not AI-generated. Bold type, one hot accent, controlled texture, expressive motion. Imagery only where it has a job.
+  - The owner chooses a direction before the flow is built.
+  - The 8 instrument illustrations are **not** drawn until then. §2.5 is replaced by a choice among realistic sources (licensed photos, an open-license icon set, or a commissioned set). Every image or icon must have a license that allows commercial use, recorded in the repo.
+- **(b) Honest progress.** The level is one screen per instrument, so the total is 4 + the number of instruments (5 or 6; 5 until a second instrument is picked). The progress always shows the real number, e.g. "שלב 3 מתוך 6".
+- **(c) PR 1** (design foundation and keyboard-only focus rings) starts now.
 Owner decisions (2026-12-18) this spec follows:
 1. Two phases.
    - **Phase A (this spec):** the profile, the questionnaire, the location step and a small reusable design foundation.
@@ -142,7 +148,7 @@ Rules:
 
 The structure stays the same:
 - full screen;
-- a thin progress bar (5 segments) with back "→ חזרה" and "יציאה";
+- a thin progress bar with the real total (4 + number of instruments, see (b) at the top) and back "→ חזרה" and "יציאה";
 - the sound toggle becomes an icon button labelled "צליל" with aria-pressed (it no longer looks like a label).
 
 The **live profile preview** sits at the top of every screen: a mini version of the real profile header (§5), filling in as answers arrive. It replaces "הכינוי שלך".
@@ -157,6 +163,7 @@ Screens slide (`step`); the question heading is focused for screen readers witho
 - The primary button "המשך" is enabled after one pick.
 
 ### Screen 2 — "מה הרמה?" (per instrument; fixes P2, P3)
+- **Changed by (b): one screen per chosen instrument** ("מה הרמה בתופים?"). The blocks described next become one block per screen. Original text, superseded:
 - One block per chosen instrument: its small illustration, its name and a 3-way `Segmented` choice.
 - Each option has a short label and a one-line example written for that instrument (table below).
 - Auto-advance after the last block is answered. With one instrument, the screen holds one block.

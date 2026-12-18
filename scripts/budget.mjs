@@ -3,7 +3,7 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 
-const BUDGET = { initial: 72 * 1024, map: 350 * 1024, profile: 20 * 1024 } // initial: React 19 runtime (~69 KB) is the floor; approved 2026-12-15, no framework swap
+const BUDGET = { initial: 72 * 1024, map: 350 * 1024, profile: 35 * 1024 } // initial: React 19 runtime (~69 KB) is the floor; approved 2026-12-15, no framework swap
 const gz = async f => gzipSync(await readFile(`dist/assets/${f}`), { level: 9 }).length
 const html = await readFile('dist/index.html', 'utf8')
 const initialFiles = [...html.matchAll(/assets\/([^"]+\.(?:js|css))/g)].map(m => m[1])

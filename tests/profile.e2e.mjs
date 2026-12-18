@@ -186,5 +186,20 @@ const toTonight = async p => {
   await ctx.close()
 }
 
+// ---- focus rings: keyboard only (PROFILE-REDESIGN-SPEC §2.7) ----
+{
+  const { ctx, page } = await open()
+  const ring = () => page.evaluate(() => { const e = document.activeElement; return e ? getComputedStyle(e).outlineStyle : 'none' })
+  await page.getByRole('button', { name: 'אני' }).click()
+  check('a tap on a nav tab leaves no focus ring', await page.evaluate(() => document.activeElement.classList.contains('nav-tab')) && await ring() === 'none')
+  await page.getByRole('button', { name: /ליצור כרטיס/ }).click(); await page.waitForSelector('#flow-title')
+  check('the question heading focused by code shows no ring', await page.evaluate(() => document.activeElement.id) === 'flow-title' && await ring() === 'none')
+  await page.keyboard.press('Tab')
+  check('after Tab, the focused control shows a ring', await page.evaluate(() => document.documentElement.dataset.input) === 'keyboard' && await ring() !== 'none')
+  await page.mouse.click(5, 300); await page.getByRole('button', { name: 'תופים', exact: true }).click()
+  check('...a tap after that hides it again', await page.evaluate(() => document.documentElement.dataset.input) === 'pointer' && await ring() === 'none')
+  await ctx.close()
+}
+
 await browser.close()
 process.exit(done() ? 0 : 1)
