@@ -223,8 +223,17 @@ Page: `design/round5-red-black.html`. This is the candidate for the RIFF-code ba
   - targets are 44 px and arrow keys move between tabs;
   - while another tab is open, the 3D world pauses and stops rendering.
 - **מסלול (Path):** the 3D world below.
-- **שירים (Songs):** a "continue where you stopped" card with a spinning record, filter chips, and song rows. Each row has a coloured disc, the chords and BPM, three level bars, and a progress ring, a check or a lock.
-- **תרגול (Practice):** today's workout (a ring and a checklist of exercises), a tools grid (tuner, metronome with live dots, ear training, random chord), this week's streak, and one line from Piki.
+- **שירים (Songs):** built like RIFF-code, in our colours:
+  - a greeting and the instrument chip, then search;
+  - a "continue where you stopped" card with a cover, the step and a progress bar;
+  - the song of the day as a big cover card;
+  - shelves: easy to start (up to 4 chords), the weekly RIFF chart with big outlined numbers, Hebrew songs, and classics;
+  - every song shows its chords as chips;
+  - songs are public domain or RIFF originals.
+- **תרגול (Practice):** built like RIFF-code:
+  - a red card for today's workout, with Piki on guitar;
+  - a grid of more workouts: song practice, smart review, a minute of chord changes, rhythm trainer, ear training;
+  - tools: tuner, a working metronome, chord library.
 
 ## Learn: a 3D world (the מסלול tab)
 
@@ -234,6 +243,14 @@ It is built with three.js and the team's own 3D models (Piki, rock-star Piki, th
   - floating round stages climb into fog under a night sky, over a faint red stage grid;
   - done stages are red, with warm LEDs and a red halo; the current one is white and pulsing; locked ones are dark;
   - the path between stages is a line of ember dots, orange where already travelled.
+- **The world opens (on entering the tab):**
+  - the camera dives from a wide shot to Piki;
+  - the stages rise out of the dark in a wave of light, and the rooms switch on;
+  - Piki drops from above onto the stage;
+  - energy pulses run along the travelled path, and a white light shows the next step;
+  - at the edge of the known world there is mist with a red glow, which pulls back at every step forward while the new stages rise;
+  - the camera glances at a room when it is reached, and drifts slightly all the time;
+  - the stages float gently.
 - **Piki:**
   - stands on the current stage, breathing, swaying and turning toward the camera, under a soft spotlight;
   - jumps to the next stage with anticipation squash, a full spin in the air, a landing squash and a spark burst;
@@ -250,10 +267,19 @@ It is built with three.js and the team's own 3D models (Piki, rock-star Piki, th
   - "חזרה לפיקי" appears when you wander;
   - a hidden list of steps gives keyboard and screen-reader access;
   - reduced motion switches the hops to instant moves and stops idle motion and particles.
-- **Step complete (3D; the word "הדרן" was dropped):**
-  - rock-star Piki dances on the stage to a beat and spins, under four sweeping beams;
-  - pick-shaped confetti falls;
-  - the chest shakes and bursts into gold coins, and the XP counts up.
+- **Step complete:** a serious stage moment, with no confetti or chest.
+  - **3D:**
+    - the camera pulls back slowly from a low close-up of Piki in a red backlight;
+    - a hard top spot comes on;
+    - Piki jumps and lands on the hit;
+    - two spark fountains fire at the front corners of the stage, and the side washes open.
+  - **Results card (lower half):**
+    - a check that draws itself;
+    - accuracy, BPM and playing time count up;
+    - the XP bar fills toward the next level;
+    - the streak goes up by one day;
+    - the next step's lock opens;
+    - one primary action: "לתחנה הבאה".
 - **Song route (screen 12):** unchanged. It is the practice screen with the strum lane in tempo.
 
 **Before production:**
