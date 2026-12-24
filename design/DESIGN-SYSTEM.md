@@ -169,3 +169,121 @@ All motion uses transform and opacity only, at 500 ms or less. `prefers-reduced-
 - **BottomSheet:** a dialog.
 - **ProfileHeader**, **Tabs**, **VideoThumb** (9:16, "דמו" label, play count, skeleton).
 - **FeedCard:** full-bleed video, search pill, action rail with the accent "ג׳אם?", bottom nav.
+
+---
+
+# Round 5: "red and black", keeping what makes RIFF special (pending approval)
+
+Page: `design/round5-red-black.html`. This is the candidate for the RIFF-code base.
+
+**Owner's rule:** keep the special parts and redesign them; never replace them with generic patterns.
+
+- **Mood:** dark, young and modern rock, with the energy of a live show. Not gloomy.
+- **Atmosphere:**
+  - a soft spotlight from above;
+  - faint instrument outlines at 5%;
+  - fire and embers used only at moments of payoff (the opening, the poster, the streak).
+
+## Kept, redesigned
+
+| Special part | Before | Round 5 |
+|---|---|---|
+| Opening | the logo full width on white, about 3.5 s | a spark drops from the "I" (the guitar neck); a fire line spreads under RIFF and lights the letters; the line then opens the screen. About 1.6 s, cold start only |
+| Illustrated nav (spotlight, map, drum, chord book, backstage pass) | the same icons in a light bar | the same team icons on black; inactive ones dimmed; the active one lifts and stands in a red floor glow and a stage-light cone; a hop when tapped |
+| Spinning instrument (24-frame sprite, drag with inertia) | in a popup | on a lit podium with a red floor; swaps with a spring |
+| Profile-building controls | a knob, a gauge, a fader and light switches | an amp GAIN knob with LEDs (grade); a VU meter for the level per instrument; a mixer fader with a level meter (hours a week); a pedalboard of stomp switches (free evenings) |
+| The translucent bear | in the signup | kept as the signup companion: its red core glows on black |
+| The poster at the end | on a beige wall | a gig poster that drops in on a cable, swings and settles, with a light sweep and a burst of red and white picks. It then becomes the profile header, with marquee bulbs that chase when "free tonight" is on |
+
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--bg` / `--s1` / `--s2` / `--line` | `#0B0B0C` / `#161618` / `#212124` / `#2E2E32` |
+| `--tx` / `--tx2` / `--tx3` | `#F5F3F0` / `#A8A4A0` / `#77736F` |
+| `--red` | `#D9202A` (white on it 5.0:1); `--red-tx` `#FF5257` (6.2:1 on bg); `--red-press` `#B51A22` |
+| fire | `#FFD27A` → `#FF7A2E` → `--red`, for fire moments only |
+| radii | 12 / 18 / 24 px, pills 999 px |
+
+## Rules
+
+- **One primary action per screen,** in full red.
+- **Full screens with back,** no popups.
+- **Honest progress:** the bar counts real steps, and a second instrument adds a step.
+- **Accessible controls:**
+  - every custom control is a real `slider`, `radio`, `checkbox` or `switch`, with arrow keys and value text;
+  - targets are at least 44 px;
+  - reduced motion turns every animation off.
+- **Piki:** learn and empty states only. The bear is the signup companion.
+
+## Learn: tabs at the top (מסלול · שירים · תרגול)
+
+- **The tab bar:**
+  - a dark pill sits at the top of the learn screen, with a white knob that slides to the chosen tab on a spring;
+  - targets are 44 px and arrow keys move between tabs;
+  - while another tab is open, the 3D world pauses and stops rendering.
+- **מסלול (Path):** the 3D world below.
+- **שירים (Songs):** built like RIFF-code, in our colours:
+  - a greeting and the instrument chip, then search;
+  - a "continue where you stopped" card with a cover, the step and a progress bar;
+  - the song of the day as a big cover card;
+  - shelves: easy to start (up to 4 chords), the weekly RIFF chart with big outlined numbers, Hebrew songs, and classics;
+  - every song shows its chords as chips;
+  - songs are public domain or RIFF originals.
+- **תרגול (Practice):** built like RIFF-code:
+  - a red card for today's workout, with Piki on guitar;
+  - a grid of more workouts: song practice, smart review, a minute of chord changes, rhythm trainer, ear training;
+  - tools: tuner, a working metronome, chord library.
+
+## Learn: a 3D world (the מסלול tab)
+
+It is built with three.js and the team's own 3D models (Piki, rock-star Piki, the small stage, the treasure chest).
+
+- **World map:**
+  - floating round stages climb into fog under a night sky, over a faint red stage grid;
+  - done stages are red, with warm LEDs and a red halo; the current one is white and pulsing; locked ones are dark;
+  - the path between stages is a line of ember dots, orange where already travelled.
+- **The world opens (on entering the tab):**
+  - the camera dives from a wide shot to Piki;
+  - the stages rise out of the dark in a wave of light, and the rooms switch on;
+  - Piki drops from above onto the stage;
+  - energy pulses run along the travelled path, and a white light shows the next step;
+  - at the edge of the known world there is mist with a red glow, which pulls back at every step forward while the new stages rise;
+  - the camera glances at a room when it is reached, and drifts slightly all the time;
+  - the stages float gently.
+- **Piki:**
+  - stands on the current stage, breathing, swaying and turning toward the camera, under a soft spotlight;
+  - jumps to the next stage with anticipation squash, a full spin in the air, a landing squash and a spark burst;
+  - the camera follows.
+- **Venues:**
+  - each milestone has a detailed miniature room built in code, with real materials: the rehearsal room has acoustic foam, the garage corrugated metal, a raised roll-up door, a concrete floor, a workbench and string lights, the café a brick wall, the club black walls with red strips and a truss, and the festival a big truss with amp stacks on both sides;
+  - each room has an amp with a grille and a gold panel, a drum kit with a RIFF drum head, a mic stand and a monitor wedge;
+  - the AI stage model is no longer used, with a 3D neon sign that is off until reached, then flickers on with beams and a red light;
+  - the festival is a big stage at the end.
+- **Treasure chest:** bobs on its stage; when Piki lands there it spins up, shrinks away and bursts into gold.
+- **Interaction:**
+  - drag (or the wheel) to travel through the world, and tap a stage to open the lesson card;
+  - the card shows the next step, done (repeat) or locked (what unlocks it);
+  - "חזרה לפיקי" appears when you wander;
+  - a hidden list of steps gives keyboard and screen-reader access;
+  - reduced motion switches the hops to instant moves and stops idle motion and particles.
+- **Step complete:** a serious stage moment, with no confetti or chest.
+  - **3D:**
+    - the camera pulls back slowly from a low close-up of Piki in a red backlight;
+    - a hard top spot comes on;
+    - Piki jumps and lands on the hit;
+    - two spark fountains fire at the front corners of the stage, and the side washes open.
+  - **Results card (lower half):**
+    - a check that draws itself;
+    - accuracy, BPM and playing time count up;
+    - the XP bar fills toward the next level;
+    - the streak goes up by one day;
+    - the next step's lock opens;
+    - one primary action: "לתחנה הבאה".
+- **Song route (screen 12):** unchanged. It is the practice screen with the strum lane in tempo.
+
+**Before production:**
+
+- compress the models (Draco or meshopt meshes, KTX2 textures);
+- lazy-load the learn 3D chunk (three.js is about 170 KB gzip);
+- cap the pixel ratio on weak phones and show a static fallback when WebGL is missing.
