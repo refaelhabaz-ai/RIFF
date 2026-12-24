@@ -215,3 +215,22 @@ Page: `design/round5-red-black.html`. This is the candidate for the RIFF-code ba
   - targets are at least 44 px;
   - reduced motion turns every animation off.
 - **Piki:** learn and empty states only. The bear is the signup companion.
+
+## Learn: the path is a tour (screens 11–13)
+
+- **Tour map:**
+  - a winding night road climbs from the rehearsal room through the garage, the café and the club to the festival;
+  - every venue has a neon sign, off until you reach it and then it flickers on;
+  - every lesson is a guitar pick on the road (done is red with a check, the current one is white and glowing, locked ones are dark);
+  - the road already travelled is lit like fire, with sparks running along it;
+  - Piki stands next to the current pick;
+  - the header shows the streak flame, the daily-minutes ring and the weekly chart position.
+- **Song route:**
+  - the old app's five song stages: chords, strumming, parts, the whole song, with a band;
+  - the vinyl spins while playing;
+  - the strum lane lights each arrow in tempo, with the chord diagram and the next one shown;
+  - adjustable BPM and an optional metronome click.
+- **Encore:**
+  - stage beams sweep over a crowd of swaying phone lights;
+  - Piki jumps and the XP counts up;
+  - "לתחנה הבאה" lands the next pick on the map and ignites the next neon sign.

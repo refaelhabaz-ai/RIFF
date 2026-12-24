@@ -17,7 +17,13 @@
     - the evenings are a pedalboard;
     - the bear stays as the companion.
   - **Poster:** it drops in on a cable and swings, with red picks flying. It then becomes the profile header, with stage-sign bulbs when "free tonight" is on.
-  - **Feed, map and learn:** on the new design, with Piki only in learn.
+  - **Feed and map:** on the new design.
+  - **Learn, rebuilt as a "tour":**
+    - a winding night road from the rehearsal room to the festival;
+    - neon signs that light up at each venue;
+    - lessons as picks on the road, and Piki beside the current stop;
+    - the song route, with a strumming pattern that lights up in tempo, spinning vinyl, chords and adjustable BPM;
+    - an encore screen with stage lights, a crowd and XP.
 
 ## Checks
 
