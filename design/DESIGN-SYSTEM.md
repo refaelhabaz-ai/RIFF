@@ -169,3 +169,49 @@ All motion uses transform and opacity only, at 500 ms or less. `prefers-reduced-
 - **BottomSheet:** a dialog.
 - **ProfileHeader**, **Tabs**, **VideoThumb** (9:16, "דמו" label, play count, skeleton).
 - **FeedCard:** full-bleed video, search pill, action rail with the accent "ג׳אם?", bottom nav.
+
+---
+
+# Round 5: "red and black", keeping what makes RIFF special (pending approval)
+
+Page: `design/round5-red-black.html`. This is the candidate for the RIFF-code base.
+
+**Owner's rule:** keep the special parts and redesign them; never replace them with generic patterns.
+
+- **Mood:** dark, young and modern rock, with the energy of a live show. Not gloomy.
+- **Atmosphere:**
+  - a soft spotlight from above;
+  - faint instrument outlines at 5%;
+  - fire and embers used only at moments of payoff (the opening, the poster, the streak).
+
+## Kept, redesigned
+
+| Special part | Before | Round 5 |
+|---|---|---|
+| Opening | the logo full width on white, about 3.5 s | a spark drops from the "I" (the guitar neck); a fire line spreads under RIFF and lights the letters; the line then opens the screen. About 1.6 s, cold start only |
+| Illustrated nav (spotlight, map, drum, chord book, backstage pass) | the same icons in a light bar | the same team icons on black; inactive ones dimmed; the active one lifts and stands in a red floor glow and a stage-light cone; a hop when tapped |
+| Spinning instrument (24-frame sprite, drag with inertia) | in a popup | on a lit podium with a red floor; swaps with a spring |
+| Profile-building controls | a knob, a gauge, a fader and light switches | an amp GAIN knob with LEDs (grade); a VU meter for the level per instrument; a mixer fader with a level meter (hours a week); a pedalboard of stomp switches (free evenings) |
+| The translucent bear | in the signup | kept as the signup companion: its red core glows on black |
+| The poster at the end | on a beige wall | a gig poster that drops in on a cable, swings and settles, with a light sweep and a burst of red and white picks. It then becomes the profile header, with marquee bulbs that chase when "free tonight" is on |
+
+## Tokens
+
+| Token | Value |
+|---|---|
+| `--bg` / `--s1` / `--s2` / `--line` | `#0B0B0C` / `#161618` / `#212124` / `#2E2E32` |
+| `--tx` / `--tx2` / `--tx3` | `#F5F3F0` / `#A8A4A0` / `#77736F` |
+| `--red` | `#D9202A` (white on it 5.0:1); `--red-tx` `#FF5257` (6.2:1 on bg); `--red-press` `#B51A22` |
+| fire | `#FFD27A` → `#FF7A2E` → `--red`, for fire moments only |
+| radii | 12 / 18 / 24 px, pills 999 px |
+
+## Rules
+
+- **One primary action per screen,** in full red.
+- **Full screens with back,** no popups.
+- **Honest progress:** the bar counts real steps, and a second instrument adds a step.
+- **Accessible controls:**
+  - every custom control is a real `slider`, `radio`, `checkbox` or `switch`, with arrow keys and value text;
+  - targets are at least 44 px;
+  - reduced motion turns every animation off.
+- **Piki:** learn and empty states only. The bear is the signup companion.
