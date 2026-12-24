@@ -18,15 +18,16 @@
     - the bear stays as the companion.
   - **Poster:** it drops in on a cable and swings, with red picks flying. It then becomes the profile header, with stage-sign bulbs when "free tonight" is on.
   - **Feed and map:** on the new design.
-  - **Learn, rebuilt as a "tour":**
-    - a winding night road from the rehearsal room to the festival;
-    - neon signs that light up at each venue;
-    - lessons as picks on the road, and Piki beside the current stop;
-    - the song route, with a strumming pattern that lights up in tempo, spinning vinyl, chords and adjustable BPM;
-    - an encore screen with stage lights, a crowd and XP.
+  - **Learn, a real 3D world (three.js and the team's models):**
+    - floating stages in a night sky, with the 3D Piki jumping between them in a flip and sparks;
+    - venues with neon signs and light beams that switch on when reached;
+    - a treasure chest that Piki collects;
+    - drag to travel, and tap a stage to open a lesson card;
+    - a 3D encore: Piki in sunglasses dances, picks fall and the chest bursts into coins.
 
 ## Checks
 
 - **The page:** no errors; fits a 390 px phone; every control is at least 44 px and works from the keyboard. No gender slashes.
 - **Contrast:** white on red 5.0:1, and red text on black 6.2:1.
+- **The 3D:** no errors in Chromium (WebGL); keyboard access through a list of the steps.
 - **Tests:** unit 99/99, map e2e and sheet e2e pass. Budget 71.1 / 317.4 / 18.5 KB.

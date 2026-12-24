@@ -216,21 +216,36 @@ Page: `design/round5-red-black.html`. This is the candidate for the RIFF-code ba
   - reduced motion turns every animation off.
 - **Piki:** learn and empty states only. The bear is the signup companion.
 
-## Learn: the path is a tour (screens 11–13)
+## Learn: a 3D world (screens 11–13)
 
-- **Tour map:**
-  - a winding night road climbs from the rehearsal room through the garage, the café and the club to the festival;
-  - every venue has a neon sign, off until you reach it and then it flickers on;
-  - every lesson is a guitar pick on the road (done is red with a check, the current one is white and glowing, locked ones are dark);
-  - the road already travelled is lit like fire, with sparks running along it;
-  - Piki stands next to the current pick;
-  - the header shows the streak flame, the daily-minutes ring and the weekly chart position.
-- **Song route:**
-  - the old app's five song stages: chords, strumming, parts, the whole song, with a band;
-  - the vinyl spins while playing;
-  - the strum lane lights each arrow in tempo, with the chord diagram and the next one shown;
-  - adjustable BPM and an optional metronome click.
-- **Encore:**
-  - stage beams sweep over a crowd of swaying phone lights;
-  - Piki jumps and the XP counts up;
-  - "לתחנה הבאה" lands the next pick on the map and ignites the next neon sign.
+It is built with three.js and the team's own 3D models (Piki, rock-star Piki, the small stage, the treasure chest).
+
+- **World map:**
+  - floating round stages climb into fog under a night sky, over a faint red stage grid;
+  - done stages are red, with warm LEDs and a red halo; the current one is white and pulsing; locked ones are dark;
+  - the path between stages is a line of ember dots, orange where already travelled.
+- **Piki:**
+  - stands on the current stage, breathing, swaying and turning toward the camera, under a soft spotlight;
+  - jumps to the next stage with anticipation squash, a full spin in the air, a landing squash and a spark burst;
+  - the camera follows.
+- **Venues:**
+  - the team's small stage model sits beside each milestone, with a 3D neon sign that is off until reached, then flickers on with beams and a red light;
+  - the festival is a big stage at the end.
+- **Treasure chest:** bobs on its stage; when Piki lands there it spins up, shrinks away and bursts into gold.
+- **Interaction:**
+  - drag (or the wheel) to travel through the world, and tap a stage to open the lesson card;
+  - the card shows the next step, done (repeat) or locked (what unlocks it);
+  - "חזרה לפיקי" appears when you wander;
+  - a hidden list of steps gives keyboard and screen-reader access;
+  - reduced motion switches the hops to instant moves and stops idle motion and particles.
+- **Encore (3D):**
+  - rock-star Piki dances on the stage to a beat and spins, under four sweeping beams;
+  - pick-shaped confetti falls;
+  - the chest shakes and bursts into gold coins, and the XP counts up.
+- **Song route (screen 12):** unchanged. It is the practice screen with the strum lane in tempo.
+
+**Before production:**
+
+- compress the models (Draco or meshopt meshes, KTX2 textures);
+- lazy-load the learn 3D chunk (three.js is about 170 KB gzip);
+- cap the pixel ratio on weak phones and show a static fallback when WebGL is missing.
