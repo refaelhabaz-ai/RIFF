@@ -18,12 +18,13 @@
     - the bear stays as the companion.
   - **Poster:** it drops in on a cable and swings, with red picks flying. It then becomes the profile header, with stage-sign bulbs when "free tonight" is on.
   - **Feed and map:** on the new design.
+  - **Learn tabs:** מסלול · שירים · תרגול, with a sliding knob. Songs has a continue card and a song list; practice has today's workout, tools and the week.
   - **Learn, a real 3D world (three.js and the team's models):**
     - floating stages in a night sky, with the 3D Piki jumping between them in a flip and sparks;
-    - venues with neon signs and light beams that switch on when reached;
+    - detailed venue miniatures built in code (foam, corrugated metal, brick, a truss; amp, drums, mic), with neon signs and light beams that switch on when reached;
     - a treasure chest that Piki collects;
     - drag to travel, and tap a stage to open a lesson card;
-    - a 3D encore: Piki in sunglasses dances, picks fall and the chest bursts into coins.
+    - a 3D "step complete" screen (replacing "הדרן"): Piki in sunglasses dances, picks fall and the chest bursts into coins.
 
 ## Checks
 

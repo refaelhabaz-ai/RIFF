@@ -43,7 +43,7 @@ The owner downloaded these 10 photos from Unsplash or Pexels. Both licenses allo
 | Illustrated nav icons (spotlight, map, drum, chord book, backstage pass) | `design/round5-red-black.html` (bottom nav) | `RIFF-code/site/app/art.js` (`RiffArt.nav-*`), the team's own art | Unchanged 96 px WebP |
 | Spinning instruments (24-frame sprites and stills: guitar, drums, bass, keys, mic) | `design/round5-red-black.html` (signup, poster, map pins) | `RIFF-code/site/home/su/art/spin/`, the team's own art | Downscaled to 1200 px wide |
 | The translucent bear (knob, mixer, tune, drums) | `design/round5-red-black.html` (signup companion) | `RIFF-code/site/home/su/art/freetime/`, the team's own art | Resized to 240 px |
-| 3D models: Piki, rock-star Piki (sunglasses), the learning stage, the treasure chest (GLB) | `design/round5-red-black.html` (learn world and encore) | `RIFF-code/site/home/piki/piki-model.js` and `RIFF-code/site/app/models.js`, the team's own models | Embedded unchanged; compress before production |
+| 3D models: Piki, rock-star Piki (sunglasses), the treasure chest (GLB); the venues are built in code with drawn textures | `design/round5-red-black.html` (learn world and encore) | `RIFF-code/site/home/piki/piki-model.js` and `RIFF-code/site/app/models.js`, the team's own models | Embedded unchanged; compress before production |
 | three.js r187 | `design/round5-red-black.html` (3D rendering) | npm `three`, MIT licence | Bundled and minified |
 | Piki (the red guitar-pick mascot) | `design/round5-red-black.html` (learn screen only) | `RIFF-code/site/home/su/art/piki-guitar.webp`, the team's own mascot | Resized to 220 px WebP. Per the owner's decision, used only in learn and empty states |
 

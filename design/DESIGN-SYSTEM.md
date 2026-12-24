@@ -216,7 +216,17 @@ Page: `design/round5-red-black.html`. This is the candidate for the RIFF-code ba
   - reduced motion turns every animation off.
 - **Piki:** learn and empty states only. The bear is the signup companion.
 
-## Learn: a 3D world (screens 11–13)
+## Learn: tabs at the top (מסלול · שירים · תרגול)
+
+- **The tab bar:**
+  - a dark pill sits at the top of the learn screen, with a white knob that slides to the chosen tab on a spring;
+  - targets are 44 px and arrow keys move between tabs;
+  - while another tab is open, the 3D world pauses and stops rendering.
+- **מסלול (Path):** the 3D world below.
+- **שירים (Songs):** a "continue where you stopped" card with a spinning record, filter chips, and song rows. Each row has a coloured disc, the chords and BPM, three level bars, and a progress ring, a check or a lock.
+- **תרגול (Practice):** today's workout (a ring and a checklist of exercises), a tools grid (tuner, metronome with live dots, ear training, random chord), this week's streak, and one line from Piki.
+
+## Learn: a 3D world (the מסלול tab)
 
 It is built with three.js and the team's own 3D models (Piki, rock-star Piki, the small stage, the treasure chest).
 
@@ -229,7 +239,9 @@ It is built with three.js and the team's own 3D models (Piki, rock-star Piki, th
   - jumps to the next stage with anticipation squash, a full spin in the air, a landing squash and a spark burst;
   - the camera follows.
 - **Venues:**
-  - the team's small stage model sits beside each milestone, with a 3D neon sign that is off until reached, then flickers on with beams and a red light;
+  - each milestone has a detailed miniature room built in code, with real materials: the rehearsal room has acoustic foam, the garage corrugated metal, a raised roll-up door, a concrete floor, a workbench and string lights, the café a brick wall, the club black walls with red strips and a truss, and the festival a big truss with amp stacks on both sides;
+  - each room has an amp with a grille and a gold panel, a drum kit with a RIFF drum head, a mic stand and a monitor wedge;
+  - the AI stage model is no longer used, with a 3D neon sign that is off until reached, then flickers on with beams and a red light;
   - the festival is a big stage at the end.
 - **Treasure chest:** bobs on its stage; when Piki lands there it spins up, shrinks away and bursts into gold.
 - **Interaction:**
@@ -238,7 +250,7 @@ It is built with three.js and the team's own 3D models (Piki, rock-star Piki, th
   - "חזרה לפיקי" appears when you wander;
   - a hidden list of steps gives keyboard and screen-reader access;
   - reduced motion switches the hops to instant moves and stops idle motion and particles.
-- **Encore (3D):**
+- **Step complete (3D; the word "הדרן" was dropped):**
   - rock-star Piki dances on the stage to a beat and spins, under four sweeping beams;
   - pick-shaped confetti falls;
   - the chest shakes and bursts into gold coins, and the XP counts up.
