@@ -45,6 +45,7 @@ The owner downloaded these 10 photos from Unsplash or Pexels. Both licenses allo
 | The translucent bear (knob, mixer, tune, drums) | `design/round5-red-black.html` (signup companion) | `RIFF-code/site/home/su/art/freetime/`, the team's own art | Resized to 240 px |
 | 3D models: Piki, rock-star Piki (sunglasses), the treasure chest (GLB); the venues are built in code with drawn textures | `design/round5-red-black.html` (learn world and encore) | `RIFF-code/site/home/piki/piki-model.js` and `RIFF-code/site/app/models.js`, the team's own models | Embedded unchanged; compress before production |
 | Song covers (11), practice icons (note, amp, drums, microphone, metronome, chord), Piki on guitar, Piki pointing, guitar tuner | `design/round5-red-black.html` (songs and practice tabs) | `RIFF-code/site/home/covers/` and `RIFF-code/site/app/art.js`, the team's own | Resized to 300 px (covers) and 128 px (icons). The songs are public domain or RIFF originals. |
+| Signup screenshots (RIFF-code and our dark design) | `design/signup-compare/*.jpg` | Screenshots of the team's own RIFF-code app and of `design/round5-red-black.html` | For the comparison document only |
 | three.js r187 | `design/round5-red-black.html` (3D rendering) | npm `three`, MIT licence | Bundled and minified |
 | Piki (the red guitar-pick mascot) | `design/round5-red-black.html` (learn screen only) | `RIFF-code/site/home/su/art/piki-guitar.webp`, the team's own mascot | Resized to 220 px WebP. Per the owner's decision, used only in learn and empty states |
 

@@ -468,10 +468,10 @@ figcaption b { color: var(--tx); }
 .ltabs button { position: relative; z-index: 1; min-height: 44px; border-radius: 999px; font-weight: 700; font-size: 16px; color: var(--tx2); transition: color 260ms; }
 .ltabs button[aria-selected='true'] { color: #111; }
 .ltabs .knob { position: absolute; top: 4px; bottom: 4px; right: 4px; width: calc((100% - 8px) / 3); border-radius: 999px; background: var(--tx); box-shadow: 0 6px 16px -6px rgba(0,0,0,.8); transition: transform 420ms var(--spring); }
-.lpanel { position: absolute; inset: 0; z-index: 4; background: var(--bg); overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding: 192px 16px 110px; opacity: 0; transform: translateY(10px); transition: opacity 260ms, transform 320ms var(--out); pointer-events: none; }
+.lpanel { position: absolute; inset: 0; z-index: 4; background: var(--bg); overflow-y: auto; overflow-x: hidden; overflow-x: hidden; scrollbar-width: none; padding: 192px 16px 110px; opacity: 0; transform: translateY(10px); transition: opacity 260ms, transform 320ms var(--out); pointer-events: none; }
 .lpanel::-webkit-scrollbar { display: none; }
 .lpanel.on { opacity: 1; transform: none; pointer-events: auto; }
-.lpanel::before { content: ''; position: absolute; inset: 0 -20% auto; height: 340px; z-index: -1; background: radial-gradient(60% 70% at 50% 0%, rgba(255, 240, 230, .07), rgba(255, 240, 230, 0) 70%); pointer-events: none; }
+.lpanel::before { content: ''; position: absolute; inset: 0 0 auto; height: 340px; z-index: -1; background: radial-gradient(60% 70% at 50% 0%, rgba(255, 240, 230, .07), rgba(255, 240, 230, 0) 70%); pointer-events: none; }
 #s10.off3d .lcard, #s10.off3d .topiki, #s10.off3d .drag-hint { opacity: 0 !important; pointer-events: none !important; }
 .hud-top { background: linear-gradient(rgba(11,11,12,.95), rgba(11,11,12,.7) 70%, rgba(11,11,12,0)); }
 #s10.off3d .hud-top { background: var(--bg); padding-bottom: 12px; }
@@ -1007,7 +1007,7 @@ html.rm *, html.rm *::before, html.rm *::after { transition: none !important; an
             <div><b data-time="372">0:00</b><span>זמן נגינה</span></div>
           </div>
           <div class="res-xp">
-            <div class="rx-top"><span>רמה 3</span><span data-xpnum>300 / 500 XP</span></div>
+            <div class="rx-top"><span>רמה 3</span><span data-xpnum dir="ltr">300 / 500 XP</span></div>
             <div class="rx-bar"><i class="rx-old"></i><i class="rx-new" data-xpbar></i></div>
             <div class="rx-bot"><span class="rx-gain">+40 XP</span><span class="rx-streak"><svg width="14" height="14"><use href="#i-flame"/></svg> <b data-streak>3</b> ימים ברצף</span></div>
           </div>

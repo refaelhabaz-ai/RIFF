@@ -26,11 +26,12 @@
     - detailed venue miniatures built in code (foam, corrugated metal, brick, a truss; amp, drums, mic), with neon signs and light beams that switch on when reached;
     - a treasure chest that Piki collects;
     - drag to travel, and tap a stage to open a lesson card;
-    - (replaced, see above) a 3D "step complete" screen: Piki in sunglasses dances, picks fall and the chest bursts into coins.
 
 ## Signup research
 
 - `SIGNUP-COMPARISON.md` and `design/signup-compare.jpg`: RIFF-code compared with ours, screen by screen.
+
+- **Signup research:** `design/SIGNUP-COMPARISON.md` compares RIFF-code's signup with the dark design: what is missing, what is weaker, a recommended merged flow and 3 open questions.
 
 ## Checks
 
